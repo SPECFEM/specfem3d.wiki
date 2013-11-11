@@ -1,0 +1,1 @@
+Welcome to the specfem3d wiki!
