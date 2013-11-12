@@ -1,0 +1,1 @@
+Use **Markdown** formatting system. This should be straight forward from GitHub web interface.
