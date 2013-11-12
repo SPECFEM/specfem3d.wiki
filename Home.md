@@ -2,7 +2,7 @@ This is SPECFEM3D's development wiki. It intends to gather rules and best practi
 
 # Repository Layout and Workflow
 SPECFEM3D repository has a particular layout intended to provide greater reliability and flexibility both for regular developers and maintainers. 
-To learn more about it, please visit the [Git Workflow](wiki/Git-Workflow) page.
+To learn more about it, please visit the [Git Workflow](wiki/Git-Workflow-For-SPECFEM-Codes) page.
 
 # Best Practices
 In order to successfully contribute to the SPECFEM3D package, a set of rules has been decreed. To learn about them, please visit the [Best Practices](wiki/Best-Practices) page.
