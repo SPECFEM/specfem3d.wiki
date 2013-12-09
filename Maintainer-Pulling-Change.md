@@ -1,12 +1,7 @@
-<div id="table-of-contents">
-<h2>Table of Contents</h2>
-<div id="text-table-of-contents">
-<ul>
-<li><a href="#sec-1">1. Merging via the Web Interface from GitHub</a></li>
-<li><a href="#sec-2">2. Merging via command line.</a></li>
-</ul>
-</div>
-</div>
+**Table of Contents** 
+
+- [Merging via the Web Interface from GitHub](Maintainer-Pulling-Change#merging-via-the-web-interface-from-github)
+- [Merging via command line.](Maintainer-Pulling-Change#merging-via-command-line)
 
 # Merging via the Web Interface from GitHub
 
