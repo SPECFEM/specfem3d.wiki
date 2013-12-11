@@ -2,7 +2,7 @@ This page gather instructions for developers to contribute in a clean and smooth
 
 ### Use _issues_ to discuss any intended modifications
 GitHub provides a system to track issues. It should be a central place to monitor SPECFEM3D evolution. In particular:
-* Report bug as they occure.
+* Report bug as they occur.
 * Plan modifications.
 
 ### Document your code
