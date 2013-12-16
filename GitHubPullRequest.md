@@ -32,14 +32,16 @@
 </div>
 # Carl's note
 
+> The examples use a fictitious user named _John Doe_ whose github user name is _johndoe_.
+
 ## Git set up
 
 See [Git Book - Getting Started - First-Time Git Setup](http://git-scm.com/book/en/getting-started-first-time-git-setup).
 
 From your local machine, tell git who you are (see ~/.gitconfig)
 
-    git config --global user.name "Carl Tape"
-    git config --global user.email carltape@gmail.com
+    git config --global user.name "John Doe"
+    git config --global user.email john.doe@gmail.com
 
 note: this is only necessary once
 
@@ -49,7 +51,7 @@ note: this is only necessary once
 
 ## Clone my fork onto your local machine
 
-    git clone --recursive https://github.com/carltape/specfem3d.git SPECFEM3D
+    git clone --recursive https://github.com/johndoe/specfem3d.git SPECFEM3D
 
 Not that the *recursive* is for cloning the submodules (the examples
 in our case).
@@ -183,14 +185,14 @@ git can be used either through https or ssh. Ssh is easier to configure for pass
 
          check settings for https
          pacman1 % git remote -v
-         origin    https://github.com/carltape/specfem3d.git (fetch)
-         origin    https://github.com/carltape/specfem3d.git (push)
+         origin    https://github.com/johndoe/specfem3d.git (fetch)
+         origin    https://github.com/johndoe/specfem3d.git (push)
          upstream    https://github.com/geodynamics/specfem3d.git (fetch)
          upstream    https://github.com/geodynamics/specfem3d.git (push)
 
         note: the following setting was critical
 
-        git remote set-url origin https://carltape@github.com/carltape/specfem3d.git
+        git remote set-url origin https://johdoe@github.com/johdoe/specfem3d.git
 
 - Not sure where this enters the workflow:
 
