@@ -1,4 +1,6 @@
-**Table of Contents**
+&nbsp;
+
+### Table of Contents
 
 - [Introduction](Git-Workflow-For-SPECFEM-Codes#introduction)
 - [Repositories](Git-Workflow-For-SPECFEM-Codes#repositories)
