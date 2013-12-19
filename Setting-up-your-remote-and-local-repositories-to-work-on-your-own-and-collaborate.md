@@ -8,7 +8,6 @@
 -   [4 Add local branches](setting-up-your-remote-and-local-repositories-to-work-on-your-own-and-collaborate#4-add-local-branches)
 
 
-***
 
 See also [GitHub Help: Fork A Repo.](https://help.github.com/articles/fork-a-repo)
 
