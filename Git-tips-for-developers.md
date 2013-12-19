@@ -49,7 +49,7 @@
 
 The examples use a fictitious user named _John Doe_ whose github user name is _johndoe_.
 
-## <a id="sec-1-1"></a> 1.1. Git set up 
+### <a id="sec-1-1"></a> 1.1. Git set up 
 
 See [Git Book - Getting Started - First-Time Git Setup](http://git-scm.com/book/en/getting-started-first-time-git-setup).
 
@@ -60,18 +60,18 @@ From your local machine, tell git who you are (see ~/.gitconfig)
 
 note: this is only necessary once
 
-## <a id="sec-1-2"></a> 1.2. Fork a repository 
+### <a id="sec-1-2"></a> 1.2. Fork a repository 
 
 this is done in a web browser, see (<https://help.github.com/articles/fork-a-repo>)
 
-## <a id="sec-1-3"></a> 1.3. Clone my fork onto your local machine 
+### <a id="sec-1-3"></a> 1.3. Clone my fork onto your local machine 
 
     $ git clone --recursive https://github.com/johndoe/specfem3d.git SPECFEM3D
 
 Not that the *recursive* is for cloning the submodules (the examples
 in our case).
 
-## <a id="sec-1-4"></a> 1.4. Configure remotes so that you can pull in updates from the original repository 
+### <a id="sec-1-4"></a> 1.4. Configure remotes so that you can pull in updates from the original repository 
 
     $ cd SPECFEM3D
     $ git remote add upstream https://github.com/geodynamics/specfem3d.git
@@ -85,7 +85,7 @@ in our case).
      * [new branch]      master     -> upstream/master
      * [new branch]      update_temporary -> upstream/update_temporary
 
-## <a id="sec-1-5"></a> 1.5. Setup a tracking branch for the devel on my GitHub repository 
+### <a id="sec-1-5"></a> 1.5. Setup a tracking branch for the devel on my GitHub repository 
 
 This is because when you clone a repository, it generally automatically creates a master branch that tracks origin/master (see [Git Book - Git Branching - Remote branching](http://git-scm.com/book/en/git-branching-remote-branches#Tracking-Branches)). You need to set up a tracking branch for devel:
 
@@ -96,14 +96,14 @@ This is because when you clone a repository, it generally automatically creates 
 
 In the following, we create a new local branch for development. This might not be necessary for smaller code changes and could possibly be done directly on your local devel branch.
 
-## <a id="sec-2-1"></a> 2.1. Create a feature branch for my developments 
+### <a id="sec-2-1"></a> 2.1. Create a feature branch for my developments 
 
 Say we want to work on a new feature called feature24
 
     $ git checkout -b feature24
     Switched to a new branch 'feature24'
 
-## <a id="sec-2-2"></a> 2.2. Make the changes 
+### <a id="sec-2-2"></a> 2.2. Make the changes 
 
 - Modify the code.
 
@@ -123,7 +123,7 @@ Say we want to work on a new feature called feature24
         #
         no changes added to commit (use "git add" and/or "git commit -a")
 
-## <a id="sec-2-3"></a> 2.3. Commit change to feature branch local repository 
+### <a id="sec-2-3"></a> 2.3. Commit change to feature branch local repository 
 
     $ git add go_generate_databases_pbs.bash
     $ git commit -m "Change first line of go_generate_databases_pbs.bash"
@@ -134,7 +134,7 @@ Say we want to work on a new feature called feature24
     # On branch feature24
     nothing to commit, working directory clean
 
-## <a id="sec-2-4"></a> 2.4. Merge feature branch (feature24) branch into our local devel branch 
+### <a id="sec-2-4"></a> 2.4. Merge feature branch (feature24) branch into our local devel branch 
 
     $ git checkout devel
     Switched to branch 'devel'
@@ -144,12 +144,12 @@ Say we want to work on a new feature called feature24
      utils/Cluster/pbs/go_generate_databases_pbs.bash | 4 ++--
      1 file changed, 2 insertions(+), 2 deletions(-)
 
-## <a id="sec-2-5"></a> 2.5. Delete feature branch 
+### <a id="sec-2-5"></a> 2.5. Delete feature branch 
 
     $ git branch -d feature24
     Deleted branch feature24 (was f618395).
 
-## <a id="sec-2-6"></a> 2.6. Check that my local devel branch is in sync with upstream/devel 
+### <a id="sec-2-6"></a> 2.6. Check that my local devel branch is in sync with upstream/devel 
 
 - <a id="sec-2-6-1"></a> fetch the changes 
 
@@ -180,7 +180,7 @@ Say we want to work on a new feature called feature24
 
 # <a id="sec-3"></a> Submit your new contributions to "official" SPECFEM3D version 
 
-## <a id="sec-3-1"></a> 3.1. make pull request from my github page of my forked specfem3d 
+### <a id="sec-3-1"></a> 3.1. make pull request from my github page of my forked specfem3d 
 
 -   go to my forked repository
 
@@ -199,7 +199,7 @@ Say we want to work on a new feature called feature24
 
 -   Click "Clik to create pull request for this comparison".
 
-## <a id="sec-3-2"></a> 3.2. await decision from the code maintainers 
+### <a id="sec-3-2"></a> 3.2. await decision from the code maintainers 
 
 current SPECFEM3D code maintainers are: Matthieu, Dimitri, Daniel and David.
 
