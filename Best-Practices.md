@@ -2,13 +2,13 @@
 
 ### Table of Contents
 
-[Introduction](#introduction) <br>
-[General considerations](#general-considerations) <br>
-&nbsp; &nbsp;  [Use _issues_ to discuss any intended modifications](#use-issues-to-discuss-any-intended-modifications) <br>
-&nbsp; &nbsp;  [Document your code](#document-your-code) <br>
-&nbsp; &nbsp;  [Coding style](#coding-style) <br>
-[Git tips for developers](#git-tips-for-developers) <br>
-[Git tips for maintainers](#git-tips-for-maintainers) <br>
+[Introduction](Best-Practices#introduction) <br>
+[General considerations](Best-Practices#general-considerations) <br>
+&nbsp; &nbsp;  [Use _issues_ to discuss any intended modifications](Best-Practices#use-issues-to-discuss-any-intended-modifications) <br>
+&nbsp; &nbsp;  [Document your code](Best-Practices#document-your-code) <br>
+&nbsp; &nbsp;  [Coding style](Best-Practices#coding-style) <br>
+[Git tips for developers](Best-Practices#git-tips-for-developers) <br>
+[Git tips for maintainers](Best-Practices#git-tips-for-maintainers) <br>
 
 
 # Introduction
