@@ -1,4 +1,6 @@
-![specfem3d](figures/specfem3d.jpg)
+<div align="center">
+[[figures/specfem3d.jpg]]
+</div>
 
 This is SPECFEM3D's development wiki. It intends to gather rules and best practices to let developers and contributing geoscientists to focus on what they do best.
 
