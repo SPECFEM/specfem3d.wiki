@@ -1,4 +1,21 @@
+&nbsp;
+
+### Table of Contents
+
+[Introduction](#introduction) <br>
+[General considerations](#general-considerations) <br>
+&nbsp; &nbsp;  [Use _issues_ to discuss any intended modifications](#use-issues-to-discuss-any-intended-modifications) <br>
+&nbsp; &nbsp;  [Document your code](#document-your-code) <br>
+&nbsp; &nbsp;  [Coding style](#coding-style) <br>
+[Git tips for developers](#git-tips-for-developers) <br>
+[Git tips for maintainers](#git-tips-for-maintainers) <br>
+
+
+# Introduction
+
 This page gather instructions for developers to contribute in a clean and smooth way to the SPECFEM3D package. These are, in general, not new rules to those familiar with software development.
+
+# General considerations
 
 ### Use _issues_ to discuss any intended modifications
 GitHub provides a system to track issues. It should be a central place to monitor SPECFEM3D evolution. In particular:
@@ -10,3 +27,12 @@ Any new code should be fully Doxygen commented. If you have some free time, feel
 
 ### Coding style
 Be consistent with the file you are modifying. It might be best to keep line length under a reasonable number (80, 100? -- to be determined).
+
+# Git tips for developers
+
+We adopt an [Integration-Manager workflow](wiki/Git-Workflow#workflow) which requires some attention for developers to contribute to. Tips and helpful commands useful for SPECFEM developers are describe on the [Git tips for developers page](Git-tips-for-developers).
+
+
+# Git tips for maintainers
+
+Maintainers of the SPECFEM packages find tips and helpful commands on the [Git tips for maintainers page](Git-tips-for-maintainers).
