@@ -110,22 +110,22 @@ List all branches
 If the changes don't pass the tests, tell the developer to fix the problems.
 
 If the changes pass the tests:
-    -   bring the changes into the devel branch.
-        -   if you don't have a local devel branch, create one
+  -   bring the changes into the devel branch.
+      -   if you don't have a local devel branch, create one
 
-                $ git checkout --track origin/devel
+              $ git checkout --track origin/devel
 
-        -   otherwise switch to your local branch
+      -   otherwise switch to your local branch
 
-                $ git checkout devel
+              $ git checkout devel
 
-    -   merge the changes from QA
+  -   merge the changes from QA
 
-            $ git merge QA
+          $ git merge QA
 
-    -   push the changes
+  -   push the changes
 
-            $ git push origin devel
+          $ git push origin devel
 
 
 ### <a id="sec-2-9"></a> 2.9. eventually, merge the changes into the master branch
