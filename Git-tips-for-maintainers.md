@@ -2,9 +2,9 @@
 
 ### Table of Contents
 
-* [Merging via the Web Interface from GitHub](#merging-via-the-web-interface-from-github)
+* [Merging via the Web Interface from GitHub](Git-tips-for-maintainers#merging-via-the-web-interface-from-github)
 
-* [Merging via command line.](#merging-via-command-line)
+* [Merging via command line.](Git-tips-for-maintainers#merging-via-command-line)
   * [setup your local repository](#sec-2-0)
   * [2.1. if you don't already have one, create a tracking branch for origin/QA](#sec-2-1)
   * [2.2. make sure your clone is up to date](#sec-2-2)
