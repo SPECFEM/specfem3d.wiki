@@ -1,3 +1,5 @@
+&nbsp;
+
 ### Table of Contents
 
 * [Merging via the Web Interface from GitHub](#merging-via-the-web-interface-from-github)
