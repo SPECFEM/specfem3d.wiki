@@ -30,7 +30,7 @@ Be consistent with the file you are modifying. It might be best to keep line len
 
 # Git tips for developers
 
-We adopt an [Integration-Manager workflow](Git-Workflow#git-workflow-and-branches) which requires some attention for developers to contribute to. Tips and helpful commands useful for SPECFEM developers are describe on the [Git tips for developers](Git-tips-for-developers) page.
+We adopt an [Integration-Manager workflow](Git-Workflow#git-workflow-and-branches) which requires some attention for developers to contribute to. Tips and helpful commands useful for SPECFEM developers are described on the [Git tips for developers](Git-tips-for-developers) page.
 
 
 # Git tips for maintainers
