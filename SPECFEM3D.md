@@ -1,3 +1,5 @@
+![specfem3d](figures/specfem3d.jpg)
+
 This is SPECFEM3D's development wiki. It intends to gather rules and best practices to let developers and contributing geoscientists to focus on what they do best.
 
 # Repository Layout and Workflow
