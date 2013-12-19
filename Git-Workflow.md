@@ -1,4 +1,6 @@
-# Table of Contents
+&nbsp;
+
+### Table of Contents
 
 [Git Workflow and Branches](Git-Workflow#git-workflow-and-branches)  
 &nbsp; &nbsp; [Workflow](Git-Workflow#workflow)  
