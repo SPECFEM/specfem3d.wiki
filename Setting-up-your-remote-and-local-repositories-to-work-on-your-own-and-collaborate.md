@@ -1,14 +1,19 @@
-See also [GitHub Help: Fork A Repo.](https://help.github.com/articles/fork-a-repo)
+&nbsp;
 
-![](./figures/ForkAndLocalRepo.png)
-
-Table of Contents
------------------
+###Table of Contents
 
 -   [1 Fork PrincetonUniversity/HelloWorld on djlfr GitHub account](setting-up-your-remote-and-local-repositories-to-work-on-your-own-and-collaborate#1-fork-princetonuniversityhelloworld-on-djlfr-github-account)
 -   [2 Clone the Fork on your machine](setting-up-your-remote-and-local-repositories-to-work-on-your-own-and-collaborate#2-clone-the-fork-on-your-machine)
 -   [3 Configure remotes](setting-up-your-remote-and-local-repositories-to-work-on-your-own-and-collaborate#3-configure-remotes)
 -   [4 Add local branches](setting-up-your-remote-and-local-repositories-to-work-on-your-own-and-collaborate#4-add-local-branches)
+
+
+***
+
+See also [GitHub Help: Fork A Repo.](https://help.github.com/articles/fork-a-repo)
+
+![](./figures/ForkAndLocalRepo.png)
+
 
 1 Fork PrincetonUniversity/HelloWorld on djlfr GitHub account
 -------------------------------------------------------------
