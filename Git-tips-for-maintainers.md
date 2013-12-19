@@ -107,9 +107,9 @@ List all branches
 
 ### <a id="sec-2-8"></a> 2.8. merge new changes into devel
 
--   If the changes don't pass the tests, tell the developer to fix the problems.
+If the changes don't pass the tests, tell the developer to fix the problems.
 
--   If the changes pass the tests:
+If the changes pass the tests:
     -   bring the changes into the devel branch.
         -   if you don't have a local devel branch, create one
 
