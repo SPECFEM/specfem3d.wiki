@@ -8,7 +8,7 @@
 <li><a href="#sec-1-2">1.2. Fork a repository</a></li>
 <li><a href="#sec-1-3">1.3. Clone your fork onto your local machine</a></li>
 <li><a href="#sec-1-4">1.4. Configure remotes so that you can pull in updates from the original repository</a></li>
-<li><a href="#sec-1-5">1.5. Setup a tracking branch for the devel branch on my GitHub repository</a></li>
+<li><a href="#sec-1-5">1.5. Setup a tracking branch for the devel branch on your GitHub repository</a></li>
 </ul>
 </ul>
 
