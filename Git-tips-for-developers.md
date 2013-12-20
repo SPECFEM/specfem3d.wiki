@@ -6,26 +6,26 @@
 <ul>
 <li><a href="#sec-1-1">1.1. Git set up</a></li>
 <li><a href="#sec-1-2">1.2. Fork a repository</a></li>
-<li><a href="#sec-1-3">1.3. Clone my fork onto your local machine</a></li>
+<li><a href="#sec-1-3">1.3. Clone your fork onto your local machine</a></li>
 <li><a href="#sec-1-4">1.4. Configure remotes so that you can pull in updates from the original repository</a></li>
-<li><a href="#sec-1-5">1.5. Setup a tracking branch for the devel on my GitHub repository</a></li>
+<li><a href="#sec-1-5">1.5. Setup a tracking branch for the devel branch on my GitHub repository</a></li>
 </ul>
 </ul>
 
 <ul>
 <li><a href="#sec-2">Develop new contributions</a>
 <ul>
-<li><a href="#sec-2-1">2.1. Create a feature branch for my developments</a></li>
+<li><a href="#sec-2-1">2.1. Create a feature branch for your developments</a></li>
 <li><a href="#sec-2-2">2.2. Make the changes</a></li>
-<li><a href="#sec-2-3">2.3. Commit change to feature branch local repository</a></li>
+<li><a href="#sec-2-3">2.3. Commit change to feature branch in local repository</a></li>
 <li><a href="#sec-2-4">2.4. Merge feature branch (feature24) branch into our local devel branch</a></li>
 <li><a href="#sec-2-5">2.5. Delete feature24 branch</a></li>
-<li><a href="#sec-2-6">2.6. Check that my local devel branch is in sync with upstream/devel</a>
+<li><a href="#sec-2-6">2.6. Check that your local devel branch is in sync with upstream/devel</a>
 <ul>
 <li><a href="#sec-2-6-1">2.6.1. fetch the changes</a></li>
 <li><a href="#sec-2-6-2">2.6.2. see what has changed</a></li>
 <li><a href="#sec-2-6-3">2.6.3. merge the potential changes</a></li>
-<li><a href="#sec-2-6-4">2.6.4. push my development to my forked github repository</a></li>
+<li><a href="#sec-2-6-4">2.6.4. push your development to your forked github repository</a></li>
 </ul>
 </li>
 </ul>
@@ -34,7 +34,7 @@
 <ul>
 <li><a href="#sec-3">Submit your new contributions to "official" SPECFEM3D version</a>
 <ul>
-<li><a href="#sec-3-1">3.1. make pull request from my github page of my forked specfem3d</a></li>
+<li><a href="#sec-3-1">3.1. make pull request from your github page of your forked specfem3d</a></li>
 <li><a href="#sec-3-2">3.2. await decision from the code maintainers</a></li>
 </ul>
 </ul>
@@ -62,20 +62,18 @@ note: this is only necessary once
 
 ### <a id="sec-1-2"></a> 1.2. Fork a repository 
 
-this is done in a web browser, see (<https://help.github.com/articles/fork-a-repo>)
+This is done in a web browser, see (<https://help.github.com/articles/fork-a-repo>)
 
-### <a id="sec-1-3"></a> 1.3. Clone my fork onto your local machine 
+### <a id="sec-1-3"></a> 1.3. Clone your fork onto your local machine 
 
-    $ git clone --recursive https://github.com/johndoe/specfem3d.git SPECFEM3D
+    $ git clone --recursive git@github.com:johndoe/specfem3d.git SPECFEM3D
 
-Not that the *recursive* is for cloning the submodules (the examples
-in our case).
+Not that the *recursive* is for cloning the submodules (the examples in this case).
 
 ### <a id="sec-1-4"></a> 1.4. Configure remotes so that you can pull in updates from the original repository 
 
     $ cd SPECFEM3D
     $ git remote add upstream https://github.com/geodynamics/specfem3d.git
-    $ git fetch upstream
 
     $ git fetch upstream
     From https://github.com/geodynamics/specfem3d
@@ -85,20 +83,19 @@ in our case).
      * [new branch]      master     -> upstream/master
      * [new branch]      update_temporary -> upstream/update_temporary
 
-### <a id="sec-1-5"></a> 1.5. Setup a tracking branch for the devel on my GitHub repository 
+### <a id="sec-1-5"></a> 1.5. Setup a tracking branch for the devel branch on your GitHub repository 
 
 This is because when you clone a repository, it generally automatically creates a master branch that tracks origin/master (see [Git Book - Git Branching - Remote branching](http://git-scm.com/book/en/git-branching-remote-branches#Tracking-Branches)). You need to set up a tracking branch for devel:
 
     $ git checkout --track origin/devel
 
-
 # <a id="sec-2"></a> Develop new contributions 
 
 In the following, we create a new local branch for development. This might not be necessary for smaller code changes and could possibly be done directly on your local devel branch.
 
-### <a id="sec-2-1"></a> 2.1. Create a feature branch for my developments 
+### <a id="sec-2-1"></a> 2.1. Create a feature branch for your developments 
 
-Say we want to work on a new feature called feature24
+Say you want to work on a new feature called feature24
 
     $ git checkout -b feature24
     Switched to a new branch 'feature24'
@@ -111,7 +108,7 @@ Say we want to work on a new feature called feature24
 
 - Edit some file.
 
-- then check status
+- Then check status
 
         $ git status
         # On branch feature24
@@ -123,7 +120,7 @@ Say we want to work on a new feature called feature24
         #
         no changes added to commit (use "git add" and/or "git commit -a")
 
-### <a id="sec-2-3"></a> 2.3. Commit change to feature branch local repository 
+### <a id="sec-2-3"></a> 2.3. Commit change to feature branch in local repository 
 
     $ git add go_generate_databases_pbs.bash
     $ git commit -m "Change first line of go_generate_databases_pbs.bash"
@@ -134,7 +131,7 @@ Say we want to work on a new feature called feature24
     # On branch feature24
     nothing to commit, working directory clean
 
-### <a id="sec-2-4"></a> 2.4. Merge feature branch (feature24) branch into our local devel branch 
+### <a id="sec-2-4"></a> 2.4. Merge feature branch (feature24) branch into your local devel branch 
 
     $ git checkout devel
     Switched to branch 'devel'
@@ -149,7 +146,7 @@ Say we want to work on a new feature called feature24
     $ git branch -d feature24
     Deleted branch feature24 (was f618395).
 
-### <a id="sec-2-6"></a> 2.6. Check that my local devel branch is in sync with upstream/devel 
+### <a id="sec-2-6"></a> 2.6. Check that your local devel branch is in sync with upstream/devel 
 
 - <a id="sec-2-6-1"></a> fetch the changes 
 
@@ -166,46 +163,45 @@ Say we want to work on a new feature called feature24
          master
         $ git merge upstream/devel
 
-- <a id="sec-2-6-4"></a> push my development to my forked github repository 
+- <a id="sec-2-6-4"></a> push your development to your forked GitHub repository 
 
         $ git push origin devel
-        X11 forwarding request failed on channel 0
         Counting objects: 22, done.
         Delta compression using up to 8 threads.
         Compressing objects: 100% (6/6), done.
         Writing objects: 100% (6/6), 503 bytes | 0 bytes/s, done.
         Total 6 (delta 5), reused 0 (delta 0)
-        To git@github.com:luet/specfem3d.git
+        To git@github.com:johndoe/specfem3d.git
            4ba0960..f618395  devel -> devel
 
-# <a id="sec-3"></a> Submit your new contributions to "official" SPECFEM3D version 
+# <a id="sec-3"></a> Submit your new contributions to the "official" SPECFEM3D version 
 
-### <a id="sec-3-1"></a> 3.1. make pull request from my github page of my forked specfem3d 
+### <a id="sec-3-1"></a> 3.1. make pull request from GitHub page of your forked specfem3d 
 
--   go to my forked repository
+-   Go to your forked repository
 
--   click "Pull Request"
+-   Click "Pull Request"
 
--   click "New Pull Request"
+-   Click "New Pull Request"
 
--   create a pull-request to push the changes from origin/devel into upstream/QA
-    Note that I am not pushing the origin/devel branch into the
-    upstream/devel branch but into **upstream/QA**. This is so that my
+-   Create a pull-request to push the changes from origin/devel into upstream/QA
+    Note that you are not pushing the origin/devel branch into the
+    upstream/devel branch but into **upstream/QA**. This is so that your
     developments can be tested by the buildbot before being committed to
     the devel branch.
 
 -   Check that the message says "Able to merge - These branches can
-    be automatically merged"/
+    be automatically merged"
 
--   Click "Clik to create pull request for this comparison".
+-   Click "Click to create pull request for this comparison".
 
 ### <a id="sec-3-2"></a> 3.2. await decision from the code maintainers 
 
-current SPECFEM3D code maintainers are: Matthieu, Dimitri, Daniel and David.
+Current SPECFEM3D code maintainers are: Matthieu, Dimitri, Daniel and David.
 
 # <a id="sec-4"></a> Remarks 
 
-git can be used either through https or ssh. Ssh is easier to configure for passwordless.
+git can be used either through https or SSH. SSH is easier to configure for passwordless.
 
 - Not sure why you need to do that:
 
