@@ -180,9 +180,9 @@ Say you want to work on a new feature called feature24
 
 -   Click "New Pull Request"
 
--   Create a pull-request to push the changes from origin/devel into upstream/QA
-    Note that you are not pushing the origin/devel branch into the
-    upstream/devel branch but into **upstream/QA**. This is so that your
+-   Create a pull-request to push the changes from johndoe:devel into geodynamics:QA
+    Note that you are not pushing the johndoe:devel branch into the
+    geodynamics/devel branch but into **geodynamics:QA**. This is so that your
     developments can be tested by the buildbot before being committed to
     the devel branch.
 
