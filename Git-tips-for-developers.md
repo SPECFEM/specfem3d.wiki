@@ -38,10 +38,6 @@
 <li><a href="#sec-3-2">3.2. await decision from the code maintainers</a></li>
 </ul>
 </ul>
-
-<ul>
-<li><a href="#sec-4">4. Remarks</a></li>
-</ul>
 </div>
 </div>
 
@@ -199,27 +195,3 @@ Say you want to work on a new feature called feature24
 
 Current SPECFEM3D code maintainers are: Matthieu, Dimitri, Daniel and David.
 
-# <a id="sec-4"></a> Remarks 
-
-git can be used either through https or SSH. SSH is easier to configure for passwordless.
-
-- Not sure why you need to do that:
-
-  check settings for https
-
-         $ git remote -v
-         origin    https://github.com/johndoe/specfem3d.git (fetch)
-         origin    https://github.com/johndoe/specfem3d.git (push)
-         upstream    https://github.com/geodynamics/specfem3d.git (fetch)
-         upstream    https://github.com/geodynamics/specfem3d.git (push)
-
-  note: the following setting was critical
-
-        $ git remote set-url origin https://johdoe@github.com/johdoe/specfem3d.git
-
-- Not sure where this enters the workflow:
-
-        $ git show-ref master
-        fa99f77f37e1915ce43297ceecab198e7b1d7b65 refs/heads/master
-        4ba09603f72cf6d7df64fbfbdeda2838f826d980 refs/remotes/origin/master
-        4ba09603f72cf6d7df64fbfbdeda2838f826d980 refs/remotes/upstream/master
