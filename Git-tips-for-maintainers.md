@@ -18,7 +18,7 @@
 
 
 # Merging via the Web Interface from GitHub
-
+**Note: I find that merging via the command line leads to simpler Network graph, which in turns makes it easier to understand the history. I suggest that we always merge using the command line.**
 -   Click on the link from the e-mail e.g. https://github.com/geodynamics/specfem2d/pull/11
 -   Make sure that the pull request is into geodynamics:QA
     -   In that case it is not: the developer has request a merge into geodynamics:devel
