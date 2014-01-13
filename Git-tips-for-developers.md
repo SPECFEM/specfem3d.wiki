@@ -66,7 +66,7 @@ This is done in a web browser, see (<https://help.github.com/articles/fork-a-rep
 
 ### <a id="sec-1-3"></a> 1.3. Clone your fork onto your local machine 
 
-    $ git clone --recursive git@github.com:johndoe/specfem3d.git SPECFEM3D
+    $ git clone --recursive https://github.com/johndoe/specfem3d.git SPECFEM3D
 
 Not that the *recursive* is for cloning the submodules (the examples in this case).
 
