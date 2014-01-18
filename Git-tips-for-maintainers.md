@@ -103,7 +103,7 @@ List all branches
 
 ### <a id="sec-2-7"></a> 2.7. wait for the buildbot to run tests on the changes
 
- To be done. QA will automatically be tested with buildbot (http://specbot.princeton.edu:8010/waterfall).
+ To be done. QA will automatically be tested with buildbot (http://seismobot.princeton.edu/).
 
 ### <a id="sec-2-8"></a> 2.8. merge new changes into devel
 
