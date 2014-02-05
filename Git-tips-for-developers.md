@@ -16,23 +16,23 @@
 <li><a href="#sec-2">Develop new contributions</a>
 <ul>
 <li><a href="#sec-2-1">2.1. Make the changes</a></li>
-<li><a href="#sec-2-2">2.2. Commit change to devel branch in local repository</a></li>
+<li><a href="#sec-2-2">2.2. Commit your changes to your local devel branch</a></li>
 <li><a href="#sec-2-3">2.3. Check that your local devel branch is in sync with upstream/devel</a>
 <ul>
-<li><a href="#sec-2-3-1">2.3.1. fetch the changes</a></li>
-<li><a href="#sec-2-3-2">2.3.2. see what has changed</a></li>
-<li><a href="#sec-2-3-3">2.3.3. merge the potential changes</a></li>
-<li><a href="#sec-2-3-4">2.3.4. push your development to your forked github repository</a></li>
+<li><a href="#sec-2-3-1">2.3.1. Fetch the changes</a></li>
+<li><a href="#sec-2-3-2">2.3.2. See what has changed</a></li>
+<li><a href="#sec-2-3-3">2.3.3. Merge the potential changes</a></li>
+<li><a href="#sec-2-3-4">2.3.4. Push your development to your forked github repository</a></li>
 </ul>
 </li>
 </ul>
 </ul>
 
 <ul>
-<li><a href="#sec-3">Submit your new contributions to "official" SPECFEM3D version</a>
+<li><a href="#sec-3">Submit your new contributions to the upstream (geodynamics) repository</a>
 <ul>
-<li><a href="#sec-3-1">3.1. make pull request from your github page of your forked specfem3d</a></li>
-<li><a href="#sec-3-2">3.2. await decision from the code maintainers</a></li>
+<li><a href="#sec-3-1">3.1. Make a pull request from your github page of your forked specfem3d</a></li>
+<li><a href="#sec-3-2">3.2. Await decision from the code maintainers</a></li>
 </ul>
 </ul>
 </div>
@@ -110,7 +110,7 @@ This is because when you clone a repository, it generally automatically creates 
         #
         no changes added to commit (use "git add" and/or "git commit -a")
 
-### <a id="sec-2-2"></a> 2.2. Commit change to devel branch in local repository 
+### <a id="sec-2-2"></a> 2.2. Commit your changes to your local devel branch
 
     $ git add go_generate_databases_pbs.bash
     $ git commit -m "Change first line of go_generate_databases_pbs.bash"
@@ -123,22 +123,22 @@ This is because when you clone a repository, it generally automatically creates 
 
 ### <a id="sec-2-3"></a> 2.3. Check that your local devel branch is in sync with upstream/devel 
 
-- <a id="sec-2-3-1"></a> fetch the changes 
+- <a id="sec-2-3-1"></a> Fetch the changes 
 
         $ git fetch upstream
 
-- <a id="sec-2-3-2"></a> see what has changed 
+- <a id="sec-2-3-2"></a> See what has changed 
 
         $ git diff devel upstream/devel
 
-- <a id="sec-2-3-3"></a> merge the potential changes 
+- <a id="sec-2-3-3"></a> Merge the potential changes 
 
         $ git branch
         * devel
          master
         $ git merge upstream/devel
 
-- <a id="sec-2-6-4"></a> push your development to your forked GitHub repository 
+- <a id="sec-2-6-4"></a> Push your development to your forked GitHub repository 
 
         $ git push origin devel
         Counting objects: 22, done.
@@ -149,9 +149,9 @@ This is because when you clone a repository, it generally automatically creates 
         To git@github.com:johndoe/specfem3d.git
            4ba0960..f618395  devel -> devel
 
-# <a id="sec-3"></a> Submit your new contributions to the "official" SPECFEM3D version 
+# <a id="sec-3"></a> Submit your new contributions to the upstream (geodynamics) repository
 
-### <a id="sec-3-1"></a> 3.1. make pull request from GitHub page of your forked specfem3d 
+### <a id="sec-3-1"></a> 3.1. Make a pull request from GitHub page of your forked specfem3d 
 
 -   Go to your forked repository
 
@@ -168,7 +168,7 @@ This is because when you clone a repository, it generally automatically creates 
 
 -   Click "Click to create pull request for this comparison".
 
-### <a id="sec-3-2"></a> 3.2. await decision from the code maintainers 
+### <a id="sec-3-2"></a> 3.2. Await decision from the code maintainers 
 
 Current SPECFEM3D code maintainers are: Matthieu, Dimitri, Daniel and David.
 
