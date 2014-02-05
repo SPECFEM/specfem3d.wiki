@@ -15,17 +15,14 @@
 <ul>
 <li><a href="#sec-2">Develop new contributions</a>
 <ul>
-<li><a href="#sec-2-1">2.1. Create a feature branch for your developments</a></li>
-<li><a href="#sec-2-2">2.2. Make the changes</a></li>
-<li><a href="#sec-2-3">2.3. Commit change to feature branch in local repository</a></li>
-<li><a href="#sec-2-4">2.4. Merge feature branch (feature24) branch into our local devel branch</a></li>
-<li><a href="#sec-2-5">2.5. Delete feature24 branch</a></li>
-<li><a href="#sec-2-6">2.6. Check that your local devel branch is in sync with upstream/devel</a>
+<li><a href="#sec-2-1">2.1. Make the changes</a></li>
+<li><a href="#sec-2-2">2.2. Commit change to devel branch in local repository</a></li>
+<li><a href="#sec-2-3">2.3. Check that your local devel branch is in sync with upstream/devel</a>
 <ul>
-<li><a href="#sec-2-6-1">2.6.1. fetch the changes</a></li>
-<li><a href="#sec-2-6-2">2.6.2. see what has changed</a></li>
-<li><a href="#sec-2-6-3">2.6.3. merge the potential changes</a></li>
-<li><a href="#sec-2-6-4">2.6.4. push your development to your forked github repository</a></li>
+<li><a href="#sec-2-3-1">2.3.1. fetch the changes</a></li>
+<li><a href="#sec-2-3-2">2.3.2. see what has changed</a></li>
+<li><a href="#sec-2-3-3">2.3.3. merge the potential changes</a></li>
+<li><a href="#sec-2-3-4">2.3.4. push your development to your forked github repository</a></li>
 </ul>
 </li>
 </ul>
@@ -88,8 +85,13 @@ This is because when you clone a repository, it generally automatically creates 
 # <a id="sec-2"></a> Develop new contributions 
 
 
-### <a id="sec-2-2"></a> 2.2. Make the changes 
+### <a id="sec-2-1"></a> 2.1. Make the changes 
+- Check that you are in your devel branch
 
+        $ git branch
+        * devel
+        master
+		
 - Modify the code.
 
         $ cd SPECFEM3D/utils/Cluster/pbs/
@@ -108,7 +110,7 @@ This is because when you clone a repository, it generally automatically creates 
         #
         no changes added to commit (use "git add" and/or "git commit -a")
 
-### <a id="sec-2-3"></a> 2.3. Commit change to feature branch in local repository 
+### <a id="sec-2-2"></a> 2.2. Commit change to devel branch in local repository 
 
     $ git add go_generate_databases_pbs.bash
     $ git commit -m "Change first line of go_generate_databases_pbs.bash"
@@ -119,17 +121,17 @@ This is because when you clone a repository, it generally automatically creates 
     # On branch devel
     nothing to commit, working directory clean
 
-### <a id="sec-2-6"></a> 2.6. Check that your local devel branch is in sync with upstream/devel 
+### <a id="sec-2-3"></a> 2.3. Check that your local devel branch is in sync with upstream/devel 
 
-- <a id="sec-2-6-1"></a> fetch the changes 
+- <a id="sec-2-3-1"></a> fetch the changes 
 
         $ git fetch upstream
 
-- <a id="sec-2-6-2"></a> see what has changed 
+- <a id="sec-2-3-2"></a> see what has changed 
 
         $ git diff devel upstream/devel
 
-- <a id="sec-2-6-3"></a> merge the potential changes 
+- <a id="sec-2-3-3"></a> merge the potential changes 
 
         $ git branch
         * devel
@@ -157,11 +159,9 @@ This is because when you clone a repository, it generally automatically creates 
 
 -   Click "New Pull Request"
 
--   Create a pull-request to push the changes from johndoe:devel into geodynamics:QA
+-   Create a pull-request to push the changes from johndoe:devel into geodynamics:devel
     Note that you are not pushing the johndoe:devel branch into the
-    geodynamics/devel branch but into **geodynamics:QA**. This is so that your
-    developments can be tested by the buildbot before being committed to
-    the devel branch.
+    geodynamics/devel branch but into **geodynamics:devel**. 
 
 -   Check that the message says "Able to merge - These branches can
     be automatically merged"
