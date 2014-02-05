@@ -70,7 +70,6 @@ Not that the *recursive* is for cloning the submodules (the examples in this cas
 
     $ git fetch upstream
     From https://github.com/geodynamics/specfem3d
-     * [new branch]      QA         -> upstream/QA
      * [new branch]      coupling_vadim -> upstream/coupling_vadim
      * [new branch]      devel      -> upstream/devel
      * [new branch]      master     -> upstream/master
