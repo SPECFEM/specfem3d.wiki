@@ -87,14 +87,6 @@ This is because when you clone a repository, it generally automatically creates 
 
 # <a id="sec-2"></a> Develop new contributions 
 
-In the following, we create a new local branch for development. This might not be necessary for smaller code changes and could possibly be done directly on your local devel branch.
-
-### <a id="sec-2-1"></a> 2.1. Create a feature branch for your developments 
-
-Say you want to work on a new feature called feature24
-
-    $ git checkout -b feature24
-    Switched to a new branch 'feature24'
 
 ### <a id="sec-2-2"></a> 2.2. Make the changes 
 
@@ -107,7 +99,7 @@ Say you want to work on a new feature called feature24
 - Then check status
 
         $ git status
-        # On branch feature24
+        # On branch devel
         # Changes not staged for commit:
         #   (use "git add <file>..." to update what will be committed)
         #   (use "git checkout -- <file>..." to discard changes in working directory)
@@ -124,23 +116,8 @@ Say you want to work on a new feature called feature24
      1 file changed, 2 insertions(+), 2 deletions(-)
 
     $ git status
-    # On branch feature24
+    # On branch devel
     nothing to commit, working directory clean
-
-### <a id="sec-2-4"></a> 2.4. Merge feature branch (feature24) branch into your local devel branch 
-
-    $ git checkout devel
-    Switched to branch 'devel'
-    $ git merge feature24
-    Updating 4ba0960..f618395
-    Fast-forward
-     utils/Cluster/pbs/go_generate_databases_pbs.bash | 4 ++--
-     1 file changed, 2 insertions(+), 2 deletions(-)
-
-### <a id="sec-2-5"></a> 2.5. Delete feature branch 
-
-    $ git branch -d feature24
-    Deleted branch feature24 (was f618395).
 
 ### <a id="sec-2-6"></a> 2.6. Check that your local devel branch is in sync with upstream/devel 
 
