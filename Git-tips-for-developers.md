@@ -112,7 +112,7 @@ This is because when you clone a repository, it generally automatically creates 
 ### <a id="sec-2-2"></a> 2.2. Commit your changes to your local devel branch
 
     $ git add go_generate_databases_pbs.bash
-    $ git commit -m "Change first line of go_generate_databases_pbs.bash"
+    $ git commit -a -m "Change first line of go_generate_databases_pbs.bash"
     [feature24 f618395] Change first line of go_generate_databases_pbs.bash
      1 file changed, 2 insertions(+), 2 deletions(-)
 
