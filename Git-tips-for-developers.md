@@ -35,6 +35,10 @@
 <li><a href="#sec-3-2">3.2. Await decision from the code maintainers</a></li>
 </ul>
 </ul>
+
+<ul>
+<li><a href="#sec-4">Suggestions of things to modify on this Wiki page in the future</a>
+</ul>
 </div>
 </div>
 
