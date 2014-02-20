@@ -118,6 +118,8 @@ This is because when you clone a repository, it generally automatically creates 
 
 Note: You can use git commit --amend to fix commits that included accidental changes. (Just do not do it on commits that are already merged to devel.)
 
+Note: You can use git commit -a without the -m option to ask Git to open an editor for you, in which you can type your commit message (very useful if the message is long and/or if you want to type several lines for instance). The editor used is the one that is defined by the EDITOR variable in your .bashrc or .cshrc file. (e.g. setenv EDITOR vim  or similar)
+
     $ git status
     # On branch devel
     nothing to commit, working directory clean
