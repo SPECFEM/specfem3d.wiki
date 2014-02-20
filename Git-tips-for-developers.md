@@ -179,6 +179,8 @@ Current SPECFEM3D code maintainers are: Matthieu, Dimitri, Daniel and David.
 
 Here is a list of suggestions to make the Wiki easier to use for people who are not familiar with GIT, i.e. many of us:
 
+- describe how to download and install "hub" instead of "git", and use it instead (typically defining an alias "alias git hub" in your .bashrc or .cshrc to make this automatic). Encourage people to switch to it. Explain that this can be used to do all the steps described in this Wiki from the command line instead of having to connect to the GitHub web site. Then, give the syntax of the commands to type in order to do that.
+
 - create a copy of Section 2 that would contain only the absolute minimum number of commands to type; keep the current Section 2 as well but make it Section 3; i.e., start with a simpler version in which all the optional commands are removed, and then have a second version of the Section with all the optional commands that people may want to use as well (by optional I mean suppressing all "git status", "git branch" and so on)
 
 - try to come up with a version of the current 3.1 ("Make a pull request from GitHub page") that could be done entirely from the command line without having to switch to the GitHub page; it would be much easier; asking people to switch is a bit confusing
