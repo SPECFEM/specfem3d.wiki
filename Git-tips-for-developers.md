@@ -173,3 +173,30 @@ Note: You can use git commit --amend to fix commits that included accidental cha
 
 Current SPECFEM3D code maintainers are: Matthieu, Dimitri, Daniel and David.
 
+# <a id="sec-4"></a> Suggestions of things to modify on this Wiki page in the future
+
+Here is a list of suggestions to make the Wiki easier to use for people who are not familiar with GIT, i.e. many of us:
+
+- create a copy of Section 2 that would contain only the absolute minimum number of commands to type; keep the current Section 2 as well but make it Section 3; i.e., start with a simpler version in which all the optional commands are removed, and then have a second version of the Section with all the optional commands that people may want to use as well (by optional I mean suppressing all "git status", "git branch" and so on)
+
+- try to come up with a version of the current 3.1 ("Make a pull request from GitHub page") that could be done entirely from the command line without having to switch to the GitHub page; it would be much easier; asking people to switch is a bit confusing
+
+- try to distinguish what needs to be done once and for all and what should be done daily; in other words, the current version of the page does not say what to do with the cloned repo after completing 3.2 "Await decision from the code maintainers"; in 3.2, we should say that awaiting means waiting for an automatic email saying "Your change has been merged"; but then let us also add a new 3.3 (or 4.0) that would tell people what to do the next day or a few days later, when they want to work on the code again, i.e.:
+
+  0/ no need to redo anything on your GitHub web page; no need to fork the repo again; no need to clone it again
+
+  1/ just type this: .............. to update your local repo
+
+  2/ edit your local files and make changes again
+
+  3/ type this: ............. to commit your new changes
+(ideally, for 3/ come up with a command-line solution without any need to go to the GitHub web page; as in my comment above)
+
+  4/ wait for an email telling you that your changes have been accepted and merged
+
+This way, in everyday work people will only need to use these three steps and wait for an email; which is then as simple as the SVN way: svn update when you arrive at the office, work on your local stuff, svn update again and svn commit when you are done.
+
+- create a Section 5 addressing what to do when you are done committing your local changes but your request has not been approved yet, i.e. you have not received the automatic email yet; can you keep working on the code anyway in the meantime? (the answer is yes I guess, if you do not commit anything). But can they keep committing again even if the first changes have not been approved yet?
+
+- tell people that there is no need to ever delete their cloned repos on their GitHub web page; or, if they need to delete them in some cases, tell them when and why.
+
