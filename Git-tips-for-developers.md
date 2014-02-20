@@ -116,6 +116,8 @@ This is because when you clone a repository, it generally automatically creates 
     [feature24 f618395] Change first line of go_generate_databases_pbs.bash
      1 file changed, 2 insertions(+), 2 deletions(-)
 
+Note: You can use git commit --amend to fix commits that included accidental changes. (Just do not do it on commits that are already merged to devel.)
+
     $ git status
     # On branch devel
     nothing to commit, working directory clean
