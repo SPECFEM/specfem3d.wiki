@@ -120,9 +120,9 @@ This is because when you clone a repository, it generally automatically creates 
     [feature24 f618395] Change first line of go_generate_databases_pbs.bash
      1 file changed, 2 insertions(+), 2 deletions(-)
 
-Note: You can use git commit --amend to fix commits that included accidental changes. (Just do not do it on commits that are already merged to devel.)
-
 Note: You can use git commit -a without the -m option to ask Git to open an editor for you, in which you can type your commit message (very useful if the message is long and/or if you want to type several lines for instance). The editor used is the one that is defined by the EDITOR variable in your .bashrc or .cshrc file. (e.g. setenv EDITOR vim  or similar)
+
+Note: You can use git commit --amend to fix commits that included accidental changes. (Just do not do it on commits that are already merged to devel.)
 
     $ git status
     # On branch devel
