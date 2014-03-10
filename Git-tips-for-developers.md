@@ -185,7 +185,13 @@ Current SPECFEM3D code maintainers are: Matthieu, Dimitri, Daniel and David.
 
 # <a id="sec-4"></a> Modifying the EXAMPLES
 
-hhhhhhhhhhhhhhhhhhhhh
+It is OK to keep a single copy of the EXAMPLES even if we have a "devel" and a "master" branch
+for the source code because
+the parent repo records the commit id of the submodule
+to use. When you clone master, you get the commit for EXAMPLES that
+master wants (without the new parameter in Par_file). When you clone
+devel, you get the commit for EXAMPLES that devel wants (with the new
+parameter). 
 
 # <a id="sec-5"></a> Suggestions of things to modify on this Wiki page in the future
 
