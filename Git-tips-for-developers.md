@@ -197,9 +197,13 @@ The EXAMPLES are maintained on a different repo at CIG.
 To modify them, you need to do this:
 
 yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+
 yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+
 yyyyyyyyyyyyyy EXPLAIN HERE HOW TO MODIFY THE EXAMPLES yyyyyyyyyyyyyy
+
 yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+
 yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 
 # <a id="sec-5"></a> Suggestions of things to modify on this Wiki page in the future
