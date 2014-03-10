@@ -37,7 +37,11 @@
 </ul>
 
 <ul>
-<li><a href="#sec-4">Suggestions of things to modify on this Wiki page in the future</a>
+<li><a href="#sec-4">Modifying the EXAMPLES</a>
+</ul>
+
+<ul>
+<li><a href="#sec-5">Suggestions of things to modify on this Wiki page in the future</a>
 </ul>
 </div>
 </div>
@@ -179,7 +183,11 @@ Note: You can use " git commit -a --amend " to fix commits that included acciden
 
 Current SPECFEM3D code maintainers are: Matthieu, Dimitri, Daniel and David.
 
-# <a id="sec-4"></a> Suggestions of things to modify on this Wiki page in the future
+# <a id="sec-4"></a> Modifying the EXAMPLES
+
+hhhhhhhhhhhhhhhhhhhhh
+
+# <a id="sec-5"></a> Suggestions of things to modify on this Wiki page in the future
 
 Here is a list of suggestions to make the Wiki easier to use for people who are not familiar with GIT, i.e. many of us:
 
