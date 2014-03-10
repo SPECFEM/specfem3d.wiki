@@ -193,6 +193,15 @@ master wants (without the new parameter in Par_file). When you clone
 devel, you get the commit for EXAMPLES that devel wants (with the new
 parameter). 
 
+The EXAMPLES are maintained on a different repo at CIG.
+To modify them, you need to do this:
+
+yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+yyyyyyyyyyyyyy EXPLAIN HERE HOW TO MODIFY THE EXAMPLES yyyyyyyyyyyyyy
+yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+
 # <a id="sec-5"></a> Suggestions of things to modify on this Wiki page in the future
 
 Here is a list of suggestions to make the Wiki easier to use for people who are not familiar with GIT, i.e. many of us:
