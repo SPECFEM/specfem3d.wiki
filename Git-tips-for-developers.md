@@ -126,7 +126,8 @@ This is because when you clone a repository, it generally automatically creates 
 
 Note: You can use " git commit -a " without the -m option to ask Git to open an editor for you, in which you can type your commit message (very useful if the message is long and/or if you want to type several lines for instance). The editor used is the one that is defined by the EDITOR variable in your .bashrc or .cshrc file. (e.g. setenv EDITOR vim  or similar)
 
-Note: You can use " git commit -a --amend " to fix commits that included accidental changes. (Just do not do it on commits that are already merged to devel.)
+Note: You can use " git commit -a --amend " to fix commits that included accidental changes. (Just do not do it on commits that are already merged to devel.) Beware that
+git commit --amend on the merge commit will not work correctly. First, being a merge, it really shouldn't contain "extra" changes besides the merging. Second, you shouldn't amend commits that are already public (or at least, in the main repo).
 
     $ git status
     # On branch devel
