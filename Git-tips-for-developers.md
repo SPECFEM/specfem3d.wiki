@@ -211,35 +211,35 @@ git clone --recursive ...
 
 cd EXAMPLES/
 
-# By default, we will have commit <123456> because the outer repository
-#  said that's what it wants.
-# Instead, we checkout master here, because we want to update the
-#  branch for everyone.
+\# By default, we will have commit <123456> because the outer repository
+\#  said that's what it wants.
+\# Instead, we checkout master here, because we want to update the
+\#  branch for everyone.
 git checkout -b origin/master master
 
-# Edit something
+\# Edit something
 vim something...
 
-# Commit
+\# Commit
 git commit -a
 
-# Put the updated examples are on the CIG servers. You will need to
-# find out the correct username and password for this, since it's on
-# CIG, not GitHub.
+\# Put the updated examples are on the CIG servers. You will need to
+\# find out the correct username and password for this, since it's on
+\# CIG, not GitHub.
 git push origin master
 
-# Now the central EXAMPLES repository has our changes, but the outer
-# repository (SPECFEM2D or SPECFEM3D) does not know about them.
+\# Now the central EXAMPLES repository has our changes, but the outer
+\# repository (SPECFEM2D or SPECFEM3D) does not know about them.
 
 cd ..
 
-# Record the new commit that should be used with the outer repo:
+\# Record the new commit that should be used with the outer repo:
 git add EXAMPLES
 
-# Commit
+\# Commit
 git commit -m "Updates EXAMPLES with new example <xyz>"
 
-# Send update to GitHub
+\# Send update to GitHub
 git push origin devel
 
 
