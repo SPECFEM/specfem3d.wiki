@@ -197,15 +197,56 @@ parameter).
 The EXAMPLES are maintained on a different repo at CIG.
 To modify them, you need to do this:
 
-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+There are a couple extra steps you need to do because the EXAMPLES are in a submodule. An important thing to note is that submodules are completely independent repositories. From the outer repository, the submodule just appears "dirty" if you've made changes to it. From the submodule, the outer repository may as well not exist. This independence is important, though, because it ensures that everything is in the state you expect when you clone. This independence has some consequences, though:
 
-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+Firstly, you do not get a branch when you clone recursively. Instead you get the commit that the parent repository says you should get. So if you want to update master of the submodule, you need to explicitly check out master.
 
-yyyyyyyyyyyyyy EXPLAIN HERE HOW TO MODIFY THE EXAMPLES yyyyyyyyyyyyyy
+Second, to commit to the submodule, you need to be in that directory.
 
-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+Third, after committing to the submodule, you need to update the outer repository as well.
 
-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+That explanation might be a bit confusing, so I'll try to explain it in commands:
+
+git clone --recursive ...
+
+cd EXAMPLES/
+
+# By default, we will have commit <123456> because the outer repository
+#  said that's what it wants.
+# Instead, we checkout master here, because we want to update the
+#  branch for everyone.
+git checkout -b origin/master master
+
+# Edit something
+vim something...
+
+# Commit
+git commit -a
+
+# Put the updated examples are on the CIG servers. You will need to
+# find out the correct username and password for this, since it's on
+# CIG, not GitHub.
+git push origin master
+
+# Now the central EXAMPLES repository has our changes, but the outer
+# repository (SPECFEM2D or SPECFEM3D) does not know about them.
+
+cd ..
+
+# Record the new commit that should be used with the outer repo:
+git add EXAMPLES
+
+# Commit
+git commit -m "Updates EXAMPLES with new example <xyz>"
+
+# Send update to GitHub
+git push origin devel
+
+
+One last question you might have is, why am I pushing to the master branch on EXAMPLES? Wouldn't that change the master branch of SPECFEM3D/SPECFEM2D?
+
+The answer is no, because the two repositories are independent. In the master branch of SPECFEM3D, it says "I want commit 123", but in the devel branch, it might say "I want commit 456".
+
 
 # <a id="sec-5"></a> Suggestions of things to modify on this Wiki page in the future
 
