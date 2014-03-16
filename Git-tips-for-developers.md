@@ -194,6 +194,10 @@ master wants (without the new parameter in Par_file). When you clone
 devel, you get the commit for EXAMPLES that devel wants (with the new
 parameter). 
 
+----------------------
+WAY 1 (from Elliott):
+----------------------
+
 The EXAMPLES are maintained on a different repo at CIG.
 To modify them, there are a couple extra steps you need to do because the EXAMPLES are in a submodule. An important thing to note is that submodules are completely independent repositories. From the outer repository, the submodule just appears "dirty" if you've made changes to it. From the submodule, the outer repository may as well not exist. This independence is important, though, because it ensures that everything is in the state you expect when you clone. This independence has some consequences, though:
 
@@ -244,6 +248,19 @@ git push origin devel
 One last question you might have is, why am I pushing to the master branch on EXAMPLES? Wouldn't that change the master branch of SPECFEM3D/SPECFEM2D?
 
 The answer is no, because the two repositories are independent. In the master branch of SPECFEM3D, it says "I want commit 123", but in the devel branch, it might say "I want commit 456".
+
+----------------------
+WAY 2 (from David):
+----------------------
+
+I don't have a graceful way of doing it yet. The problem is that the examples are a submodule hosted at CIG not on GitHub. What I ended up doing is:
+
+1. I cloned the examples submodule separately
+git clone git@vcs.geodynamics.org:specfem2d_examples
+
+2. I then made the changes in the master branch of the examples
+
+3. git push origin master
 
 
 # <a id="sec-5"></a> Suggestions of things to modify on this Wiki page in the future
