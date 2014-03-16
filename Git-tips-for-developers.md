@@ -195,9 +195,7 @@ devel, you get the commit for EXAMPLES that devel wants (with the new
 parameter). 
 
 The EXAMPLES are maintained on a different repo at CIG.
-To modify them, you need to do this:
-
-There are a couple extra steps you need to do because the EXAMPLES are in a submodule. An important thing to note is that submodules are completely independent repositories. From the outer repository, the submodule just appears "dirty" if you've made changes to it. From the submodule, the outer repository may as well not exist. This independence is important, though, because it ensures that everything is in the state you expect when you clone. This independence has some consequences, though:
+To modify them, there are a couple extra steps you need to do because the EXAMPLES are in a submodule. An important thing to note is that submodules are completely independent repositories. From the outer repository, the submodule just appears "dirty" if you've made changes to it. From the submodule, the outer repository may as well not exist. This independence is important, though, because it ensures that everything is in the state you expect when you clone. This independence has some consequences, though:
 
 Firstly, you do not get a branch when you clone recursively. Instead you get the commit that the parent repository says you should get. So if you want to update master of the submodule, you need to explicitly check out master.
 
