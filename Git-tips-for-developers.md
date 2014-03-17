@@ -213,17 +213,21 @@ cd EXAMPLES/
 \#  said that's what it wants.
 \# Instead, we checkout master here, because we want to update the
 \#  branch for everyone.
+
 git checkout -b origin/master master
 
 \# Edit something
+
 vim something...
 
 \# Commit
+
 git commit -a
 
 \# Put the updated examples are on the CIG servers. You will need to
 \# find out the correct username and password for this, since it's on
 \# CIG, not GitHub.
+
 git push origin master
 
 \# Now the central EXAMPLES repository has our changes, but the outer
@@ -232,12 +236,15 @@ git push origin master
 cd ..
 
 \# Record the new commit that should be used with the outer repo:
+
 git add EXAMPLES
 
 \# Commit
+
 git commit -m "Updates EXAMPLES with new example <xyz>"
 
 \# Send update to GitHub
+
 git push origin devel
 
 
