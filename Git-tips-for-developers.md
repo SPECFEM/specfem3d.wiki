@@ -166,18 +166,13 @@ git commit --amend on the merge commit will not work correctly. First, being a m
 ### <a id="sec-3-1"></a> 3.1. Make a pull request from GitHub page of your forked specfem3d 
 
 -   Go to your forked repository
-
 -   Click "Pull Request"
-
 -   Click "New Pull Request"
-
 -   Create a pull-request to push the changes from johndoe:devel into geodynamics:devel
     Note that you are not pushing the johndoe:devel branch into the
     geodynamics/devel branch but into **geodynamics:devel**. 
-
 -   Check that the message says "Able to merge - These branches can
     be automatically merged"
-
 -   Click "Click to create pull request for this comparison".
 
 ### <a id="sec-3-2"></a> 3.2. Await decision from the code maintainers 
@@ -205,47 +200,40 @@ Third, after committing to the submodule, you need to update the outer repositor
 
 That explanation might be a bit confusing, so I'll try to explain it in commands:
 
-git clone --recursive ...
+    git clone --recursive ...
 
-cd EXAMPLES/
+    cd EXAMPLES/
 
-\# By default, we will have commit <123456> because the outer repository said that's what it wants. Instead, we checkout master here, because we want to update the branch for everyone.
+    # By default, we will have commit <123456> because the outer repository said that's what it wants.
+    # Instead, we checkout master here, because we want to update the branch for everyone.
+    git checkout -b origin/master master
 
-git checkout -b origin/master master
+    # Edit something
+    vim something...
 
-\# Edit something
+    # Commit
+    git commit -a
 
-vim something...
+    # Put the updated examples are on the CIG servers. You will need to find out the correct username and
+    # password for this, since it's on CIG, not GitHub.
+    git push origin master
 
-\# Commit
+    # Now the central EXAMPLES repository has our changes, but the outer repository (SPECFEM2D or
+    # SPECFEM3D) does not know about them.
+    cd ..
 
-git commit -a
+    # Record the new commit that should be used with the outer repo:
+    git add EXAMPLES
 
-\# Put the updated examples are on the CIG servers. You will need to find out the correct username and password for this, since it's on CIG, not GitHub.
+    # Commit
+    git commit -m "Updates EXAMPLES with new example <xyz>"
 
-git push origin master
-
-\# Now the central EXAMPLES repository has our changes, but the outer repository (SPECFEM2D or SPECFEM3D) does not know about them.
-
-cd ..
-
-\# Record the new commit that should be used with the outer repo:
-
-git add EXAMPLES
-
-\# Commit
-
-git commit -m "Updates EXAMPLES with new example <xyz>"
-
-\# Send update to GitHub
-
-git push origin devel
-
+    # Send update to GitHub
+    git push origin devel
 
 One last question you might have is, why am I pushing to the master branch on EXAMPLES? Wouldn't that change the master branch of SPECFEM3D/SPECFEM2D?
 
 The answer is no, because the two repositories are independent. In the master branch of SPECFEM3D, it says "I want commit 123", but in the devel branch, it might say "I want commit 456".
-
 
 # <a id="sec-5"></a> Suggestions of things to modify on this Wiki page in the future
 
