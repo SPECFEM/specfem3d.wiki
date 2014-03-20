@@ -206,7 +206,8 @@ That explanation might be a bit confusing, so I'll try to explain it in commands
 
     # By default, we will have commit <123456> because the outer repository said that's what it wants.
     # Instead, we checkout master here, because we want to update the branch for everyone.
-    git checkout -b origin/master master
+    git checkout -b master origin/master
+    # or, if you have the branch already: git checkout master
 
     # Edit something
     vim something...
