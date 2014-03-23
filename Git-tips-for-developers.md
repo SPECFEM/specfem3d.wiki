@@ -1,56 +1,25 @@
-<div id="table-of-contents">
-<h3>Table of Contents</h3>
-<div id="text-table-of-contents">
-<ul>
-<li><a href="#sec-1">Git repository setup</a>
-<ul>
-<li><a href="#sec-1-1">1.1. Git set up</a></li>
-<li><a href="#sec-1-2">1.2. Fork a repository</a></li>
-<li><a href="#sec-1-3">1.3. Clone your fork onto your local machine</a></li>
-<li><a href="#sec-1-4">1.4. Configure remotes so that you can pull in updates from the original repository</a></li>
-<li><a href="#sec-1-5">1.5. Setup a tracking branch for the devel branch on your GitHub repository</a></li>
-</ul>
-</ul>
+### Table of Contents
+ * [Git repository setup](#git-repository-setup)
+     * [Git set up](#git-set-up)
+     * [Fork a repository](#fork-a-repository)
+     * [Clone your fork locally](#clone-your-fork-locally)
+     * [Configure remotes connecting to the original repository](#configure-remotes-connecting-to-the-original-repository)
+     * [Setup a tracking branch for the devel branch of your fork](#setup-a-tracking-branch-for-the-devel-branch-of-your-fork)
+ * [Develop new contributions](#develop-new-contributions)
+     * [Make the changes](#make-the-changes)
+     * [Commit your changes locally](#commit-your-changes-locally)
+     * [Check that you are in sync with upstream](#check-that-you-are-in-sync-with-upstream)
+ * [Submit new contributions upstream (geodynamics)](#submit-new-contributions-upstream-geodynamics)
+     * [Make a pull request from your forked GitHub repository page](#make-a-pull-request-from-your-forked-github-repository-page)
+     * [Await decision from the code maintainers](#await-decision-from-the-code-maintainers)
+ * [Modifying the Examples](#modifying-the-examples)
+ * [Suggestions for future Wiki changes](#suggestions-for-future-wiki-changes)
 
-<ul>
-<li><a href="#sec-2">Develop new contributions</a>
-<ul>
-<li><a href="#sec-2-1">2.1. Make the changes</a></li>
-<li><a href="#sec-2-2">2.2. Commit your changes to your local devel branch</a></li>
-<li><a href="#sec-2-3">2.3. Check that your local devel branch is in sync with upstream/devel</a>
-<ul>
-<li><a href="#sec-2-3-1">2.3.1. Fetch the changes</a></li>
-<li><a href="#sec-2-3-2">2.3.2. See what has changed</a></li>
-<li><a href="#sec-2-3-3">2.3.3. Merge the potential changes</a></li>
-<li><a href="#sec-2-3-4">2.3.4. Push your development to your forked github repository</a></li>
-</ul>
-</li>
-</ul>
-</ul>
-
-<ul>
-<li><a href="#sec-3">Submit your new contributions to the upstream (geodynamics) repository</a>
-<ul>
-<li><a href="#sec-3-1">3.1. Make a pull request from your github page of your forked specfem3d</a></li>
-<li><a href="#sec-3-2">3.2. Await decision from the code maintainers</a></li>
-</ul>
-</ul>
-
-<ul>
-<li><a href="#sec-4">Modifying the EXAMPLES</a>
-</ul>
-
-<ul>
-<li><a href="#sec-5">Suggestions of things to modify on this Wiki page in the future</a>
-</ul>
-</div>
-</div>
-
-# <a id="sec-1"></a> Git repository setup 
+# Git repository setup
 
 The examples use a fictitious user named _John Doe_ whose github user name is _johndoe_.
 
-### <a id="sec-1-1"></a> 1.1. Git set up 
+## Git set up
 
 See [Git Book - Getting Started - First-Time Git Setup](http://git-scm.com/book/en/getting-started-first-time-git-setup).
 
@@ -61,17 +30,17 @@ From your local machine, tell git who you are (see ~/.gitconfig)
 
 note: this is only necessary once
 
-### <a id="sec-1-2"></a> 1.2. Fork a repository 
+## Fork a repository
 
 This is done in a web browser, see (<https://help.github.com/articles/fork-a-repo>)
 
-### <a id="sec-1-3"></a> 1.3. Clone your fork onto your local machine 
+## Clone your fork locally
 
     $ git clone --recursive https://github.com/johndoe/specfem3d.git SPECFEM3D
 
 Not that the *recursive* is for cloning the submodules (the examples in this case).
 
-### <a id="sec-1-4"></a> 1.4. Configure remotes so that you can pull in updates from the original repository 
+## Configure remotes connecting to the original repository
 
     $ cd SPECFEM3D
     $ git remote add upstream https://github.com/geodynamics/specfem3d.git
@@ -83,16 +52,15 @@ Not that the *recursive* is for cloning the submodules (the examples in this cas
      * [new branch]      master     -> upstream/master
      * [new branch]      update_temporary -> upstream/update_temporary
 
-### <a id="sec-1-5"></a> 1.5. Setup a tracking branch for the devel branch on your GitHub repository 
+## Setup a tracking branch for the devel branch of your fork
 
 This is because when you clone a repository, it generally automatically creates a master branch that tracks origin/master (see [Git Book - Git Branching - Remote branching](http://git-scm.com/book/en/git-branching-remote-branches#Tracking-Branches)). You need to set up a tracking branch for devel:
 
     $ git checkout --track origin/devel
 
-# <a id="sec-2"></a> Develop new contributions 
+# Develop new contributions
 
-
-### <a id="sec-2-1"></a> 2.1. Make the changes 
+## Make the changes 
 - Check that you are in your devel branch
 
         $ git branch
@@ -117,7 +85,7 @@ This is because when you clone a repository, it generally automatically creates 
         #
         no changes added to commit (use "git add" and/or "git commit -a")
 
-### <a id="sec-2-2"></a> 2.2. Commit your changes to your local devel branch
+## Commit your changes locally
 
     $ git add go_generate_databases_pbs.bash
     $ git commit -a -m "Change first line of go_generate_databases_pbs.bash"
@@ -133,24 +101,24 @@ git commit --amend on the merge commit will not work correctly. First, being a m
     # On branch devel
     nothing to commit, working directory clean
 
-### <a id="sec-2-3"></a> 2.3. Check that your local devel branch is in sync with upstream/devel 
+## Check that you are in sync with upstream
 
-- <a id="sec-2-3-1"></a> Fetch the changes 
+- Fetch the changes 
 
         $ git fetch upstream
 
-- <a id="sec-2-3-2"></a> See what has changed 
+- See what has changed 
 
         $ git diff devel upstream/devel
 
-- <a id="sec-2-3-3"></a> Merge the potential changes 
+- Merge the potential changes 
 
         $ git branch
         * devel
          master
         $ git merge upstream/devel
 
-- <a id="sec-2-6-4"></a> Push your development to your forked GitHub repository 
+- Push your development to your forked GitHub repository 
 
         $ git push origin devel
         Counting objects: 22, done.
@@ -161,9 +129,9 @@ git commit --amend on the merge commit will not work correctly. First, being a m
         To git@github.com:johndoe/specfem3d.git
            4ba0960..f618395  devel -> devel
 
-# <a id="sec-3"></a> Submit your new contributions to the upstream (geodynamics) repository
+# Submit new contributions upstream (geodynamics)
 
-### <a id="sec-3-1"></a> 3.1. Make a pull request from GitHub page of your forked specfem3d 
+## Make a pull request from your forked GitHub repository page
 
 -   Go to your forked repository
 -   Click "Pull Request"
@@ -175,11 +143,11 @@ git commit --amend on the merge commit will not work correctly. First, being a m
     be automatically merged"
 -   Click "Click to create pull request for this comparison".
 
-### <a id="sec-3-2"></a> 3.2. Await decision from the code maintainers 
+## Await decision from the code maintainers 
 
 Current SPECFEM3D code maintainers are: Matthieu, Dimitri, Daniel and David.
 
-# <a id="sec-4"></a> Modifying the EXAMPLES
+# Modifying the Examples
 
 It is OK to keep a single copy of the EXAMPLES even if we have a "devel" and a "master" branch
 for the source code because
@@ -238,7 +206,7 @@ One last question you might have is, why am I pushing to the master branch on EX
 
 The answer is no, because the two repositories are independent. In the master branch of SPECFEM3D, it says "I want commit 123", but in the devel branch, it might say "I want commit 456".
 
-# <a id="sec-5"></a> Suggestions of things to modify on this Wiki page in the future
+# Suggestions for future Wiki changes
 
 Here is a list of suggestions to make the Wiki easier to use for people who are not familiar with GIT, i.e. many of us:
 
