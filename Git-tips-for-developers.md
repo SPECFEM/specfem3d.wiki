@@ -208,8 +208,8 @@ That explanation might be a bit confusing, so I'll try to explain it in commands
     # Instead, we checkout master here, because we want to update the branch for everyone.
     git checkout master
 
-    # if you are using the SSH protocol instead of the GIT protocol
-    # you also need to type this in order to change the push URL:
+    # You need to change the push URL to use your authenticated SSH key.
+    # Send Eric your public key to gain access.
     git remote set-url --push origin ssh://git@vcs.geodynamics.org/specfem3d_examples
 
     # Edit something
@@ -218,8 +218,7 @@ That explanation might be a bit confusing, so I'll try to explain it in commands
     # Commit
     git commit -a
 
-    # Put the updated examples are on the CIG servers. You will need to find out the correct username and
-    # password for this, since it's on CIG, not GitHub.
+    # Put the updated examples are on the CIG servers.
     git push origin master
 
     # Now the central EXAMPLES repository has our changes, but the outer repository (SPECFEM2D or
