@@ -210,7 +210,7 @@ That explanation might be a bit confusing, so I'll try to explain it in commands
 
     # if you are using the SSH protocol instead of the GIT protocol
     # you also need to type this in order to change the push URL:
-    git remote set-url --push origin ssh://git@vcs.geodynamics.org/specfem2d_examples
+    git remote set-url --push origin ssh://git@vcs.geodynamics.org/specfem3d_examples
 
     # Edit something
     vim something...
