@@ -189,6 +189,10 @@ Updating your local repository is a three stage process:
         $ git submodule update # Only necessary if submodules have changed
         Submodule path 'EXAMPLES': checked out 'bf38c5d4415ed828f173d493adafc1f07c31e7c2'
 
+    You can also apply the above steps to the `master` branch if you wish. As the
+    `master` branch is updated very slowly, it is unlikely you will need to do so
+    very often.
+
     If `git` throws an error about being unable to fast-forward merge, then you
     went against recommendations here and made additional changes. There are two
     possibilities:
