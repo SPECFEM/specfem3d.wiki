@@ -12,6 +12,7 @@
  * [Submit new contributions upstream (geodynamics)](#submit-new-contributions-upstream-geodynamics)
      * [Make a pull request from your forked GitHub repository page](#make-a-pull-request-from-your-forked-github-repository-page)
      * [Await decision from the code maintainers](#await-decision-from-the-code-maintainers)
+ * [Keeping your repository in sync](#keeping-your-repository-in-sync)
  * [Modifying the Examples](#modifying-the-examples)
  * [Suggestions for future Wiki changes](#suggestions-for-future-wiki-changes)
 
@@ -146,6 +147,72 @@ git commit --amend on the merge commit will not work correctly. First, being a m
 ## Await decision from the code maintainers 
 
 Current SPECFEM3D code maintainers are: Matthieu, Dimitri, Daniel and David.
+
+# Keeping your repository in sync
+
+Unless you are using feature branches (which are not described here), you should
+probably wait until your changes are merged before updating your local repository.
+This will avoid generating unnecessary merges or alternate commits. If you are
+familiar with git, you likely already know how to work around these limits.
+
+Updating your local repository is a three stage process:
+
+  - Fetch new commits from upstream (the geodynamics repository):
+
+        $ git fetch upstream
+        remote: Counting objects: 91, done.
+        remote: Compressing objects: 100% (75/75), done.
+        remote: Total 91 (delta 48), reused 34 (delta 16)
+        Unpacking objects: 100% (91/91), done.
+        From https://github.com/geodynamics/specfem3d
+           f36f97e..b87b2a2  devel      -> upstream/devel
+        Fetching submodule EXAMPLES
+        remote: Counting objects: 152, done.
+        remote: Compressing objects: 100% (85/85), done.
+        remote: Total 85 (delta 73), reused 0 (delta 0)
+        Unpacking objects: 100% (85/85), done.
+        From git://vcs.geodynamics.org/specfem3d_examples
+           a87764f..bf38c5d  master     -> origin/master
+
+    You may not see any updates to the submodules if they have not been changed.
+    (The above sample shows an update to the examples.)
+
+  - Fast-forward merge your repository branch with the upstream branch:
+
+        $ git checkout devel # Not necessary if you're already on devel.
+        $ git merge --ff-only upstream/devel
+        Updating f36f97e..b87b2a2
+        Fast-forward
+         DATA/Par_file                                    |    6 +-
+         EXAMPLES                                         |    2 +-
+         2 files changed, 6 insertions(+), 2 deletions(-)
+        $ git submodule update # Only necessary if submodules have changed
+        Submodule path 'EXAMPLES': checked out 'bf38c5d4415ed828f173d493adafc1f07c31e7c2'
+
+    If `git` throws an error about being unable to fast-forward merge, then you
+    went against recommendations here and made additional changes. There are two
+    possibilities:
+
+      - You modified a few files, but did not commit them. You can use the command
+        `git stash` to temporarily store your changes, then `git stash pop` at the
+        end of these instructions to restore the changes.
+      - You modified files _and_ made additional commits. Removing the `--ff-only`
+        flag will allow the merge to proceed, but you may need to resolve conflicts
+        and you will be creating a merge commit. Be sure that is your intended result.
+
+  - Push your local changes to your fork on GitHub:
+
+        $ git push origin devel
+        Counting objects: 230, done.
+        Delta compression using up to 4 threads.
+        Compressing objects: 100% (151/151), done.
+        Writing objects: 100% (162/162), 77.73 KiB | 0 bytes/s, done.
+        Total 162 (delta 120), reused 22 (delta 11)
+        To git@github.com:johndoe/specfem3d.git
+           3d0000c..b87b2a2  devel -> devel
+
+    This step is not strictly necessary. You are free to wait until you have made additional
+    changes before pushing to GitHub.
 
 # Modifying the Examples
 
