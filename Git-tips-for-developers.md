@@ -218,7 +218,6 @@ Updating your local repository is a three stage process:
     This step is not strictly necessary. You are free to wait until you have made additional
     changes before pushing to GitHub.
 
-Important note for all developers: we should never use Release Candidate (rc) versions of any external package used by the SPECFEM codes, only stable versions. For instance, regarding SCOTCH, please do not use e.g. scotch_6.0.1rc2 but rather a stable version such as scotch_5.1.12b.
 
 # Modifying the Examples
 
