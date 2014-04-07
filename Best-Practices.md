@@ -28,6 +28,10 @@ Any new code should be fully Doxygen commented. If you have some free time, feel
 ### Coding style
 Be consistent with the file you are modifying. It might be best to keep line length under a reasonable number (80, 100? -- to be determined).
 
+
+### External tools and libraries
+Important note for all developers: we should never use Release Candidate (rc) versions of any external package used by the SPECFEM codes, only stable versions. For instance, regarding SCOTCH, please do not use e.g. scotch_6.0.1rc2 but rather a stable version such as scotch_5.1.12b.
+
 # Git tips for developers
 
 We adopt an [Integration-Manager workflow](Git-Workflow#git-workflow-and-branches) which requires some attention for developers to contribute to. Tips and helpful commands useful for SPECFEM developers are described on the [Git tips for developers](Git-tips-for-developers) page.
