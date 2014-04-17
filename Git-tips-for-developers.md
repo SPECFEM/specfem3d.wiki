@@ -14,6 +14,7 @@
      * [Await decision from the code maintainers](#await-decision-from-the-code-maintainers)
  * [Keeping your repository in sync](#keeping-your-repository-in-sync)
  * [Modifying the Examples](#modifying-the-examples)
+ * [Suggestions for SPECFEM programmers (independently of Git)](#suggestions-for-specfem-programmers)
  * [Suggestions for future Wiki changes](#suggestions-for-future-wiki-changes)
 
 # Git repository setup
@@ -277,6 +278,10 @@ That explanation might be a bit confusing, so I'll try to explain it in commands
 One last question you might have is, why am I pushing to the master branch on EXAMPLES? Wouldn't that change the master branch of SPECFEM3D/SPECFEM2D?
 
 The answer is no, because the two repositories are independent. In the master branch of SPECFEM3D, it says "I want commit 123", but in the devel branch, it might say "I want commit 456".
+
+# Suggestions for SPECFEM programmers
+
+When programming new features or routines for SPECFEM3D or SPECFEM3D_GLOBE, if you need to use MPI, please do not call MPI directly but rather use of the wrapper routines that you will find in file src/shared/parallel.f90.
 
 # Suggestions for future Wiki changes
 
