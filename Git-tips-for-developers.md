@@ -281,7 +281,7 @@ The answer is no, because the two repositories are independent. In the master br
 
 # Suggestions for SPECFEM programmers
 
-When programming new features or routines for SPECFEM3D or SPECFEM3D_GLOBE, if you need to use MPI, please do not call MPI directly but rather use of the wrapper routines that you will find in file src/shared/parallel.f90.
+When programming new features or routines for SPECFEM3D or SPECFEM3D_GLOBE, if you need to use MPI, please do not call MPI directly but rather use the wrapper routines that you will find in file src/shared/parallel.f90.
 
 # Suggestions for future Wiki changes
 
