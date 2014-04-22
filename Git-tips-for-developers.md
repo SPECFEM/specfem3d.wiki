@@ -244,7 +244,7 @@ To keep your local version of the code up-to-date:
 
 alias gitupdate "git fetch upstream ; git checkout devel ; git merge --ff-only upstream/devel ; git submodule update ; git push origin devel"
 
-And then, to work on the code, all you will ever had to do is type:
+And then, to work on the code, all you will ever have to do is type:
 
 getinitialcopyofthecode     (once and for all, to get the initial copy of the code after a creating a "Fork" on your GitHub web page)
 
