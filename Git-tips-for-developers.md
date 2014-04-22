@@ -246,7 +246,7 @@ alias gitupdate "git fetch upstream ; git checkout devel ; git merge --ff-only u
 
 And then, to work on the code, all you will ever have to do is type:
 
-getinitialcopyofthecode     (once and for all, to get the initial copy of the code after a creating a "Fork" on your GitHub web page)
+getinitialcopyofthecode     (once and for all, to get the initial copy of the code after creating a "Fork" on your GitHub web page)
 
 and then, in everyday work:
 
