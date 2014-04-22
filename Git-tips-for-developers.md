@@ -234,7 +234,7 @@ alias gitcommit "git commit -a"
 
 To push all your local (committed) changes to your GitHub fork and then merge them to the official Git version of SPECFEM using a pull request (this does NOT apply to the "examples" directory because it is not stored at GitHub, see below):
 
-alias gitpush "git push origin devel ; echo 'now go to the GitHub web site to do a merge'"
+alias gitpush "git push origin devel ; echo 'now go to the GitHub web site to do a pull request'"
 
 To push all your local (committed) changes to the examples:
 
