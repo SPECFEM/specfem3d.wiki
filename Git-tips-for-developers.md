@@ -222,7 +222,7 @@ Updating your local repository is a three stage process:
 
 # Useful Aliases
 
-Some developers find it very useful to define aliases once and for all in their .bash_profile or .cshrc file for the most useful sets of Git commands to type, and then use them all the time instead of the classical Git commands above. Here are examples for a .cshrc file:
+Some developers find it very useful to define aliases once and for all in their .bash_profile or .cshrc file for the most useful sets of Git commands to type, and then use them all the time instead of the numerous Git commands above. Here are examples for a .cshrc file:
 
 To get a copy of the "devel" branch of the code once and for all (replace "komatits" with your login at GitHub):
 
