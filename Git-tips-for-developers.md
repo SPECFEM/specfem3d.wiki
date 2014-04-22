@@ -13,6 +13,7 @@
      * [Make a pull request from your forked GitHub repository page](#make-a-pull-request-from-your-forked-github-repository-page)
      * [Await decision from the code maintainers](#await-decision-from-the-code-maintainers)
  * [Keeping your repository in sync](#keeping-your-repository-in-sync)
+ * [Useful aliases](#useful-aliases)
  * [Modifying the Examples](#modifying-the-examples)
  * [Suggestions for SPECFEM programmers (independently of Git)](#suggestions-for-specfem-programmers)
  * [Suggestions for future Wiki changes](#suggestions-for-future-wiki-changes)
@@ -219,6 +220,41 @@ Updating your local repository is a three stage process:
     This step is not strictly necessary. You are free to wait until you have made additional
     changes before pushing to GitHub.
 
+# Useful Aliases
+
+Some developers find it very useful to define aliases once and for all in their .bash_profile or .cshrc file for the most useful sets of Git commands to type, and then use them all the time instead of the classical Git commands above. Here are examples for a .cshrc file:
+
+To get a copy of the "devel" branch of the code once and for all (replace "komatits" with your login at GitHub):
+
+alias getinitialcopyofthecode 'git clone --recursive https://github.com/komatits/specfem3d.git SPECFEM3D ; cd SPECFEM3D/ ; git remote add upstream https://github.com/geodynamics/specfem3d.git ; git fetch upstream ; git remote set-url origin https://komatits@github.com/komatits/specfem3d.git ; git checkout --track origin/devel ; cd examples ; git checkout master ; git remote set-url --push origin ssh://git@vcs.geodynamics.org/specfem3d_examples ; cd .. ; git branch '
+
+To commit all your modified files:
+
+alias gitcommit "git commit -a"
+
+To push all your local (committed) changes to your GitHub fork and then merge them to the official Git version of SPECFEM using a pull request (this does NOT apply to the "examples" directory because it is not stored at GitHub, see below):
+
+alias gitpush "git push origin devel ; echo 'now go to the GitHub web site to do a merge'"
+
+To push all your local (committed) changes to the examples:
+
+alias gitpushexamples "git push origin master"
+
+To keep your local version of the code up-to-date:
+
+alias gitupdate "git fetch upstream ; git checkout devel ; git merge --ff-only upstream/devel ; git submodule update ; git push origin devel"
+
+And then, to work on the code, all you will ever had to do is type:
+
+getinitialcopyofthecode     (once and for all, to get the initial copy of the code after a creating a "Fork" on your GitHub web page)
+
+and then, in everyday work:
+
+gitupdate
+
+gitcommit
+
+gitpush
 
 # Modifying the Examples
 
