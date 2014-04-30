@@ -222,9 +222,7 @@ Updating your local repository is a three stage process:
 
 # Committing only part of your local changes
 
-Git has ways to help with these cases. You can use |git add -p| (which 
-I've always recommended) to selectively add changes to commit and |git 
-commit| (no -a) to commit only those changes. That allows you to split 
+Git has ways to help with these cases. You can use |git add -p| to selectively add changes to commit and |git commit| (no -a) to commit only those changes. That allows you to split 
 changes into logical chunks. Another way, if you're working on something 
 and find a bug, you can use |git stash| to temporarily store your 
 changes, fix the bug and commit it, then |git stash pop| to restore your 
