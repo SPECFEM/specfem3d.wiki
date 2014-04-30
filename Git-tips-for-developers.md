@@ -13,6 +13,7 @@
      * [Make a pull request from your forked GitHub repository page](#make-a-pull-request-from-your-forked-github-repository-page)
      * [Await decision from the code maintainers](#await-decision-from-the-code-maintainers)
  * [Keeping your repository in sync](#keeping-your-repository-in-sync)
+ * [Committing only part of your local changes](#committing-only-part-of-your-local-changes)
  * [Useful aliases](#useful-aliases)
  * [Modifying the Examples](#modifying-the-examples)
  * [Suggestions for SPECFEM programmers (independently of Git)](#suggestions-for-specfem-programmers)
@@ -218,6 +219,16 @@ Updating your local repository is a three stage process:
 
     This step is not strictly necessary. You are free to wait until you have made additional
     changes before pushing to GitHub.
+
+# Committing only part of your local changes
+
+Git has ways to help with these cases. You can use |git add -p| (which 
+I've always recommended) to selectively add changes to commit and |git 
+commit| (no -a) to commit only those changes. That allows you to split 
+changes into logical chunks. Another way, if you're working on something 
+and find a bug, you can use |git stash| to temporarily store your 
+changes, fix the bug and commit it, then |git stash pop| to restore your 
+original work.
 
 # Useful Aliases
 
