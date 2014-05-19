@@ -264,6 +264,8 @@ gitcommit
 
 gitpush
 
+Note (important): Note also that many users find it very useful / crucial to install a high-level GUI interface to GIT, for instance SmartGit ( http://www.syntevo.com/smartgithg ).
+
 # Modifying the Examples
 
 It is OK to keep a single copy of the EXAMPLES even if we have a "devel" and a "master" branch
