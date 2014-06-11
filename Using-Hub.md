@@ -9,34 +9,34 @@ Table of Contents
 -   [2. One-time configuration for each repo](Using-Hub#one-time-configuration-for-each-repo)
 -   [3. Regular usage](Using-Hub#regular-usage)
 
-[One time configurations for all repos](Using-Hub#one-time-configurations-for-all-repos)
+One time configurations for all repos
 ===============================================================================
 
-[Configure ssh-keys](Using-Hub#configure-ssh-keys)
+Configure ssh-keys
 -----------------------------------------
 
 -   [https://help.github.com/articles/generating-ssh-keys](https://help.github.com/articles/generating-ssh-keys)
 
-[Install hub](Using-Hub#install-hub)
+Install hub
 -------------------------
-- Install ruby using your package manager or other means.
+- Install `ruby` using your package manager or other suitable method
 - Download (clone) the hub repo
 
         $ git clone https://github.com/github/hub.git
 
-- Put hub somewhere in your PATH e.g. ~/bin
+- Put `hub` somewhere in your `PATH` e.g. `~/bin`
 
         $ mkdir -p bin
         $ cp hub/bin/hub ~/bin
 
--   alias git to hub. Put it in your .bashrc.
+-   alias `git` to `hub`. Put it in your `.bashrc`.
 
         $ alias git='hub'
 
-[Download our configuration script config\_repo](Using-Hub#download-our-configuration-script-config_repo)
+Download our configuration script `config_repo`
 ------------------------------------------------------------------------------------------------
 
--   Copy/paste the following script in \~/bin/config\_repo
+-   Copy/paste the following script in `~/bin/config_repo`
 
         #! /bin/bash
         # Set configuration for github.
@@ -64,14 +64,14 @@ Table of Contents
 
         $ chmod u+x ~/bin/config_repo
 
-[One-time configuration for each repo](Using-Hub#one-time-configuration-for-each-repo)
+One-time configuration for each repo
 =============================================================================
 
 - Clone the repo on your machine
 
         $ git clone geodynamics/specfem3d
 
-- Checkout the devel branch
+- Checkout the `devel` branch
 
         $ cd specfem3d
         $ git checkout -b devel origin/devel
@@ -83,7 +83,7 @@ Table of Contents
 
         $ git fork
 
-[Regular usage](Using-Hub#regular-usage)
+Regular usage
 ===============================
 
 - update your copy of the repo
