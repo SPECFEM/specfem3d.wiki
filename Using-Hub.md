@@ -19,6 +19,7 @@ Table of Contents
 
 [Install hub](Using-Hub#install-hub)
 -------------------------
+- Install ruby using your package manager or other means.
 - Download (clone) the hub repo
 
         $ git clone https://github.com/github/hub.git
@@ -103,4 +104,6 @@ Table of Contents
 
 - Create a pull-request to get your changes into the main repo
 
-        $ git pull-request 
+        $ git pull-request
+
+Note: It is not necessary to create a pull request for _every_ commit you make. If you are creating a large change and know it will have no chance of compiling, you can save buildbot resources by submitting the pull request after making 2 or 3 commits instead.
