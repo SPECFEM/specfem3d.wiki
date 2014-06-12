@@ -24,12 +24,15 @@ Install hub
 
         $ git clone https://github.com/github/hub.git
 
-- Put `hub` somewhere in your `PATH` e.g. `~/bin`
+- Install `hub` somewhere in your `PATH` e.g. `~/bin`
 
-        $ mkdir -p bin
-        $ cp hub/bin/hub ~/bin
+        $ mkdir -p ~/bin
+        $ cd hub
+        $ rake install prefix=~/bin
+        $ cd ~/bin
+        $ ln -s bin/hub
 
--   alias `git` to `hub`. Put it in your `.bashrc`.
+- Alias `git` to `hub`. Put it in your `.bashrc`.
 
         $ alias git='hub'
 
