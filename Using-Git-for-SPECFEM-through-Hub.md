@@ -94,9 +94,9 @@ Regular daily usage
 
         $ git pull
 
-- make some changes 
+- make some changes to any file you want using your favorite editor (in the line below we use `vi` as an example)
 
-        $ vim some_file.f90
+        $ vi some_file.f90
 
 - commit your changes locally
 
