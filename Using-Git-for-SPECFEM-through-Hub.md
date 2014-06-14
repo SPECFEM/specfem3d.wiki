@@ -17,8 +17,6 @@ Configure ssh-keys for GitHub
 
 -   [https://help.github.com/articles/generating-ssh-keys](https://help.github.com/articles/generating-ssh-keys)
 
-If you already have SSH keys on your machine, in the Web page above you can ignore the first part and simply upload your existing key to GitHub.
-
 Install hub
 -------------------------
 - Install the package called `ruby` using your package manager or any other suitable method (for instance on Linux machines you can type `sudo apt-get install ruby` or `sudo yum install ruby` or similar)
