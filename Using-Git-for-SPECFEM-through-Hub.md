@@ -19,8 +19,9 @@ Configure ssh-keys
 
 Install hub
 -------------------------
-- Install `ruby` using your package manager or other suitable method
-- Download (clone) the hub repo
+- Install the package `ruby` using your package manager or other suitable method (for instance on Linux machines you can type `sudo apt-get install ruby` or `sudo yum install ruby` or similar)
+
+- Download the package called `hub`:
 
         $ git clone https://github.com/github/hub.git
 
@@ -32,7 +33,7 @@ Install hub
         $ cd ~/bin
         $ ln -s bin/hub
 
-- Alias `git` to `hub`. Put it in your `.bashrc`.
+- Permanently alias `git` to `hub`. Put it in your `.bashrc`. Make sure the path where you have installed `hub` is executable and is in your `PATH`.
 
         $ alias git='hub'
 
