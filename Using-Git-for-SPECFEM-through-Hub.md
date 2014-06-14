@@ -98,7 +98,7 @@ Regular daily usage
 
         $ vi some_file.f90
 
-- commit your changes locally
+- commit your changes locally, adding a very short message (one line) explaining what you have changed
 
         $ git commit -a -m "Explain your commit"
 
