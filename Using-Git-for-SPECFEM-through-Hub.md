@@ -110,4 +110,4 @@ Regular daily usage
 
         $ git pull-request
 
-Note (optional): It is not necessary to create a pull request for _every_ commit you make if you do not want to, you can safely submit pull requests after making a few commits instead if you prefer.
+Note (optional): It is not strictly necessary to create a pull request for _every_ commit you make if you do not want to, you can safely submit pull requests after making a few commits instead if you prefer.
