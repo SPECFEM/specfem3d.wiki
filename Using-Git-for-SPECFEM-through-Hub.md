@@ -19,7 +19,7 @@ Configure ssh-keys
 
 Install hub
 -------------------------
-- Install the package called `ruby` using your package manager or other suitable method (for instance on Linux machines you can type `sudo apt-get install ruby` or `sudo yum install ruby` or similar)
+- Install the package called `ruby` using your package manager or any other suitable method (for instance on Linux machines you can type `sudo apt-get install ruby` or `sudo yum install ruby` or similar)
 
 - Download the package called `hub`:
 
