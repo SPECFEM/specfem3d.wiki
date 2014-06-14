@@ -2,7 +2,7 @@ Table of Contents
 -----------------
 
 -   [1. One time configurations for all repos](Using-Git-for-SPECFEM-through-Hub#one-time-configurations-for-all-repos)
-    -   [1.1. Configure ssh-keys](Using-Git-for-SPECFEM-through-Hub#configure-ssh-keys)
+    -   [1.1. Configure ssh-keys for GitHub](Using-Git-for-SPECFEM-through-Hub#configure-ssh-keys-for-github)
     -   [1.2. Install hub](Using-Git-for-SPECFEM-through-Hub#install-hub)
     -   [1.3. Download our configuration script config\_repo](Using-Git-for-SPECFEM-through-Hub#download-our-configuration-script-config_repo)
 
@@ -12,7 +12,7 @@ Table of Contents
 One time configurations for all repos
 ===============================================================================
 
-Configure ssh-keys
+Configure ssh-keys for GitHub
 -----------------------------------------
 
 -   [https://help.github.com/articles/generating-ssh-keys](https://help.github.com/articles/generating-ssh-keys)
