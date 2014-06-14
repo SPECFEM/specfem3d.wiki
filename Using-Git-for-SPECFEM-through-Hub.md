@@ -109,4 +109,4 @@ Regular usage
 
         $ git pull-request
 
-Note: It is not necessary to create a pull request for _every_ commit you make. If you are creating a large change and know it will have no chance of compiling, you can save buildbot resources by submitting the pull request after making 2 or 3 commits instead.
+Note (optional): It is not necessary to create a pull request for _every_ commit you make if you do not want to, you can safely submit pull requests after making a few commits instead if you prefer.
