@@ -21,6 +21,8 @@ Install hub
 
 -   Install the package called `ruby` using your package manager or any other suitable method (for instance on Linux machines you can type `sudo apt-get install ruby` or `sudo yum install ruby` or similar)
 
+-   Install the package called `rake` using your package manager or any other suitable method (for instance on Linux machines you can type `sudo apt-get install rake` or `sudo yum install rake` or similar)
+
 -   Download the package called `hub`:
 
         $ git clone https://github.com/github/hub.git
