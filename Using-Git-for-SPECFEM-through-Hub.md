@@ -107,6 +107,13 @@ Regular daily usage
 
         $ git commit -a -m "Explain your commit"
 
+
+-   if you want,  before committing your changes as explained in the line above, you can check the changes that will get committed by typing one of these two commands:
+
+        $ git status -m
+
+        $ git diff
+
 -   push your changes to your GitHub fork
 
         $ git push
