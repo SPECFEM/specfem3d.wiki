@@ -15,7 +15,7 @@ One time configurations for all repos
 Open a free account at GitHub
 -----------------------------
 
-If you do not already have one, you will need to open a free account at <https://github.com>. In order to become a contributor / developer for SPECFEM you do NOT need to create any account on our Web site nor to get access rights from us, the only thing you will need is a GitHub account.
+-   If you do not already have one, you will need to open a free account at <https://github.com>. In order to become a contributor / developer for SPECFEM you do NOT need to create any account on our Web site nor to get access rights from us, the only thing you will need is a GitHub account.
 
 Configure ssh-keys for GitHub
 -----------------------------
