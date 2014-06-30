@@ -1,6 +1,7 @@
 **Table of Contents**
 
 - [One time configurations for all repos](#one-time-configurations-for-all-repos)
+  - [Open a free account at GitHub](#open-a-free-account-at-github)
   - [Configure ssh-keys for GitHub](#configure-ssh-keys-for-github)
   - [Install hub](#install-hub)
   - [Download our configuration script `config_repo`](#download-our-configuration-script-config_repo)
@@ -10,6 +11,11 @@
 
 One time configurations for all repos
 =====================================
+
+Open a free account at GitHub
+-----------------------------
+
+If you do not already have one, you will need to open a free account at <https://github.com>. In order to become a contributor / developer for SPECFEM you do NOT need to create any account on our Web site nor to get access rights from us, the only thing you will need is a GitHub account.
 
 Configure ssh-keys for GitHub
 -----------------------------
