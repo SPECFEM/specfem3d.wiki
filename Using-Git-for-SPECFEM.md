@@ -1,16 +1,16 @@
 **Table of Contents**
 
-- [One time configurations for all repos](#one-time-configurations-for-all-repos)
+- [One time configurations for all repositories](#one-time-configurations-for-all-repositories)
   - [Open a free account at GitHub](#open-a-free-account-at-github)
   - [Configure ssh-keys for GitHub](#configure-ssh-keys-for-github)
   - [Install hub](#install-hub)
   - [Download our configuration script `config_repo`](#download-our-configuration-script-config_repo)
-- [One-time configuration for each repo](#one-time-configuration-for-each-repo)
+- [One-time configuration for each repository](#one-time-configuration-for-each-repository)
 - [Regular daily usage](#regular-daily-usage)
 
 
-One time configurations for all repos
-=====================================
+One time configurations for all repositories
+============================================
 
 Open a free account at GitHub
 -----------------------------
@@ -87,10 +87,10 @@ Download our configuration script `config_repo`
 
         $ chmod u+x ~/bin/config_repo
 
-One-time configuration for each repo
-====================================
+One-time configuration for each repository
+==========================================
 
--   Clone the repo on your machine (VERY IMPORTANT: in what follows the example is given for `specfem3d`, but you can replace that with `specfem2d` or `specfem3d_globe` if you want to use any of the other two packages)
+-   Clone the repository on your machine (VERY IMPORTANT: in what follows the example is given for `specfem3d`, but you can replace that with `specfem2d` or `specfem3d_globe` if you want to use any of the other two packages)
 
         $ git clone geodynamics/specfem3d
 
@@ -103,14 +103,14 @@ One-time configuration for each repo
 
         $ config_repo your_github_name
 
--   create a fork (a copy of the repo on your GitHub account)
+-   create a fork (a copy of the repository on your GitHub account)
 
         $ git fork
 
 Regular daily usage
 ===================
 
--   update your copy of the repo
+-   update your copy of the repository
 
         $ git pull
 
@@ -126,7 +126,7 @@ Regular daily usage
 
         $ git push
 
--   Create a pull-request to get your changes into the main repo
+-   Create a pull-request to get your changes into the main repository
 
         $ git pull-request
 
