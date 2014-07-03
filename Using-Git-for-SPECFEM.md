@@ -27,9 +27,9 @@ Install hub
 
 -   Install the package called `ruby` using your package manager or any other suitable method (for instance on Linux Ubuntu machines you can type `sudo apt-get install ruby` or `sudo yum install ruby` or similar)
 
--   Install the package called `rake` using your package manager or any other suitable method (for instance on Linux Ubuntu machines you can type `sudo apt-get install rake` or `sudo yum install rake` or similar)
-
 -   Install the package called `libopenssl-ruby` using your package manager or any other suitable method (for instance on Linux Ubuntu machines you can type `sudo apt-get install libopenssl-ruby` or `sudo yum install libopenssl-ruby` or similar)
+
+-   Install the package called `rake` using your package manager or any other suitable method (for instance on Linux Ubuntu machines you can type `sudo apt-get install rake` or `sudo yum install rake` or similar)
 
 -   On some Linux systems (for instance Red Hat Linux) you will need to type `sudo yum install rubygem-rake-compiler` or similar instead to install the two above packages
 
