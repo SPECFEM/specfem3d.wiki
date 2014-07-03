@@ -113,7 +113,7 @@ sudo yum install curl-devel expat-devel gettext-devel openssl-devel zlib-devel
 
 or
 
-sudo apt-get install libcurl4-gnutls-dev libexpat1-dev gettext libz-dev libssl-dev
+sudo apt-get install libcurl4-gnutls-dev libexpat1-dev gettext libz-dev libssl-dev ssh expat zlib1g zlib1g-dev tk python
 
 and then, to install the new version of Git from its source code, type this:
 
@@ -125,17 +125,13 @@ cd src
 
 git clone git://git.kernel.org/pub/scm/git/git.git
 
+sudo apt-get remove git-core
+
 cd git
 
-make prefix=~/bin/git
+make prefix=/usr/local all
 
-make install prefix=~/bin/git
-
-and make sure that $HOME/bin/git/bin is in the front of your PATH environment variable e.g., in your .bashrc file:
-
-export PATH=$HOME/bin/git/bin:$PATH
-
-source ~/.bashrc
+sudo make install prefix=/usr/local
 
 -   create a fork (a copy of the repository on your GitHub account)
 
