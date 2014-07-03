@@ -78,7 +78,7 @@ Download our configuration script `config_repo`
         fi
 
         if [ "$GITVERSIONMAJOR" -eq 1 ] ; then
-        if [ "$GITVERSION" -le 7 ] ; then
+        if [ "$GITVERSIONMINOR" -le 7 ] ; then
           echo "git version >= 1.8 is needed for the scripts to work, but you have"
           git --version
           echo "please install git version >= 1.8 and try again"
