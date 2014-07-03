@@ -54,7 +54,7 @@ Download our configuration script `config_repo`
 
 -   Copy/paste the following script in `~/bin/config_repo`
 
-        #! /bin/bash
+        #!/bin/bash
         # Set configuration for github.
         # Configuration is saved in .git/config
 
