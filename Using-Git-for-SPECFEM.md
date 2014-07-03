@@ -65,6 +65,7 @@ Download our configuration script `config_repo`
 
         GITHUB_USER=$1
 
+        git config --global url."https://".insteadOf git:// 
         git config branch.master.remote origin
         git config branch.master.merge master
         git config branch.master.pushremote $GITHUB_USER
