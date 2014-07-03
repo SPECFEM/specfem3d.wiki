@@ -109,9 +109,9 @@ One-time configuration for each repository
 
 First you need the following packages to be installed (they might already be installed, they are fairly common):
 
-yum install curl-devel expat-devel gettext-devel openssl-devel zlib-devel
+sudo yum install curl-devel expat-devel gettext-devel openssl-devel zlib-devel
 
-(on some systems you will need to run "apt-get install curl-devel expat-devel gettext-devel openssl-devel zlib-devel" instead)
+(on some systems you will need to run " sudo apt-get install curl-devel expat-devel gettext-devel openssl-devel zlib-devel " instead)
 
 and then, to install the new version of Git from its source code:
 
