@@ -99,9 +99,32 @@ One-time configuration for each repository
         $ cd specfem3d
         $ git checkout -b devel origin/devel
 
--   Call our configure
+-   Call our configuration script
 
         $ config_repo your_github_name
+
+-   If (and only if) calling our configuration script gives you an error message telling you that you have an old version of Git and that you need to install Git version 1.8 or above instead, you can do this (and then try to run the configuration script again):
+
+First you need the following packages to be installed (they might already be installed, they are fairly common):
+
+yum install curl-devel expat-devel gettext-devel openssl-devel zlib-devel
+
+(on some systems you will need to run "apt-get install curl-devel expat-devel gettext-devel openssl-devel zlib-devel" instead)
+
+and then, to install the new version of Git from its source code:
+
+cd $HOME
+mkdir bin/git src
+cd src
+git clone git://git.kernel.org/pub/scm/git/git.git
+cd git
+make prefix=~/bin/git
+make install prefix=~/bin/git
+
+and make sure that $HOME/bin/git/bin is in the front of your PATH environment variable e.g., in your .bashrc file:
+export PATH=$HOME/bin/git/bin:$PATH
+
+source ~/.bashrc
 
 -   create a fork (a copy of the repository on your GitHub account)
 
