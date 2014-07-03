@@ -107,23 +107,34 @@ One-time configuration for each repository
 
 -   If (and only if) calling our configuration script gives you an error message telling you that you have an old version of Git and that you need to install Git version 1.8 or above instead, you can do this (and then try to run the configuration script again):
 
-First you need the following packages to be installed (they might already be installed, they are fairly common):
+First (that is optional on some systems) you may need the following packages to be installed (they might already be installed, they are fairly common):
 
 sudo yum install curl-devel expat-devel gettext-devel openssl-devel zlib-devel
 
-(on some systems you will need to run " sudo apt-get install curl-devel expat-devel gettext-devel openssl-devel zlib-devel " instead)
+and/or
 
-and then, to install the new version of Git from its source code:
+sudo apt-get install libcurl4-openssl-dev
+
+(on some systems you will need to run " sudo apt-get install " instead of " sudo yum install ")
+
+and then, to install the new version of Git from its source code, type this:
 
 cd $HOME
+
 mkdir bin/git src
+
 cd src
+
 git clone git://git.kernel.org/pub/scm/git/git.git
+
 cd git
+
 make prefix=~/bin/git
+
 make install prefix=~/bin/git
 
 and make sure that $HOME/bin/git/bin is in the front of your PATH environment variable e.g., in your .bashrc file:
+
 export PATH=$HOME/bin/git/bin:$PATH
 
 source ~/.bashrc
