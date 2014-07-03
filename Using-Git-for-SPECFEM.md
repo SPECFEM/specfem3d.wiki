@@ -116,7 +116,7 @@ One-time configuration for each repository
 
         $ config_repo your_github_name
 
--   If (and only if) calling our configuration script gives you an error message telling you that you have an old version of Git and that you need to install Git version 1.8 or above instead, you can do this (and then try to run the configuration script again):
+-   If (and only if) calling our configuration script gives you an error message telling you that you have an old version of Git and that you need to install Git version 1.8 or above instead, you can do this to install Git version 1.8 (and then try to run the configuration script again):
 
 First (that is optional on some systems) you will need the following packages to be installed (they might already be installed, they are fairly common):
 
