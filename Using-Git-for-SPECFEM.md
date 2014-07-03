@@ -70,20 +70,11 @@ Download our configuration script `config_repo`
         GITVERSIONMAJOR=`git --version | head -1 | cut -f 3 -d " " | cut -c 1`
         GITVERSIONMINOR=`git --version | head -1 | cut -f 3 -d " " | cut -c 3`
 
-        if [ "$GITVERSIONMAJOR" -eq 0 ] ; then
+        if [[ "$GITVERSIONMAJOR" -eq 0 || ("$GITVERSIONMAJOR" -eq 1 && "$GITVERSIONMINOR" -le 7) ]]; then
           echo "git version >= 1.8 is needed for the scripts to work, but you have"
           git --version
           echo "please install git version >= 1.8 and try again"
           exit -1
-        fi
-
-        if [ "$GITVERSIONMAJOR" -eq 1 ] ; then
-        if [ "$GITVERSIONMINOR" -le 7 ] ; then
-          echo "git version >= 1.8 is needed for the scripts to work, but you have"
-          git --version
-          echo "please install git version >= 1.8 and try again"
-          exit -1
-        fi
         fi
 
         git config --global url."https://".insteadOf git:// 
