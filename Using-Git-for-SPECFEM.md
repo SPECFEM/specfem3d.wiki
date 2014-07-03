@@ -144,7 +144,7 @@ make prefix=/usr/local all
 
 sudo make install prefix=/usr/local
 
--   create a fork (a copy of the repository on your GitHub account)
+-   create a fork (a copy of the repository on your GitHub account) (do this only once, i.e. if you are using several computers, each with a copy of the code, then run "git fork" on the first machine only, no need to do it when you create copies on the other machines later)
 
         $ git fork
 
