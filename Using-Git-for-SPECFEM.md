@@ -107,15 +107,13 @@ One-time configuration for each repository
 
 -   If (and only if) calling our configuration script gives you an error message telling you that you have an old version of Git and that you need to install Git version 1.8 or above instead, you can do this (and then try to run the configuration script again):
 
-First (that is optional on some systems) you may need the following packages to be installed (they might already be installed, they are fairly common):
+First (that is optional on some systems) you will need the following packages to be installed (they might already be installed, they are fairly common):
 
 sudo yum install curl-devel expat-devel gettext-devel openssl-devel zlib-devel
 
-and/or
+or
 
-sudo apt-get install libcurl4-openssl-dev
-
-(on some systems you will need to run " sudo apt-get install " instead of " sudo yum install ")
+sudo apt-get install libcurl4-gnutls-dev libexpat1-dev gettext libz-dev libssl-dev
 
 and then, to install the new version of Git from its source code, type this:
 
