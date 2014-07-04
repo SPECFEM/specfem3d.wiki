@@ -158,7 +158,7 @@ Regular daily usage
 
         $ git push
 
--   Create a pull-request to get your changes into the main repository
+-   Create a pull-request to get your changes into the main repository (this is needed only once for each change; if you are fixing an existing change after receiving an error message from our BuildBot code-consistency checking system, you need the "git push" above again but you do NOT need to create a pull request a second time)
 
         $ git pull-request
 
