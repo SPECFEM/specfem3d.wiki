@@ -94,7 +94,7 @@ Download our configuration script `config_repo`
 One-time configuration for each repository
 ==========================================
 
--   Clone the repository on your machine (VERY IMPORTANT: in what follows the example is given for `specfem3d`, but you can replace that with `specfem2d` or `specfem3d_globe` if you want to use any of the other two packages)
+-   Clone the repository on your machine (`VERY IMPORTANT`: in what follows the example is given for `specfem3d`, but you can replace that with `specfem2d` or `specfem3d_globe` if you want to use any of the other two packages)
 
         $ git clone geodynamics/specfem3d
 
