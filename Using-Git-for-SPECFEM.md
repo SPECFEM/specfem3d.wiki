@@ -154,6 +154,11 @@ Regular daily usage
 
         $ git commit -a -m "Explain your commit"
 
+-   (optional) if you want to check what has changed (and thus what will be committed) before typing the `git commit` above, you can type one or both of these two commands:
+
+        $ git status -s
+        $ git diff
+
 -   push your changes to your GitHub fork
 
         $ git push
