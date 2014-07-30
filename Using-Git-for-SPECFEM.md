@@ -68,7 +68,7 @@ Install hub
 
         $ cd hub
         $ mkdir -p ~/bin
-        $ chmod +x ~/bin
+        $ chmod u+x ~/bin
         $ rake install prefix=~
 
 -   Make sure `~/bin` is in your `PATH`
