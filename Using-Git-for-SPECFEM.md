@@ -3,6 +3,7 @@
 - [One time configurations for all repositories](#one-time-configurations-for-all-repositories)
   - [Open a free account at GitHub](#open-a-free-account-at-github)
   - [Configure ssh-keys for GitHub](#configure-ssh-keys-for-github)
+  - [Make sure your version of Git is version 1.8 or greater](#make-sure-your-version-of-git-is-version-1.8-or-greater)
   - [Install hub](#install-hub)
   - [Download our configuration script `config_repo`](#download-our-configuration-script-config_repo)
 - [One-time configuration for each repository](#one-time-configuration-for-each-repository)
@@ -21,6 +22,11 @@ Configure ssh-keys for GitHub
 -----------------------------
 
 -   <https://help.github.com/articles/generating-ssh-keys>
+
+Make sure your version of Git is version 1.8 or greater
+-------------------------------------------------------
+
+bla bla bla
 
 Install hub
 -----------
@@ -107,34 +113,6 @@ One-time configuration for each repository
 -   Call our configuration script
 
         $ config_repo your_github_name
-
--   If (and only if) calling our configuration script gives you an error message telling you that you have an old version of Git and that you need to install Git version 1.8 or above instead, you can do this to install Git version 1.8 (and then try to run the configuration script again):
-
-First (that is optional on some systems) you will need the following packages to be installed (they might already be installed, they are fairly common):
-
-sudo yum install curl-devel expat-devel gettext-devel openssl-devel zlib-devel
-
-or
-
-sudo apt-get install libcurl4-gnutls-dev libexpat1-dev gettext libz-dev libssl-dev ssh expat zlib1g zlib1g-dev tk python
-
-and then, to install the new version of Git from its source code, type this:
-
-cd $HOME
-
-mkdir bin/git src
-
-cd src
-
-git clone git://git.kernel.org/pub/scm/git/git.git
-
-sudo apt-get remove git-core
-
-cd git
-
-make prefix=/usr/local all
-
-sudo make install prefix=/usr/local
 
 -   create a fork (a copy of the repository on your GitHub account) (do this only once, i.e. if you are using several computers, each with a copy of the code, then run "git fork" on the first machine only, no need to do it when you create copies on the other machines later)
 
