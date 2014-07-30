@@ -30,7 +30,7 @@ You need to have a version of Git greater or equal to 1.8, thus type:
 
         $ git --version
 
-and if the version number displayed is 1.8 or greater everything is OK, otherwise you need to install a more recent version by doing this: first (that is optional on some systems) you will need the following packages to be installed (they might already be installed, they are fairly common):
+and if the version number displayed is 1.8 or greater everything is OK, otherwise you need to install a more recent version by doing this: first you will need the following packages to be installed (that is optional on some systems because they might already be installed, they are fairly common; if so, the commands below are safe anyway and will just tell you that the packages are already installed on your system):
 
 `sudo yum install curl-devel expat-devel gettext-devel openssl-devel zlib-devel`
 
