@@ -30,7 +30,7 @@ You need to have a version of Git greater or equal to 1.8, thus type:
 
         $ git --version
 
-and if the version number displayed is 1.8 or greater everything is OKexit, otherwise you need to install a more recent version by doing this:
+and if the version number displayed is 1.8 or greater everything is OK, otherwise you need to install a more recent version by doing this:
 
 First (that is optional on some systems) you will need the following packages to be installed (they might already be installed, they are fairly common):
 
