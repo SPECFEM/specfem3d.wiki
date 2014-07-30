@@ -37,7 +37,7 @@ Install hub
 
         $ git clone https://github.com/github/hub.git
 
--   Install `hub` somewhere in your `PATH`, e.g. in `~/bin`
+-   Install `hub` somewhere in your `PATH`, e.g. in `~/bin`:
 
         $ mkdir -p ~/bin
         $ cd hub
