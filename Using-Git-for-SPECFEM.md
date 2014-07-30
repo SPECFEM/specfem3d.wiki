@@ -26,7 +26,30 @@ Configure ssh-keys for GitHub
 Make sure your version of Git is fine
 -------------------------------------
 
-bla bla bla
+The processes described below only work with versions of Git greater or equal to 1.8, thus type:
+
+        $ git --version
+
+and if the version number displayed is 1.8 or greater everything is OKexit, otherwise you need to install a more recent version by doing this:
+
+First (that is optional on some systems) you will need the following packages to be installed (they might already be installed, they are fairly common):
+
+`sudo yum install curl-devel expat-devel gettext-devel openssl-devel zlib-devel`
+
+or
+
+`sudo apt-get install libcurl4-gnutls-dev libexpat1-dev gettext libz-dev libssl-dev ssh expat zlib1g zlib1g-dev tk python`
+
+and then, to install the new version of Git from its source code, type this:
+
+        $ cd $HOME
+        $ mkdir bin/git src
+        $ cd src
+        $ git clone git://git.kernel.org/pub/scm/git/git.git
+        $ sudo apt-get remove git-core
+        $ cd git
+        $ make prefix=/usr/local all
+        $ sudo make install prefix=/usr/local
 
 Install hub
 -----------
