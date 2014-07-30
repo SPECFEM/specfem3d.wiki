@@ -3,7 +3,7 @@
 - [One time configurations for all repositories](#one-time-configurations-for-all-repositories)
   - [Open a free account at GitHub](#open-a-free-account-at-github)
   - [Configure ssh-keys for GitHub](#configure-ssh-keys-for-github)
-  - [Make sure your version of Git is version 1.8 or greater](#make-sure-your-version-of-git-is-version-1.8-or-greater)
+  - [Make sure your version of Git is fine](#make-sure-your-version-of-git-is-fine)
   - [Install hub](#install-hub)
   - [Download our configuration script `config_repo`](#download-our-configuration-script-config_repo)
 - [One-time configuration for each repository](#one-time-configuration-for-each-repository)
@@ -23,8 +23,8 @@ Configure ssh-keys for GitHub
 
 -   <https://help.github.com/articles/generating-ssh-keys>
 
-Make sure your version of Git is version 1.8 or greater
--------------------------------------------------------
+Make sure your version of Git is fine
+-------------------------------------
 
 bla bla bla
 
