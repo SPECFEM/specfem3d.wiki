@@ -40,12 +40,13 @@ Install hub
 -   Install `hub` somewhere in your `PATH`, e.g. in `~/bin`:
 
         $ mkdir -p ~/bin
+        $ chmod +x ~/bin
         $ cd hub
-        $ rake install prefix=~/bin
-        $ cd ~/bin
-        $ ln -s bin/hub
+        $ rake install prefix=~
 
--   Permanently alias `git` to `hub`. Put it in your `.bashrc`. Make sure the path where you have installed `hub` is executable and is in your `PATH`.
+-   Make sure `~/bin` is in your `PATH`
+
+-   Permanently alias `git` to `hub` by putting this in your `.bashrc`:
 
         $ alias git='hub'
 
