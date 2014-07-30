@@ -39,9 +39,9 @@ Install hub
 
 -   Install `hub` somewhere in your `PATH`, e.g. in `~/bin`:
 
+        $ cd hub
         $ mkdir -p ~/bin
         $ chmod +x ~/bin
-        $ cd hub
         $ rake install prefix=~
 
 -   Make sure `~/bin` is in your `PATH`
