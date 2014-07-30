@@ -26,7 +26,7 @@ Configure ssh-keys for GitHub
 Make sure your version of Git is fine
 -------------------------------------
 
-The processes described below only work with versions of Git greater or equal to 1.8, thus type:
+You need to have a version of Git greater or equal to 1.8, thus type:
 
         $ git --version
 
