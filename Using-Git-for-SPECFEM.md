@@ -67,6 +67,7 @@ Install hub
         $ wget https://github.com/github/hub/archive/v1.12.2.tar.gz
 
 -   Install `hub` somewhere in your `PATH`, e.g. in `~/bin`:
+
         $ tar xzf v1.12.2.tar.gz
         $ cd hub-1.12.2
         $ mkdir -p ~/bin
