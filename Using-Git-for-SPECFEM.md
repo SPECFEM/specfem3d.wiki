@@ -60,13 +60,15 @@ Install hub
 
 -   Install the package called `libopenssl-ruby` using your package manager or any other suitable method (for instance on Linux Ubuntu machines you can type `sudo apt-get install libopenssl-ruby` or `sudo yum install libopenssl-ruby` or similar)
 
--   Download the package called `hub`:
+-   Find out the latest release of `hub` by going to https://github.com/github/hub/releases. At the time of this writing, the latest version is 1.12.2
 
-        $ git clone https://github.com/github/hub.git
+-   Download the latest re `hub`:
+
+        $ wget https://github.com/github/hub/archive/v1.12.2.tar.gz
 
 -   Install `hub` somewhere in your `PATH`, e.g. in `~/bin`:
-
-        $ cd hub
+        $ tar xzf v1.12.2.tar.gz
+        $ cd hub-1.12.2
         $ mkdir -p ~/bin
         $ chmod u+x ~/bin
         $ rake install prefix=~
