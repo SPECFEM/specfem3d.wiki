@@ -1,4 +1,5 @@
-**Table of Contents**
+Table of Contents
+=================
 
 - [Best Practices](#best-practices)
   - [Use *issues* to discuss any intended modifications](#use-issues-to-discuss-any-intended-modifications)
