@@ -1,12 +1,6 @@
-This is SPECFEM3D's development wiki. It intends to gather rules and
-best practices to let developers and contributing geoscientists focus on
-what they do best.
+Welcome to SPECFEM3D's development wiki.  The goal of this page is to provide instructions and best practice suggestions to help developers and contributing geoscientists.
 
-There are two main pages in this wiki, each describes a different way of
-working with Git: 
+-   [[Using Git for SPECFEM]]:  The standard way of contributing to SPECFEM development is described here. This approach is recommended for most users, especially those not already familiar with git.
 
--   [[Using Git for SPECFEM]]: this is the simplified way of interacting with
+-   [[Advanced Topics]]:  Alternative procedures for contributing to SPECFEM are described here, along with advanced aspects of Git and GitHub.  Most users can safely ignore this section.
 
-GitHub, recommended for most users (in particular users who are not familiar with Git). 
-
--   [[Advanced Topics]]: this describes more advanced topics of using Git (most users can safely ignore that).
