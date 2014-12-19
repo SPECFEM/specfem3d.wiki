@@ -1,12 +1,11 @@
 **Table of Contents**
-
 - [Git Workflow](#git-workflow)
   - [Introduction](#introduction)
   - [Repositories](#repositories)
   - [Users and Permissions](#users-and-permissions)
   - [Initial Set up for Developers](#initial-set-up-for-developers)
   - [Typical Process for Contributing Code](#typical-process-for-contributing-code)
-- [Git Tips For developers](#git-tips-for-developers)
+- [Git Tips for Developers](#git-tips-for-developers)
   - [Git repository setup](#git-repository-setup)
     - [Git set up](#git-set-up)
     - [Fork a repository](#fork-a-repository)
@@ -23,9 +22,6 @@
   - [Keeping your repository in sync](#keeping-your-repository-in-sync)
   - [Committing only part of your local changes](#committing-only-part-of-your-local-changes)
   - [Useful Aliases](#useful-aliases)
-- [Wiki and Issue tracking](#wiki-and-issue-tracking)
-  - [Development Tracking: Issue Fixing and Feature Development](#development-tracking-issue-fixing-and-feature-development)
-  - [Wiki: The Developer Manual](#wiki-the-developer-manual)
 - [GUI for git](#gui-for-git)
 - [Git References](#git-references)
 
@@ -328,25 +324,6 @@ Some developers find it very useful to define aliases once and for all in their 
         gitpush
 
 Note (important): Note also that many users find it very useful / crucial to install a high-level GUI interface to GIT, for instance SmartGit ( <http://www.syntevo.com/smartgithg> ).
-
-Wiki and Issue tracking
-=======================
-
-GitHub provides a Wiki and simple issue tracking software.
-
-Development Tracking: Issue Fixing and Feature Development
-----------------------------------------------------------
-
-The [issue tracker](https://github.com/features/projects/issues) in the GitHub interface lets us track the issues being fixed and enhancements being made by assigning different labels to issues. We will reserve the label:
-
--   *enhancement* for feature development.
-
--   *bug* for issue fixing.
-
-Wiki: The Developer Manual
---------------------------
-
-The Wiki is intended to be used as a developer manual and should only contain entries related to the computer science part of the developments. It is not intended as a replacement to the user manual. The Wiki is on the central repository. Anyone with pull access to the central repository is allowed to make changes to the Wiki. Note that the Wiki is itself a git repository that you can clone locally, modify with your favorite Markdown editor and push your changes to the remote server.
 
 GUI for git
 ===========
