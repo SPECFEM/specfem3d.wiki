@@ -4,6 +4,6 @@ Welcome to SPECFEM3D's development wiki.  The goal of this page is to provide in
 
 - [[Advanced Git Topics]]:  Alternative procedures for contributing to SPECFEM are described here, along with advanced aspects of Git and GitHub.  Most users can safely ignore this section.
 
-- [[SPECFEM Versioning Conventions]]  [Under Construction]
+- [[Versioning Conventions]]
 
 - [[Best Practices]]
