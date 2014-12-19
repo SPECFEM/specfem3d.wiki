@@ -7,11 +7,7 @@ Table of Contents
   - [Coding style](#coding-style)
   - [External tools and libraries](#external-tools-and-libraries)
   - [MPI](#mpi)
-
-
-- [Wiki and Issue tracking](#wiki-and-issue-tracking)
-  - [Development Tracking: Issue Fixing and Feature Development](#development-tracking-issue-fixing-and-feature-development)
-  - [Wiki: The Developer Manual](#wiki-the-developer-manual)
+  - [Wiki Usage](#wiki-usage)
 
 
 
@@ -21,11 +17,17 @@ Best Practices
 Use *issues* to discuss any intended modifications
 --------------------------------------------------
 
-GitHub provides a system to track issues. It should be a central place to monitor SPECFEM3D evolution. In particular:
+GitHub provides a [system](https://github.com/features/projects/issues) to track issues. It should be a central place to monitor SPECFEM3D evolution. In particular:
 
--   Report bug as they occur.
+-   report bug as they occur
 
--   Plan modifications.
+-   plan modifications.
+
+The issue tracker interface lets us track bugs being fixed and enhancements being made by assigning labels. We will reserve the labels
+
+-   *bug* for issue fixing.
+
+-   *enhancement* for feature development.
 
 Document your code
 ------------------
@@ -48,23 +50,8 @@ MPI
 When programming new features or routines for SPECFEM3D or SPECFEM3D\\<sub>GLOBE</sub>, if you need to use MPI, please do not call MPI directly but rather use the wrapper routines that you will find in file src/shared/parallel.f90.
 
 
-
-Wiki and Issue tracking
-=======================
-
-GitHub provides a Wiki and simple issue tracking software.
-
-Development Tracking: Issue Fixing and Feature Development
-----------------------------------------------------------
-
-The [issue tracker](https://github.com/features/projects/issues) in the GitHub interface lets us track the issues being fixed and enhancements being made by assigning different labels to issues. We will reserve the label:
-
--   *enhancement* for feature development.
-
--   *bug* for issue fixing.
-
-Wiki: The Developer Manual
---------------------------
+Wiki Usage
+----------
 
 The Wiki is intended to be used as a developer manual and should only contain entries related to the computer science part of the developments. It is not intended as a replacement to the user manual. The Wiki is on the central repository. Anyone with pull access to the central repository is allowed to make changes to the Wiki. Note that the Wiki is itself a git repository that you can clone locally, modify with your favorite Markdown editor and push your changes to the remote server.
 
