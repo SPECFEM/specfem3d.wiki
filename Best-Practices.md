@@ -49,8 +49,8 @@ MPI
 When programming new features or routines for SPECFEM3D or SPECFEM3D\\<sub>GLOBE</sub>, if you need to use MPI, please do not call MPI directly but rather use the wrapper routines that you will find in file src/shared/parallel.f90.
 
 
-Wiki
-----
+Wiki Usage
+----------
 
 The Wiki is meant to be used as a developer reference, not a replacement for the user manual. In general, the Wiki should only contain entries on software engineering and computer science aspects of SPECFEM development.
 
