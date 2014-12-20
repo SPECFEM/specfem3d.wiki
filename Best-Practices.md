@@ -6,7 +6,7 @@ Table of Contents
   - [Coding style](#coding-style)
   - [External tools and libraries](#external-tools-and-libraries)
   - [MPI](#mpi)
-  - [Wiki Usage](#wiki-usage)
+  - [Wiki usage](#wiki-usage)
 
 
 Use *issues* to discuss intended modifications
@@ -45,7 +45,7 @@ MPI
 When programming new features or routines for SPECFEM3D or SPECFEM3D\\<sub>GLOBE</sub>, if you need to use MPI, please do not call MPI directly but rather use the wrapper routines that you will find in file src/shared/parallel.f90.
 
 
-Wiki Usage
+Wiki usage
 ----------
 
 The Wiki is meant to be used as a developer reference, not a replacement for the user manual. In general, the Wiki should only contain entries on software engineering and computer science aspects of SPECFEM development.
