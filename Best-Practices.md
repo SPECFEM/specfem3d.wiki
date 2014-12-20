@@ -1,8 +1,7 @@
 Table of Contents
 =================
 
-- [Best Practices](#best-practices)
-  - [Use *issues* to discuss any intended modifications](#use-issues-to-discuss-any-intended-modifications)
+  - [Use *issues* to discuss intended modifications](#use-issues-to-discuss-any-intended-modifications)
   - [Document your code](#document-your-code)
   - [Coding style](#coding-style)
   - [External tools and libraries](#external-tools-and-libraries)
@@ -14,7 +13,7 @@ Table of Contents
 Best Practices
 ==============
 
-Use *issues* to discuss any intended modifications
+Use *issues* to discuss intended modifications
 --------------------------------------------------
 
 GitHub provides a [system](https://github.com/features/projects/issues) to track issues. It should be a central place to monitor SPECFEM3D evolution. In particular:
@@ -25,7 +24,7 @@ GitHub provides a [system](https://github.com/features/projects/issues) to track
 
 The issue tracker interface lets us track bugs being fixed and enhancements being made by assigning labels. We will reserve the labels
 
--   *bug* for issue fixing.
+-   *bug* for issue fixing
 
 -   *enhancement* for feature development.
 
