@@ -5,7 +5,7 @@ Table of Contents
   - [Document your code](#document-your-code)
   - [Coding style](#coding-style)
   - [External tools and libraries](#external-tools-and-libraries)
-  - [MPI Wrappers](#mpi-wrappers)
+  - [MPI wrappers](#mpi-wrappers)
   - [Wiki usage](#wiki-usage)
 
 
