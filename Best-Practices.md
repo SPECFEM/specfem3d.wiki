@@ -32,7 +32,8 @@ Any new code should be fully Doxygen commented. If you have some free time, feel
 Coding style
 ------------
 
-Be consistent with the file you are modifying. It might be best to keep line length under a reasonable number (80, 100? – to be determined).
+When modifying an existing file, try to maintain consistency with its original style.  If the code you add looks drastically different from the original code, it may be difficult for readers to follow. Try to avoid this.
+
 
 External tools and libraries
 ----------------------------
