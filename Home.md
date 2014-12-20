@@ -1,9 +1,9 @@
 Welcome to SPECFEM's development wiki.  The goal of this page is to provide instructions and best practices to guide developers and contributing geoscientists.  It is intended is a developer reference, not as a replacement for the user manual.
 
+- [[Best Practices]]:  Accepted conventions for SPECFEM development are described here.  To create a product that is maintainable over the long term, it is important the contributing scientists try to follow these conventions.
+
 - [[Using Git for SPECFEM]]:  The standard way of contributing to SPECFEM development is described here. This approach is recommended for most users, especially those not yet familiar with Git.
 
 - [[Advanced Git Topics]]:  Alternative procedures for contributing to SPECFEM are described here, along with advanced aspects of Git and GitHub.  Most users can safely ignore this section.
 
-- [[Versioning Conventions]]
-
-- [[Best Practices]]
+- [[Versioning Conventions]]  The rationale behind SPECFEM's version numbering system is explained here.
