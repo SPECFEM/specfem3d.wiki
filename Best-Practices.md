@@ -1,5 +1,5 @@
 Table of Contents
-=================
+-----------------
 
   - [Use *issues* to discuss intended modifications](#use-issues-to-discuss-any-intended-modifications)
   - [Document your code](#document-your-code)
@@ -8,10 +8,6 @@ Table of Contents
   - [MPI](#mpi)
   - [Wiki Usage](#wiki-usage)
 
-
-
-Best Practices
-==============
 
 Use *issues* to discuss intended modifications
 --------------------------------------------------
