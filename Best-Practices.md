@@ -6,6 +6,7 @@ Table of Contents
   - [Coding style](#coding-style)
   - [External tools and libraries](#external-tools-and-libraries)
   - [MPI wrappers](#mpi-wrappers)
+  - [Unit testing and regression testing](#unit-testing-and-regression-testing)
   - [Wiki usage](#wiki-usage)
 
 
@@ -44,6 +45,11 @@ MPI wrappers
 ------------
 
 When programming new features or routines for SPECFEM3D or SPECFEM3D_GLOBE, if you need to use MPI, please do not call MPI directly but rather use the wrapper routines that you will find in file `src/shared/parallel.f90`.
+
+
+Unit testing and regression testing
+-----------------------------------
+This section is just a stub.
 
 
 Wiki usage
