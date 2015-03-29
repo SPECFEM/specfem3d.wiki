@@ -1,3 +1,7 @@
+FOR ADVANCED USERS ONLY
+
+PLEASE DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING
+
 **Table of Contents**
 - [Git Workflow](#git-workflow)
   - [Introduction](#introduction)
@@ -25,6 +29,10 @@
 - [GUI for git](#gui-for-git)
 - [Git References](#git-references)
 
+
+FOR ADVANCED USERS ONLY
+
+PLEASE DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING
 
 Git Workflow
 ============
