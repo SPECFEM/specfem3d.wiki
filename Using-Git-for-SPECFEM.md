@@ -134,7 +134,7 @@ One-time configuration for each repository
         $ cd specfem3d
         $ git checkout -b devel origin/devel
 
--   Call our configuration script
+-   Call our configuration script (replace "your_github_name" with your GitHub name, i.e., with your login on the GitHub Web site)
 
         $ config_repo your_github_name
 
