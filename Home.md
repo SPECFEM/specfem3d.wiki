@@ -4,6 +4,6 @@ Welcome to SPECFEM's development wiki.  The goal of this page is to provide inst
 
 - [[Using Git for SPECFEM]]:  The standard way of contributing to SPECFEM development is described here. This approach is recommended for most users, especially those not yet familiar with Git.
 
-- [[**FOR ADVANCED USERS ONLY / PLEASE DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING** / Advanced Git Topics]]:  Alternative procedures for contributing to SPECFEM are described here, along with advanced aspects of Git and GitHub.  **MOST USERS CAN SAFELY IGNORE THIS SECTION.**
+- [[FOR ADVANCED USERS ONLY / PLEASE DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING / Advanced Git Topics]]:  Alternative procedures for contributing to SPECFEM are described here, along with advanced aspects of Git and GitHub.  **MOST USERS CAN SAFELY IGNORE THIS SECTION.**
 
 - [[Versioning Conventions]]:  The conventions behind SPECFEM's version numbering system are explained here.
