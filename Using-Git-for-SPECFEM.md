@@ -52,29 +52,7 @@ and then, to install the new version of Git from its source code, type this:
 Install hub
 -----------
 
--   Install the package called `ruby` using your package manager or any other suitable method (for instance on Linux Ubuntu machines you can type `sudo apt-get install ruby` or `sudo yum install ruby` or similar)
-
--   Install the package called `rake` using your package manager or any other suitable method (for instance on Linux Ubuntu machines you can type `sudo apt-get install rake` or `sudo yum install rake` or similar)
-
--   On some Linux systems (for instance Red Hat Linux) you will need to type `sudo yum install rubygem-rake-compiler` or similar instead to install the two above packages
-
--   Install the package called `libopenssl-ruby` using your package manager or any other suitable method (for instance on Linux Ubuntu machines you can type `sudo apt-get install libopenssl-ruby` or `sudo yum install libopenssl-ruby` or similar)
-
--   Find out the latest release of `hub` by going to https://github.com/github/hub/releases. At the time of this writing, the latest version is 1.12.2
-
--   Download the latest re `hub`:
-
-        $ wget https://github.com/github/hub/archive/v1.12.2.tar.gz
-
--   Install `hub` somewhere in your `PATH`, e.g. in `~/bin`:
-
-        $ tar xzf v1.12.2.tar.gz
-        $ cd hub-1.12.2
-        $ mkdir -p ~/bin
-        $ chmod u+x ~/bin
-        $ rake install prefix=~
-
--   Make sure `~/bin` is in your `PATH`
+-   Follow the instructions at https://hub.github.com/
 
 -   Permanently alias `git` to `hub` by putting this in your `.bashrc`:
 
