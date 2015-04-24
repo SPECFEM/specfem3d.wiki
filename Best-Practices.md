@@ -4,7 +4,7 @@ Table of Contents
   - [Use *issues* to discuss intended modifications](#use-issues-to-discuss-any-intended-modifications)
   - [Document your code](#document-your-code)
   - [Coding style](#coding-style)
-  - [Please do **NOT** use MPI_BARRIERS unless you know exactly what you are doing](#please-do-NOT-use-MPI-BARRIERS-unless-you-know-exactly-what-you-are-doing)
+  - [Please do **NOT** use MPI_BARRIERS unless you know exactly what you are doing](#please-do-not-use-mpi-barriers-unless-you-know-exactly-what-you-are-doing)
   - [External tools and libraries](#external-tools-and-libraries)
   - [MPI wrappers](#mpi-wrappers)
   - [Unit testing and regression testing](#unit-testing-and-regression-testing)
