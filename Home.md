@@ -1,4 +1,4 @@
-Welcome to SPECFEM's development wiki.  The goal of this page is to provide instructions and best practices to guide developers and contributing scientists.  It is intended is a developer reference, not as a replacement for the user manual.
+Welcome to the development wiki of SPECFEM3D.  The goal of this page is to provide instructions and best practices to guide developers and contributing scientists. It is intended as a developer reference, not as a replacement for the user manual.
 
 - [[Best Practices]]:  Accepted conventions for SPECFEM development are described here.  To create a product that is maintainable over the long term, it is important that contributing scientists follow these conventions.
 
