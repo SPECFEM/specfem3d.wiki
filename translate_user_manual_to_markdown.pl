@@ -118,12 +118,17 @@ foreach $name (@objects) {
   # adds table of contents title
   if ( $format =~ /markdown/ ){
     print STDOUT "  adding table of contents title\n";
-    # preprends title
+    # preprends text
     open(FILE,"<$mkname") or die "Couldn't open file: $mkname";
     @text = <FILE>;
     close(FILE);
+    # adds text 
     open(FILE,">$mkname");
+    # header
+    print FILE $header;
+    # table title
     print FILE "**Table of Contents**\n\n";
+    # rest of file
     print FILE @text;
     close(FILE);
   }
