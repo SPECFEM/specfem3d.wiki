@@ -7,3 +7,6 @@ Welcome to the development wiki of SPECFEM3D.  The goal of this page is to provi
 - [[FOR ADVANCED USERS ONLY / PLEASE DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING / Advanced Git Topics]]:  Alternative procedures for contributing to SPECFEM are described here, along with advanced aspects of Git and GitHub.  **MOST USERS CAN SAFELY IGNORE THIS SECTION.**
 
 - [[Versioning Conventions]]:  The conventions behind SPECFEM's version numbering system are explained here.
+
+
+![SPECFEM3D](figures/specfem3d.jpg)
