@@ -10,3 +10,4 @@ Welcome to the development wiki of SPECFEM3D.  The goal of this page is to provi
 
 
 ![SPECFEM3D](figures/specfem3d.jpg)
+
