@@ -129,6 +129,10 @@ Regular daily usage
 
         $ git pull
 
+-   if you get conflicts when doing so (i.e. if local changes you have made conflict with changes made by others on the same line of the same file of the source code), a powerful way of resolving them is to type this: (_meld_ needs to be installed on your system; if it is not, you can install it with _apt-get install meld_ or similar)
+
+        $ git mergetool --tool=meld
+
 -   make some changes to any file you want using your favorite editor (in the line below we use `vi` as an example)
 
         $ vi some_file.f90
@@ -136,6 +140,10 @@ Regular daily usage
 -   commit your changes locally, adding a very short message (one line) explaining what you have changed
 
         $ git commit -a -m "Explain your commit"
+
+-   if you get conflicts when committing your changes (i.e. if your changes conflict with changes made by others on the same line of the same file of the source code), a powerful way of resolving them is to type this: (_meld_ needs to be installed on your system; if it is not, you can install it with _apt-get install meld_ or similar)
+
+        $ git mergetool --tool=meld
 
 -   (optional) if you want to check what has changed (and thus what will be committed) before typing the `git commit` above, you can type one or both of these two commands:
 
