@@ -1,0 +1,52 @@
+#
+# readthedocs - user manual documentation for SPECFEM3D_Cartesian
+#
+# see: http://specfem3d.readthedocs.org/
+#
+
+site_name: SPECFEM3D_Cartesian
+site_url: https://geodynamics.org/cig/software/specfem3d/
+site_description: Documentation for SPECFEM3D_Cartesian 
+
+repo_url: https://github.com/geodynamics/specfem3d
+
+# RTD hardcodes the theme to readthedocs, see: https://github.com/rtfd/readthedocs.org/issues/978
+# but bootstrap would be nicer...
+theme: readthedocs 
+#theme: bootstrap
+
+docs_dir: ./USER_MANUAL
+site_dir: ./site
+
+strict: true
+
+copyright: Copyright &copy; <a href="https://github.com/geodynamics/specfem3d">SPECFEM3D_Cartesian</a>
+
+pages:
+- [index.md, 'Home']
+- [01_introduction.md, 'User manual', '01 Introduction']
+- [02_getting_started.md, 'User manual', '02 Getting Started']
+- [03_mesh_generation.md, 'User manual', '03 Mesh Generation']
+- [04_creating_databases.md, 'User manual', '04 Creating Databases']
+- [05_running_the_solver.md, 'User manual', '05 Running The Solver']
+- [06_fault_sources.md, 'User manual', '06 Fault Sources']
+- [07_adjoint_simulations.md, 'User manual', '07 Adjoint Simulations']
+- [08_doing_tomography.md, 'User manual', '08 Doing Tomography']
+- [09_noise_simulations.md, 'User manual', '09 Noise Simulations']
+- [10_gravity_calculations.md, 'User manual', '10 Gravity Calculations']
+- [11_graphics.md, 'User manual', '11 Graphics']
+- [12_running_scheduler.md, 'User manual', '12 Running Scheduler']
+- [13_changing_the_model.md, 'User manual', '13 Changing The Model']
+- [14_post_processing.md, 'User manual', '14 Post Processing']
+- [15_informations_for_developers.md, 'User manual', '15 Informations For Developers']
+- [A_reference_frame.md, 'Appendix', 'A Reference Frame']
+- [B_channel_codes.md, 'Appendix', 'B Channel Codes']
+- [C_troubleshooting.md, 'Appendix', 'C Troubleshooting']
+- [D_license.md, 'Appendix', 'D License']
+- [authors.md, 'About', 'Authors']
+- [bug_reports.md, 'About', 'Bug Reports']
+- [copyright_and_version.md, 'About', 'Copyright And Version']
+- [notes_and_acknowledgement.md, 'About', 'Notes And Acknowledgement']
+- [sponsors.md, 'About', 'Sponsors']
+
+
