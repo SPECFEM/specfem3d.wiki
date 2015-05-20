@@ -18,7 +18,7 @@ When a specific misfit function between data and synthetics is minimized to inve
 
     1.  First, run a regular forward simlation (`SIMULATION_TYPE = 1` and `SAVE_FORWARD = .false.`). You can automatically set these two variables using the `utils/change_simulation_type.pl`<span> script:</span>
 
-        utils/change\_simulation\_type.pl -f
+            utils/change_simulation_type.pl -f
 
         and then collect the recorded seismograms at all the stations given in `DATA/STATIONS`.
 
@@ -69,13 +69,13 @@ Finite-frequency sensitivity kernels are computed in two successive simulations 
 
     -   In the case of travel-time finite-frequency kernel for one source-receiver pair, i.e., point source from the `CMTSOLUTION`, and one station in the `STATIONS_ADJOINT` list, we supply a sample program in `utils/adjoint_sources/traveltime/xcreate_adjsrc_traveltime` to cut a certain portion of the original displacement seismograms and convert it into the proper adjoint source to compute the finite-frequency kernel.
 
-        xcreate\_adjsrc\_traveltime t1 t2 ifile<span>[</span>0-5<span>]</span> E/N/Z-ascii-files <span>[</span>baz<span>]</span>
+            xcreate_adjsrc_traveltime t1 t2 ifile[0-5] E/N/Z-ascii-files [baz]
 
         where `t1` and `t2` are the start and end time of the portion you are interested in, `ifile` denotes the component of the seismograms to be used (0 for all three components, 1 for East, 2 for North, and 3 for vertical, 4 for transverse, and 5 for radial component), `E/N/Z-ascii-files` indicate the three-component displacement seismograms in the right order, and `baz` is the back-azimuth of the station. Note that `baz` is only supplied when `ifile` = 4 or 5.
 
     -   Similarly, a sample program to compute adjoint sources for amplitude finite-frequency kernels may be found in `utils/adjoint_sources/amplitude` and used in the same way as described for traveltime measurements
 
-        xcreate\_adjsrc\_amplitude t1 t2 ifile<span>[</span>0-5<span>]</span> E/N/Z-ascii-files <span>[</span>baz<span>]</span>.
+            xcreate_adjsrc_amplitude t1 t2 ifile[0-5] E/N/Z-ascii-files [baz]
 
 3.  **Run the kernel simulation**
 

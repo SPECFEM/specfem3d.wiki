@@ -46,7 +46,6 @@ The seismogram output directions are given in Cartesian \(x\)/\(y\)/\(z\) direct
 For the labeling of the seismogram channels, see Appendix [cha:channel-codes]. Additionally, we add labels to the synthetics using the following convention: For a receiver station located in an
 
 <span>elastic domain:</span>  
-
 -   `semd` for the displacement vector
 
 -   `semv` for the velocity vector

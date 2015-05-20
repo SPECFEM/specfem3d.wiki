@@ -7,7 +7,7 @@ Running the Solver `xspecfem3D`
 
 Now that you have successfully generated the databases, you are ready to compile the solver. In the main directory, type
 
-<span>make xspecfem3D</span>
+    make xspecfem3D
 
 Please note that `xspecfem3D` must be called directly from the main directory, as most of the binaries of the package.
 
@@ -54,7 +54,7 @@ The `CMTSOLUTION` file should be edited in the following way:
 
 -   For point-source simulations (see finite sources, page ) we recommend setting the source half-duration parameter `half duration` equal to zero, which corresponds to simulating a step source-time function, i.e., a moment-rate function that is a delta function. If `half duration` is not set to zero, the code will use a Gaussian (i.e., a signal with a shape similar to a ‘smoothed triangle’, as explained in Komatitsch and Tromp (2002) and shown in Fig [fig:gauss.vs.triangle]) source-time function with half-width `half duration`. We prefer to run the solver with `half duration` set to zero and convolve the resulting synthetic seismograms in post-processing after the run, because this way it is easy to use a variety of source-time functions (see Section [sec:Process-data-and-syn]). Komatitsch and Tromp (2002) determined that the noise generated in the simulation by using a step source time function may be safely filtered out afterward based upon a convolution with the desired source time function and/or low-pass filtering. Use the serial code `convolve_source_timefunction.f90` and the script `convolve_source_timefunction.csh` for this purpose, or alternatively use signal-processing software packages such as SAC . Type
 
-    <span>make xconvolve\_source\_timefunction</span>
+        make xconvolve_source_timefunction
 
     to compile the code and then set the parameter `hdur` in `convolve_source_timefunction.csh` to the desired half-duration.
 
@@ -103,34 +103,27 @@ The solver can calculate seismograms at any number of stations for basically the
 
 Each line represents one station in the following format:
 
-<span>Station Network Latitude (degrees) Longitude (degrees) Elevation (m) burial (m) </span>
+    Station Network Latitude(degrees) Longitude(degrees) Elevation(m) burial(m)
 
 The solver `xspecfem3D` filters the list of stations in file `DATA/STATIONS` to exclude stations that are not located within the region given in the `Par_file` (between `LATITUDE_MIN` and `LATITUDE_MAX` and between `LONGITUDE_MIN` and `LONGITUDE_MAX`). The filtered file is called `DATA/STATIONS_FILTERED`.
 
 Solver output is provided in the `OUTPUT_FILES` directory in the `output_solver.txt` file. Output can be directed to the screen instead by uncommenting a line in `constants.h`:
 
-! uncomment this to write messages to the screen
-
-! integer, parameter :: IMAIN = ISTANDARD\_OUTPUT
+    ! uncomment this to write messages to the screen
+    ! integer, parameter :: IMAIN = ISTANDARD_OUTPUT
 
 On PC clusters the seismogram files are generally written to the local disks (the path `LOCAL_PATH` in the `Par_file`) and need to be gathered at the end of the simulation.
 
-While the solver is running, its progress may be tracked by monitoring the \``timestamp*`<span>’ files in the </span>
-<span> </span>`OUTPUT_FILES`<span> directory. These tiny files look something like this:</span>
+While the solver is running, its progress may be tracked by monitoring the ‘`timestamp*`’ files in the `OUTPUT_FILES/` directory. These tiny files look something like this:
 
-Time step \# 10000
+    Time step #          10000
+    Time:     108.4890      seconds
+    Elapsed time in seconds =    1153.28696703911
+    Elapsed time in hh:mm:ss =     0 h 19 m 13 s
+    Mean elapsed time per time step in seconds =     0.115328696703911
+    Max norm displacement vector U in all slices (m) =     1.0789589E-02
 
-Time: 108.4890 seconds
-
-Elapsed time in seconds = 1153.28696703911
-
-Elapsed time in hh:mm:ss = 0 h 19 m 13 s
-
-Mean elapsed time per time step in seconds = 0.115328696703911
-
-Max norm displacement vector U in all slices (m) = 1.0789589E-02
-
-The `timestamp*`<span> files provide the </span>`Mean elapsed time per time step in seconds`<span>, which may be used to assess performance on various machines (assuming you are the only user on a node), as well as the </span>`Max norm displacement vector U in all slices (m)`<span>. If something is wrong with the model, the mesh, or the source, you will see the code become unstable through exponentially growing values of the displacement and fluid potential with time, and ultimately the run will be terminated by the program. You can control the rate at which the timestamp files are written based upon the parameter </span>`NTSTEP_BETWEEN_OUTPUT_INFO`<span> in the </span>`Par_file`<span>.</span>
+The `timestamp*` files provide the `Mean elapsed time per time step in seconds`, which may be used to assess performance on various machines (assuming you are the only user on a node), as well as the `Max norm displacement vector U in all slices (m)`. If something is wrong with the model, the mesh, or the source, you will see the code become unstable through exponentially growing values of the displacement and fluid potential with time, and ultimately the run will be terminated by the program. You can control the rate at which the timestamp files are written based upon the parameter `NTSTEP_BETWEEN_OUTPUT_INFO` in the `Par_file`.
 
 Having set the `Par_file` parameters, and having provided the `CMTSOLUTION` (or the `FORCESOLUTION`) and `STATIONS` files, you are now ready to launch the solver! This is most easily accomplished based upon the `go_solver` script (See Chapter [cha:Scheduler] for information about running through a scheduler, e.g., LSF). You may need to edit the last command at the end of the script that invokes the `mpirun` command. The `runall` script compiles and runs both `xgenerate_databases` and `xspecfem3D` in sequence. This is a safe approach that ensures using the correct combination of distributed database output and solver input.
 

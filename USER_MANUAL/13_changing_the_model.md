@@ -20,7 +20,7 @@ To implement your own external tomographic model(s), you must provide your own e
 or for more user control:
 (2) set in the `Par_file` the model parameter `MODEL = default`, define the negative `material_ID` identifier for each element in the file `MESH/materials_file` and use the following format in the file `MESH/nummaterial_velocity_file` when using CUBIT to construct your mesh (see also section [subsec:Exporting-the-Mesh]):
 
-domain\_ID material\_ID tomography elastic file\_name 1
+    domain_ID material_ID tomography elastic file_name 1
 
 where:
 `domain_ID` is 1 for acoustic or 2 for elastic materials,
@@ -60,14 +60,14 @@ The user can implement his own interpolation algorithm for the tomography model 
 
 The example in Figure [fig:tomography<sub>f</sub>ile] is for an external tomography file with uniform spacing in the \(x\), \(y\), and \(z\) directions. (Note that \(\Delta x\), \(\Delta y\), and \(\Delta z\) need not be the same as in the example.) In that example, the `nummaterial_velocity_file` is
 
-2 -1 tomography elastic tomography\_model.xyz 1
+    2  -1 tomography elastic tomography_model.xyz 1
 
 and the file `tomography_model.xyz` will need to reside in `DATA/`. All entries in the second column of `materials_file` will be `-1`, which means that each element in the mesh will be interpolated accordind to the values in `tomography_model.xyz`.
 
 In some cases it may be desirable to have an external tomography model that is described in more than one file. For example, in cases like southern California, the length scale of variation in the structure of the wave speed model is much shorter in the sedimentary basin models within the upper 15 km. Therefore one might want to use an external tomography file that is sampled with, say, \(\Delta x = 1000\) m, \(\Delta y = 1000\) m, and \(\Delta z = 250\) m in the uppermost 15 km, and then use \(\Delta x = 2000\) m, \(\Delta y = 2000\) m, and \(\Delta z = 1000\) m below a depth of 15 km. If these intervals are chosen appropriately, then it will result in a pair of external tomography file that is much smaller than the alternative of having a single file with the fine discretization. In this case `nummaterial_velocity_file` is
 
-2 -1 tomography elastic file\_above\_15km.xyz 1
-2 -2 tomography elastic file\_below\_15km.xyz 1
+    2  -1 tomography elastic file_above_15km.xyz 1
+    2  -2 tomography elastic file_below_15km.xyz 1
 
 and the files `file_above_15km.xyz` and `file_below_15km.xyz` will need to reside in `DATA/`. All entries in the second column of `materials_file` will need to be either `-1` or `-2`, depending on whether the element is above or below 15 km depth. In this sense, the construction of the mesh and the discretization of the external model will generally be done in tandem.
 
@@ -78,8 +78,8 @@ External (an)elastic Models
 
 To use your own external model, you can set in the `Par_file` the model parameter `MODEL = external`. Three-dimensional acoustic and/or (an)elastic (attenuation) models may then be superimposed onto the mesh based upon your subroutine in `model_external_values.f90` located in directory `src/generate_databases`. The call to this routine would be as follows
 
-call model\_external\_values(xmesh, ymesh, zmesh, &
-rho, vp, vs, qmu\_atten, iflag\_aniso, idomain\_id)
+    call model_external_values(xmesh, ymesh, zmesh, &
+                               rho, vp, vs, qmu_atten, iflag_aniso, idomain_id)
 
 Input to this routine consists of:
 
@@ -107,9 +107,9 @@ Anisotropic Models
 
 To use your anisotropic models, you can either set in the `Par_file` the model parameter `ANISOTROPY` to `.true.` or set the model parameter `MODEL = aniso`. Three-dimensional anisotropic models may be superimposed on the mesh based upon the subroutine in file `model_aniso.f90` located in directory `src/generate_databases`. The call to this subroutine is of the form
 
-call model\_aniso(iflag\_aniso, rho, vp, vs, &
-c11,c12,c13,c14,c15,c16,c22,c23,c24,c25,c26, &
-c33,c34,c35,c36,c44,c45,c46,c55,c56,c66)
+    call model_aniso(iflag_aniso, rho, vp, vs, &
+                     c11,c12,c13,c14,c15,c16,c22,c23,c24,c25,c26, &
+                     c33,c34,c35,c36,c44,c45,c46,c55,c56,c66)
 
 Input to this routine consists of:
 

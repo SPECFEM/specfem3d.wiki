@@ -46,7 +46,7 @@ We generally use the following scripts provided in the `utils/seis_process/` dir
 
 This script cuts a given portion of the original data, filters it, transfers the data into a displacement record, and picks the first P and S arrivals. For more functionality, type ‘`process_data.pl`’ without any argument. An example of the usage of the script:
 
-<span>process\_data.pl -m CMTSOLUTION -s 1.0 -l 0/4000 -i -f -t 40/500 -p -x bp DATA/1999.330<span>\*</span>.BH?.SAC</span>
+    process_data.pl -m CMTSOLUTION -s 1.0 -l 0/4000 -i -f -t 40/500 -p -x bp DATA/1999.330*.BH?.SAC
 
 which has resampled the SAC files to a sampling rate of 1 seconds, cut them between 0 and 4000 seconds, transfered them into displacement records and filtered them between 40 and 500 seconds, picked the first P and S arrivals, and added suffix ‘`bp`’ to the file names.
 
@@ -56,7 +56,7 @@ Note that all of the scripts in this section actually use the SAC and/or IASP91 
 
 This script converts the synthetic output from the SEM code from ASCII to SAC format, and performs similar operations as ‘`process_data.pl`’. An example of the usage of the script:
 
-<span>process\_syn.pl -m CMTSOLUTION -h -a STATIONS -s 1.0 -l 0/4000 -f -t 40/500 -p -x bp SEM/<span>\*</span>.BX?.semd</span>
+    process_syn.pl -m CMTSOLUTION -h -a STATIONS -s 1.0 -l 0/4000 -f -t 40/500 -p -x bp SEM/*.BX?.semd
 
 which will convolve the synthetics with a triangular source-time function from the `CMTSOLUTION` file, convert the synthetics into SAC format, add event and station information into the SAC headers, resample the SAC files with a sampling rate of 1 seconds, cut them between 0 and 4000 seconds, filter them between 40 and 500 seconds with the same filter used for the observed data, pick the first P and S arrivals, and add the suffix ‘`bp`’ to the file names.
 
@@ -69,9 +69,8 @@ In order to convert between SAC format and ASCII files, useful scripts are provi
 
 The original data and synthetics have three components: vertical (BHZ resp. BXZ), north (BHN resp. BXN) and east (BHE resp. BXE). However, for most seismology applications, transverse and radial components are also desirable. Therefore, we need to rotate the horizontal components of both the data and the synthetics to the transverse and radial direction, and `rotate.pl`<span> can be used to accomplish this:</span>
 
-rotate.pl -l 0 -L 180 -d DATA/<span>\*</span>.BHE.SAC.bp
-
-rotate.pl -l 0 -L 180 SEM/<span>\*</span>.BXE.semd.sac.bp
+    rotate.pl -l 0 -L 180 -d DATA/*.BHE.SAC.bp
+    rotate.pl -l 0 -L 180 SEM/*.BXE.semd.sac.bp
 
 where the first command performs rotation on the SAC data obtained through Seismogram Transfer Program (STP) , while the second command rotates the processed SEM synthetics.
 
@@ -93,7 +92,7 @@ Set to `.true.` to have only the master process writing out seismograms. This ca
 <span>`USE_OUTPUT_FILES_PATH`</span>  
 Set to `.false.` to have the seismograms output to `LOCAL_PATH` directory specified in the main parameter file `DATA/Par_file`. In this case, you could collect the synthetics onto the frontend using the `collect_seismo_lsf_multi.pl` script located in the `utils/Cluster/lsf/` directory. The usage of the script would be e.g.:
 
-collect\_seismo.pl machines DATA/Par\_file
+    collect_seismo.pl machines DATA/Par_file
 
 where `machines` is a file containing the node names and `DATA/Par_file` the parameter file used to extract the `LOCAL_PATH` directory used for the simulation.
 
@@ -102,7 +101,7 @@ Clean Local Database
 
 After all the simulations are done, the seismograms are collected, and the useful database files are copied to the frontend, you may need to clean the local scratch disk for the next simulation. This is especially important in the case of kernel simulation, where very large files are generated for the absorbing boundaries to help with the reconstruction of the regular forward wavefield. A sample script is provided in `utils/`:
 
-cleanbase.pl machines
+    cleanbase.pl machines
 
 where `machines` is a file containing the node names.
 
@@ -113,7 +112,7 @@ Plot Movie Snapshots and Synthetic Shakemaps
 
 With the movie data saved in `OUTPUT_FILES/` at the end of a movie simulation (`MOVIE_SURFACE=.true.`<span>), you can run the </span>`` `create_movie_shakemap_AVS_DX_GMT ``<span>’ code to convert these binary movie data into GMT xyz files for futher processing. A sample script </span>`movie2gif.gmt.pl`<span> is provided to do this conversion, and then plot the movie snapshots in GMT, for example:</span>
 
-movie2gif.gmt.pl -m CMTSOLUTION -g -f 1/40 -n -2 -p
+    movie2gif.gmt.pl -m CMTSOLUTION -g -f 1/40 -n -2 -p
 
 which for the first through the 40th movie frame, converts the `moviedata` files into GMT xyz files, interpolates them using the ’nearneighbor’ command in GMT, and plots them on a 2D topography map. Note that ‘`-2`’ and ‘`-p`’ are both optional.
 
@@ -122,7 +121,7 @@ which for the first through the 40th movie frame, converts the `moviedata` files
 With the shakemap data saved in `OUTPUT_FILES/` at the end of a shakemap simulation
 (`CREATE_SHAKEMAP=.true.`), you can also run `` `create_movie_shakemap_AVS_DX_GMT ``’ code to convert the binary shakemap data into GMT xyz files. A sample script `plot_shakemap.gmt.pl` is provided to do this conversion, and then plot the shakemaps in GMT, for example:
 
-plot\_shakemap.gmt.pl data\_dir type(1,2,3) CMTSOLUTION
+    plot_shakemap.gmt.pl data _dir type(1,2,3) CMTSOLUTION
 
 where `type=1` for a displacement shakemap, `2` for velocity, and `3` for acceleration.
 
@@ -131,7 +130,7 @@ Map Local Database
 
 A sample program `remap_database` is provided to map the local database from a set of machines to another set of machines. This is especially useful when you want to run mesher and solver, or different types of solvers separately through a scheduler (refer to Chapter [cha:Scheduler]).
 
-run\_lsf.bash --gm-no-shmem --gm-copy-env remap\_database old\_machines 150
+    run_lsf.bash --gm-no-shmem --gm-copy-env remap_database old_machines 150
 
 where `old_machines` is the LSF machine file used in the previous simulation, and `150` is the number of processors in total.
 

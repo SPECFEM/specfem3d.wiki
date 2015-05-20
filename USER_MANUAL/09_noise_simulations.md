@@ -39,36 +39,33 @@ Proper parameters in those parameter files are not enough for noise simulations 
 
 -   As usual, we first configure the software package using:
 
-    `./configure FC=ifort MPIFC=mpif90`
+        ./configure FC=ifort MPIFC=mpif90
 
     Use the following if SCOTCH is needed:
 
-    `./configure FC=ifort MPIFC=mpif90 --with-scotch-dir=/opt/scotch`
+        ./configure FC=ifort MPIFC=mpif90 --with-scotch-dir=/opt/scotch
 
 -   Next, we need to compile the source code using:
 
-    `make xgenerate_databases`
+        make xgenerate_databases
+        make xspecfem3D
 
-    `make xspecfem3D`
-
--   Before we can run noise simulations, we have to specify the noise statistics, e.g., the ensemble-averaged noise spectrum. Matlab scripts are provided to help you to generate the necessary file.
-
-    `EXAMPLES/noise_tomography/NOISE_TOMOGRAPHY.m` (main program)
+-   Before we can run noise simulations, we have to specify the noise statistics, e.g., the ensemble-averaged noise spectrum. Matlab scripts are provided to help you to generate the necessary file: `EXAMPLES/noise_tomography/NOISE_TOMOGRAPHY.m` (main program)
     `EXAMPLES/noise_tomography/PetersonNoiseModel.m`
 
     In Matlab, simply run:
 
-    `NOISE_TOMOGRAPHY(NSTEP, DT, Tmin, Tmax, NOISE_MODEL)`
+        NOISE_TOMOGRAPHY(NSTEP, DT, Tmin, Tmax, NOISE_MODEL)
 
     `DT` is given in `Par_file`, but `NSTEP` is NOT the one specified in `Par_file`. Instead, you have to feed \(2 \mathrm{NSTEP}-1\) to account for the doubled length of cross correlations. `Tmin` and `Tmax` correspond to the period range you are interested in, whereas `NOISE_MODEL` denotes the noise model you will be using. Details can be found in the Matlab script.
 
     After running the Matlab script, you will be given the following information (plus a figure in Matlab):
 
-    `*************************************************************`
-    `the source time function has been saved in:`
-    `/data2/yangl/3D_NOISE/S_squared` (note this path must be different)
-    `S_squared should be put into directory:`
-    `OUTPUT_FILES/NOISE_TOMOGRAPHY/ in the SPECFEM3D Cartesian package`
+        *************************************************************
+        the source time function has been saved in:
+        ..../S_squared (note this path must be different)
+        S_squared should be put into directory:
+        OUTPUT_FILES/NOISE_TOMOGRAPHY/ in the SPECFEM3D Cartesian package
 
     In other words, the Matlab script creates a file called `S_squared`, which is the first ‘new’ input file we encounter for noise simulations.
 
@@ -95,19 +92,22 @@ With all of the above done, we can finally launch our simulations. Again, please
 As discussed in Tromp et al. (2010), it takes three steps/simulations to obtain one contribution of the ensemble sensitivity kernels:
 
 -   Step 1: simulation for generating wavefields
-    `SIMULATION_TYPE=1`
-    `NOISE_TOMOGRAPHY=1`
-    `SAVE_FORWARD` not used, can be either .true. or .false.
+
+        SIMULATION_TYPE = 1
+        NOISE_TOMOGRAPHY = 1
+        SAVE_FORWARD (not used, can be either .true. or .false.)
 
 -   Step 2: simulation for ensemble forward wavefields
-    `SIMULATION_TYPE=1`
-    `NOISE_TOMOGRAPHY=2`
-    `SAVE_FORWARD=.true.`
+
+        SIMULATION_TYPE = 1
+        NOISE_TOMOGRAPHY = 2
+        SAVE_FORWARD = .true.
 
 -   Step 3: simulation for ensemble adjoint wavefields and sensitivity kernels
-    `SIMULATION_TYPE=3`
-    `NOISE_TOMOGRAPHY=3`
-    `SAVE_FORWARD=.false.`
+
+        SIMULATION_TYPE = 3
+        NOISE_TOMOGRAPHY = 3
+        SAVE_FORWARD = .false.
 
     Note Step 3 is an adjoint simulation, please refer to previous chapters on how to prepare adjoint sources and other necessary files, as well as how adjoint simulations work.
 

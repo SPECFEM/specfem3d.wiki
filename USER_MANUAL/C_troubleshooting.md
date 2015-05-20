@@ -14,22 +14,20 @@ Examine the log file ’config.log’. It contains detailed informations. In man
 
 Please make sure that you have a working installation of a Fortran compiler, a C compiler and an MPI implementation. You should be able to compile this little program code:
 
-program main
-include ’mpif.h’
-integer, parameter :: CUSTOM\_MPI\_TYPE = MPI\_REAL
-integer ier
-call MPI\_INIT(ier)
-call MPI\_BARRIER(MPI\_COMM\_WORLD,ier)
-call MPI\_FINALIZE(ier)
-end
+     program main
+     include 'mpif.h'
+     integer, parameter :: CUSTOM_MPI_TYPE = MPI_REAL
+     integer ier
+     call MPI_INIT(ier)
+     call MPI_BARRIER(MPI_COMM_WORLD,ier)
+     call MPI_FINALIZE(ier)
+     end
 
 <span>compilation fails stating:</span>  
-
-...
-obj/program\_generate\_databases.o: In function ‘MAIN\_\_’:
-program\_generate\_databases.f90:(.text+0x14): undefined
-reference to ‘\_gfortran\_set\_std’
-...
+    ...
+     obj/program_generate_databases.o: In function `MAIN__':
+     program_generate_databases.f90:(.text+0x14): undefined reference to `_gfortran_set_std'
+    ...
 
 Make sure you’re pointing to the right ’mpif90’ wrapper command.
 
@@ -40,25 +38,25 @@ fix: e.g. specify \> ./configure FC=gfortran MPIF90=/usr/local/openmpi-gfortran/
 <span>after executing `xmeshfem3D` I’ve got elements with skewness of 81% percent, what does this mean:</span>  
 Look at the skewness table printed in the `output_mesher.txt` file after executing `xmeshfem3D` for the example given in `EXAMPLES/meshfem3D_examples/simple_model/`:
 
-...
-histogram of skewness (0. good - 1. bad):
-0.0000000E+00 - 5.0000001E-02 27648 81.81818 %
-5.0000001E-02 - 0.1000000 0 0.0000000E+00 %
-...
+    ...
+     histogram of skewness (0. good - 1. bad):
+     0.0000000E+00 - 5.0000001E-02 27648 81.81818 %
+     5.0000001E-02 - 0.1000000 0 0.0000000E+00 %
+    ...
 
 The first line means that you have 27,648 elements with a skewness value between 0 and 0.05 (which means the element is basically not skewed, just plain regular hexahedral element). The total number of elements you have in this mesh is (see in the `output_mesher.txt` file a bit further down):
 
-...
-total number of elements in entire mesh: 33792
-...
+    ...
+     total number of elements in entire mesh: 33792
+    ...
 
 which gives you that: 27,648 / 33,792 \(\sim\) 81.8 % of all elements are not skewed, i.e. regular elements. a fantastic value :)
 
 The histogram lists for this mesh also some stronger skewed elements, for example the worst ones belong to:
 
-...
-0.6000000 - 0.6500000 2048 6.060606 %
-...
+    ...
+     0.6000000 - 0.6500000 2048 6.060606 %
+    ...
 
 about 6 % of all elements have distortions with a skewness value between 0.6 and 0.65. The skewness values give you a hint of how good your mesh is. In an ideal world, you would want to have no distortions, just like the 81% from above. Those elements give you the best approximate values by the GLL quadrature used in the spectral-element method. However, having weakly distorted elements is still fine and the solutions are still accurate enough. So empirically, values up to around 0.7 are tolerable, above that you should consider remeshing...
 
@@ -74,7 +72,7 @@ This means that no stations given in the input file `DATA/STATIONS` could be loc
 
 In such cases, try to change your `DATA/Par_file` and set e.g.:
 
-SUPPRESS\_UTM\_PROJECTION = .false.
+    SUPPRESS_UTM_PROJECTION = .false.
 
 to be the same in `Mesh_Par_file` and `Par_file`. This flag should be identical when using the in-house mesher `xmeshfem3D`, `xgenerate_databases` and `xspecfem3D` together to run simulations.
 
@@ -83,15 +81,14 @@ The flag determines if the coordinates you specify for your source and station l
 <span>I get the following error message “forward simulation became unstable and blew up”:</span>  
 In most cases this means that your time step size `DT` is chosen too big. Look at your files `output_mesher.txt` or `output_solver.txt` created in the folder `OUTPUT_FILES`. In these output files, find the section:
 
-...
-<span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span>
-<span>\*</span><span>\*</span><span>\*</span> Verification of simulation parameters <span>\*</span><span>\*</span><span>\*</span>
-<span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span><span>\*</span>
-...
-<span>\*</span><span>\*</span><span>\*</span> Minimum period resolved = 4.308774
-<span>\*</span><span>\*</span><span>\*</span> Maximum suggested time step = 6.8863556E-02
-...
-...
+    ...
+     *********************************************
+     *** Verification of simulation parameters ***
+     *********************************************
+    ...
+     *** Minimum period resolved = 4.308774
+     *** Maximum suggested time step = 6.8863556E-02
+    ...
 
 then change `DT` in the `DATA/Par_file` to be somewhere close to the maximum suggested time step. In the example above:
 `DT = 0.05d0`

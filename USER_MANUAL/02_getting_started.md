@@ -12,13 +12,13 @@ Getting Started
 
 To download the SPECFEM3D\_Cartesian software package, type this:
 
-git clone –recursive –branch devel https://github.com/geodynamics/specfem3d.git
+    git clone --recursive --branch devel https://github.com/geodynamics/specfem3d.git
 
 We recommend that you add <span>`ulimit -S -s unlimited`</span> to your <span>`.bash_profile`</span> file and/or <span>`limit stacksize unlimited `</span> to your <span>`.cshrc`</span> file to suppress any potential limit to the size of the Unix stack.
 
 Then, to configure the software for your system, run the `configure` shell script. This script will attempt to guess the appropriate configuration values for your system. However, at a minimum, it is recommended that you explicitly specify the appropriate command names for your Fortran compiler and MPI package (another option is to define FC, CC and MPIF90 in your .bash\_profile or your .cshrc file):
 
-./configure FC=ifort MPIFC=mpif90
+    ./configure FC=ifort MPIFC=mpif90
 
 Note that MPI must be installed with MPI-IO enabled because parts of SPECFEM3D perform I/Os through MPI-IO.
 
@@ -47,11 +47,11 @@ The SPECFEM3D Cartesian software package relies on the SCOTCH library to partiti
 
 The SCOTCH library (Pellegrini and Roman 1996) provides efficent static mapping, graph and mesh partitioning routines. SCOTCH is a free software package developed by François Pellegrini et al. from LaBRI and INRIA in Bordeaux, France, downloadable from the web page <https://gforge.inria.fr/projects/scotch/>. In case no SCOTCH libraries can be found on the system, the configuration will bundle the version provided with the source code for compilation. The path to an existing SCOTCH installation can to be set explicitly with the option `--with-scotch-dir`. Just as an example:
 
-./configure FC=ifort MPIFC=mpif90 --with-scotch-dir=/opt/scotch
+    ./configure FC=ifort MPIFC=mpif90 --with-scotch-dir=/opt/scotch
 
 If you use the Intel ifort compiler to compile the code, we recommend that you use the Intel icc C compiler to compile Scotch, i.e., use:
 
-./configure CC=icc FC=ifort MPIFC=mpif90
+    ./configure CC=icc FC=ifort MPIFC=mpif90
 
 When compiling the SCOTCH source code, if you get a message such as: “ld: cannot find -lz”, the Zlib compression development library is probably missing on your machine and you will need to install it or ask your system administrator to do so. On Linux machines the package is often called “zlib1g-dev” or similar. (thus “sudo apt-get install zlib1g-dev” would install it)
 

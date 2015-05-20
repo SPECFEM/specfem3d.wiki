@@ -29,14 +29,14 @@ To make a surface or volume movie of the simulation, set parameters `MOVIE_SURFA
 
 ### Movie Surface
 
-When running `xspecfem3D` with the `MOVIE_SURFACE` flag turned on, the code outputs `moviedata??????` files in the `OUTPUT_FILES` directory. There are several flags in the main parameter file `Par_file` that control the output of these movie data files (see section [cha:Main-Parameter] for details): `NTSTEP_BETWEEN_FRAMES`<span> to set the timesteps between frames, </span>`SAVE_DISPLACEMENT`<span> to save displacement instead of velocity, </span>`USE_HIGHRES_FOR_MOVIES`<span> to save values at all GLL point instead of element edges. In order to output additionally shakemaps, you would set the parameter </span>`CREATE_SHAKEMAP`<span> to </span>`.true.`<span>.</span>
+When running `xspecfem3D` with the `MOVIE_SURFACE` flag turned on, the code outputs `moviedata??????` files in the `OUTPUT_FILES` directory. There are several flags in the main parameter file `Par_file` that control the output of these movie data files (see section [cha:Main-Parameter] for details): `NTSTEP_BETWEEN_FRAMES` to set the timesteps between frames, `SAVE_DISPLACEMENT` to save displacement instead of velocity, `USE_HIGHRES_FOR_MOVIES` to save values at all GLL point instead of element edges. In order to output additionally shakemaps, you would set the parameter `CREATE_SHAKEMAP` to `.true.`.
 
 The files are in a fairly complicated binary format, but there is a program provided to convert the output into more user friendly formats:
 
 <span>`xcreate_movie_shakemap_AVS_DX_GMT`</span>  
 From `create_movie_shakemap_AVS_DX_GMT.f90`, it outputs data in ASCII, OpenDX, or AVS format (also readable in ParaView). Before compiling the code, make sure you have the file `surface_from_mesher.h` in the `OUTPUT_FILES/` directory. This file will be created by the solver run. Then type
 
-<span>make xcreate\_movie\_shakemap\_AVS\_DX\_GMT</span>
+    make xcreate_movie_shakemap_AVS_DX_GMT
 
 and run the executable `xcreate_movie_shakemap_AVS_DX_GMT` in the main directory. It will create visualization files in your format of choice. The code will prompt the user for input parameters.
 
@@ -47,43 +47,54 @@ The `SPECFEM3D Cartesian` code is running in near real-time to produce animation
 
 ### Movie Volume
 
-When running xspecfem3D with the `MOVIE_VOLUME`<span> flag turned on, the code outputs several files in </span>`LOCAL_PATH`<span> specified in the main </span>`Par_file`<span>, e.g. in directory </span>`OUTPUT_FILES/DATABASES_MPI`<span>. The output is saved by each processor at the time interval specified by </span>`NTSTEP_BETWEEN_FRAMES`<span>. For all domains, the velocity field is output to files: </span>`proc??????_velocity_X_it??????.bin`<span>, </span>`proc??????_velocity_Y_it??????.bin`<span> and </span>`proc??????_velocity_Z_it??????.bin`<span>. For elastic domains, the divergence and curl taken from the velocity field, i.e. \(\nabla\cdot{\bf {v}}\) and \(\nabla\times{\bf {v}}\), get stored as well: </span>`proc??????_div_it??????.bin`<span>, </span>`proc??????_curl_X_t??????.bin`<span>, </span>`proc??????_curl_Y_it??????.bin`<span> and </span>`proc??????_curl_Z_it??????.bin`<span>. The files denoted </span>`proc??????_div_`
-<span> </span>`glob_it??????.bin`<span> and </span>`proc??????_curl_glob_it??????.bin`<span> are stored on the global points only, all the other arrays are stored on all GLL points. Note that the components X/Y/Z can change to E/N/Z according to the </span>`SUPPRESS_UTM_PROJECTION`<span> flag (see also Appendix [cha:Coordinates] and [cha:channel-codes]).</span>
+When running xspecfem3D with the `MOVIE_VOLUME` flag turned on, the code outputs several files in `LOCAL_PATH` specified in the main `Par_file`, e.g. in directory `OUTPUT_FILES/DATABASES_MPI`. The output is saved by each processor at the time interval specified by `NTSTEP_BETWEEN_FRAMES`. For all domains, the velocity field is output to files:
+
+    proc??????_velocity_X_it??????.bin
+    proc??????_velocity_Y_it??????.bin
+    proc??????_velocity_Z_it??????.bin 
+
+For elastic domains, the divergence and curl taken from the velocity field, i.e. \(\nabla\cdot{\bf {v}}\) and \(\nabla\times{\bf {v}}\), get stored as well:
+
+    proc??????_div_it??????.bin
+    proc??????_curl_X_t??????.bin
+    proc??????_curl_Y_it??????.bin
+    proc??????_curl_Z_it??????.bin
+
+The files denoted `proc??????_div_glob_it??????.bin` and `proc??????_curl_glob_it??????.bin` are stored on the global points only, all the other arrays are stored on all GLL points. Note that the components X/Y/Z can change to E/N/Z according to the `SUPPRESS_UTM_PROJECTION` flag (see also Appendix [cha:Coordinates] and [cha:channel-codes]).
 
 ![Paraview visualization using movie volume files (converted by `xcombine_vol_data` and `mesh2vtu.pl`) and showing snapshots of vertical velocity components at different times.<span data-label="fig:movie.volume"></span>](figures/movie_volume_1.jpg "fig:") <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Paraview visualization using movie volume files (converted by `xcombine_vol_data` and `mesh2vtu.pl`) and showing snapshots of vertical velocity components at different times.<span data-label="fig:movie.volume"></span></span></div> ![Paraview visualization using movie volume files (converted by `xcombine_vol_data` and `mesh2vtu.pl`) and showing snapshots of vertical velocity components at different times.<span data-label="fig:movie.volume"></span>](figures/movie_volume_2.jpg "fig:") <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Paraview visualization using movie volume files (converted by `xcombine_vol_data` and `mesh2vtu.pl`) and showing snapshots of vertical velocity components at different times.<span data-label="fig:movie.volume"></span></span></div> ![Paraview visualization using movie volume files (converted by `xcombine_vol_data` and `mesh2vtu.pl`) and showing snapshots of vertical velocity components at different times.<span data-label="fig:movie.volume"></span>](figures/movie_volume_3.jpg "fig:")
 <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Paraview visualization using movie volume files (converted by `xcombine_vol_data` and `mesh2vtu.pl`) and showing snapshots of vertical velocity components at different times.<span data-label="fig:movie.volume"></span></span></div>
 
 To visualize these files, we use an auxilliary program `combine_vol_data.f90` to combine the data from all slices into one mesh file. To compile it in the root directory, type:
 
-<span>make xcombine\_vol\_data </span>
+    make xcombine_vol_data
 
 which will create the executable `bin/xcombine_vol_data`. To output the usage of this executable, type
 
-<span>./bin/xcombine\_vol\_data </span>
+    ./bin/xcombine_vol_data
 
 without arguments.
 
 `xcombine_vol_data` will combine the data on the different processors (located in `OUTPUT_FILES/DATABASES_MPI`), for a given quantity and a given iteration, to one file. For example, if you want to combine `velocity_Z`, for the iteration 400 on 4 processors, i.e. if you want to combine these files :
 
-`proc000000_velocity_Z_it000400.bin `
-
-`proc000001_velocity_Z_it000400.bin `
-
-`proc000002_velocity_Z_it000400.bin `
-
-`proc000003_velocity_Z_it000400.bin`
+    proc000000_velocity_Z_it000400.bin
+    proc000001_velocity_Z_it000400.bin
+    proc000002_velocity_Z_it000400.bin
+    proc000003_velocity_Z_it000400.bin
 
 You have to go in the directory of the concerned example (where are the directories `DATA`, `OUTPUT_FILES`, etc.). Then, you can launch `xcombine_vol_data`, specifying the path where it is located. As an example, if the `DATA` and `OUTPUT_FILES` directories of the concerned example are in the root specfem3d directory, `xcombine_vol_data` is in `./bin`, and you have to type:
 
-<span>./bin/xcombine\_vol\_data 0 3 velocity\_Z\_it000400 ./OUTPUT\_FILES/DATABASES\_MPI ./OUTPUT\_FILES 0 </span>
+    ./bin/xcombine_vol_data 0 3 velocity_Z_it000400 ./OUTPUT_FILES/DATABASES_MPI ./OUTPUT_FILES 0
 
 Here, \(0\) is the number of the first processor, \(3\) the number of the last one, `velocity_Z_it000400` the name of the files we want to combine without the prefix `proc000000*_`, `./OUTPUT_FILES/DATABASES_MPI` the directory where the files are located, `./OUTPUT_FILES` the directory where the combined file will be stored, and \(0\) is the parameter to create a low-resolution mesh file (\(1\) for a high-resolution).
 
 At the beginning of the source file `combine_vol_data.f90` (located in `src/auxiliaries/`), there is a logical constant parameter `USE_VTK_OUTPUT` whose default value is `.true.`, that which will provide the output combined file directly in the VTK format and you can use Paraview to visualize it.
 
-If the value of this parameter is `.false.`, the output mesh file will have the name `velocity_Z_it000400.mesh`. Then we next have to convert the `.mesh` file into the VTU (Unstructured grid file) format which can be viewed in ParaView. For this task, you can use and modify the script `mesh2vtu.pl` located in directory `utils/Visualization/Paraview/`, for example:
+If the value of this parameter is `.false.`, the output mesh file will have the name `velocity_Z_it000400.mesh`. Then we next have to convert the `.mesh` file into the VTU (Unstructured grid file) format which can be viewed in ParaView.
 
-<span>mesh2vtu.pl -i velocity\_Z\_it000400.mesh -o velocity\_Z\_it000400.vtu</span>
+For this task, you can use and modify the script `mesh2vtu.pl` located in directory `utils/Visualization/Paraview/`, for example:
+
+    mesh2vtu.pl -i velocity_Z_it000400.mesh -o velocity_Z_it000400.vtu
 
 Notice that this Perl script uses a program `mesh2vtu` in the `utils/Visualization/Paraview/mesh2vtu` directory, which further uses the VTK run-time library for its execution. Therefore, make sure you have them properly set in the script according to your system.
 
@@ -102,7 +113,7 @@ The finite-frequency kernels computed as explained in Section [sec:Adjoint-simul
 
     1.  On machines where you have access to the script, copy the `Mesh_Par_file`, and `output_solver` files, and run:
 
-        <span>slice\_number.pl Mesh\_Par\_file output\_solver.txt slice\_file</span>
+            slice_number.pl Mesh_Par_file output_solver.txt slice_file
 
         which will generate a `slices_file`.
 
@@ -114,7 +125,7 @@ The finite-frequency kernels computed as explained in Section [sec:Adjoint-simul
 
     1.  You can use or modify the script `utils/copy_basin_database.pl` to accomplish this:
 
-        <span>utils/copy\_database.pl slice\_file lsf\_machine\_file filename <span>[</span>jobid<span>]</span></span>
+            utils/copy_database.pl slice_file lsf_machine_file filename [jobid]
 
         where `lsf_machine_file`<span> is the machine file generated by the LSF scheduler, </span>`filename`<span> is the kernel name (e.g., </span>`rho_kernel`<span>, </span>`alpha_kernel`<span> and </span>`beta_kernel`<span>), and the optional </span>`jobid`<span> is the name of the subdirectory under </span>`LOCAL_PATH`<span> where all the kernel files are stored.</span>
 
@@ -126,9 +137,8 @@ The finite-frequency kernels computed as explained in Section [sec:Adjoint-simul
 
     1.  Compile it in the root directory:
 
-        <span>make xcombine\_vol\_data </span>
-
-        <span>./bin/xcombine\_vol\_data slice\_list filename input\_dir output\_dir high/low-resolution </span>
+            make xcombine_vol_data
+            ./bin/xcombine_vol_data slice_list filename input_dir output_dir high/low-resolution
 
         where `input_dir` is the directory where all the individual kernel files are stored, and `output_dir` is where the mesh file will be written.
 
@@ -140,7 +150,7 @@ The finite-frequency kernels computed as explained in Section [sec:Adjoint-simul
 
     1.  We next convert the `.mesh` file into the VTU (Unstructured grid file) format which can be viewed in ParaView. For this task, you can use and modify the script `mesh2vtu.pl` located in directory `utils/Visualization/Paraview/`, for example:
 
-        <span>mesh2vtu.pl -i file.mesh -o file.vtu </span>
+            mesh2vtu.pl -i file.mesh -o file.vtu
 
     2.  Notice that this Perl script uses a program `mesh2vtu` in the `utils/Visualization/Paraview/mesh2vtu` directory, which further uses the VTK run-time library for its execution. Therefore, make sure you have them properly set in the script according to your system.
 

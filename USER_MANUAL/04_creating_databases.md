@@ -15,7 +15,7 @@ After using `xmeshfem3D` or `xdecompose_mesh`, the next step in the workflow is 
 
 In the main directory, type
 
-<span>make xgenerate\_databases</span>
+    make xgenerate_databases
 
 Input for the program is provided through the main parameter file `Par_file`, which resides in the subdirectory `DATA`. Please note that `xgenerate_databases` must be called directly from the main directory, as most of the binaries of the package.
 
@@ -173,7 +173,7 @@ Imagine you have 10 independent calculations to do, each of them on 100 cores; y
 
 1/ submit 10 jobs to the batch system
 
-2/ submit a single job on 1000 cores to the batch, and in that script create a sub-array of jobs to start 10 jobs, each running on 100 cores (see e.g. http://www.schedmd.com/slurmdocs/job\_array.html )
+2/ submit a single job on 1000 cores to the batch, and in that script create a sub-array of jobs to start 10 jobs, each running on 100 cores (see e.g. <http://www.schedmd.com/slurmdocs/job_array.html>)
 
 3/ submit a single job on 1000 cores to the batch, start SPECFEM3D on 1000 cores, create 10 sub-communicators, cd into one of 10 subdirectories (called e.g. run0001, run0002,... run0010) depending on the sub-communicator your MPI rank belongs to, and run normally on 100 cores using that sub-communicator.
 
@@ -210,7 +210,9 @@ Turn this flag on to produce ADIOS kernels that can later be visualized with the
 The present version of SPECFEM can handle fully saturated porous simulations, Christina Morency implemented Biot equation. But the code cannot calculate partially saturated cases in its state. Christina Morency is presently working on a dual porosity, dual permeability formulation, type Pride and Berryman, for an other project, but it will not be available for some time.
 
 The way we prescribe material property for porous material in SPECFEM3D is as follow: We use a file name nummaterial\_poroelastic\_file, which is located in the directory MESH, the format is as follow:
-rhos rhof phi c kxx kxy kxz kyy kyz kzz Ks Kf Kfr etaf mufr
+
+     rhos rhof phi c kxx kxy kxz kyy kyz kzz Ks Kf Kfr etaf mufr
+
 where
 rho\_s = solid density
 rho\_f = fluid density

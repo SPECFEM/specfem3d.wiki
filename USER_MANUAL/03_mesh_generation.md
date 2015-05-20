@@ -159,7 +159,7 @@ Note: in the case of fluid-solid layers in contact, the fluid-solid interface cu
 <span>materials\_file</span>  
 Contains the material associations for each element. The format is:
 
-element\_ID material\_ID
+    element_ID material_ID
 
 where `element_ID` is the element identifier and `material_ID` is a unique identifier, positive (for materials taken from this list of materials, i.e. for which each spectral element has constant material properties taken from this list) or negative (for tomographic models, i.e. for spectral element whose real velocities and density will be assigned later by calling an external function to define model variations, for instance in the case of tomographic models; in such a case, material properties can vary inside each spectral element, i.e. be different at each of its Gauss-Lobatto-Legendre grid points).
 
@@ -168,7 +168,7 @@ Defines the material properties.
 
 -   For classical materials (i.e., spectral elements for which the velocity and density model will not be assigned by calling an external function to define for instance a tomographic model), the format is:
 
-    domain\_ID material\_ID rho vp vs Qkappa Qmu anisotropy\_flag
+        domain_ID material_ID rho vp vs Qkappa Qmu anisotropy_flag
 
     where `domain_ID` **is 1 for acoustic and 2 for elastic or viscoelastic materials,** `material_ID` a unique identifier, `rho` the density in \(kg\, m^{-3}\), `vp` the P-wave speed in \(m\, s^{-1}\), `vs` the S-wave speed in \(m\, s^{-1}\), `Q` the quality factor and `anisotropy_flag` an identifier for anisotropic models. Note that the `Qkappa` value is ignored by the code unless `FULL_ATTENUATION_SOLID` is set. Note also that both `Qkappa` and `Qmu` are ignored by the code unless `ATTENUATION` is set. If you want a model with no `Qmu` attenuation, both set `ATTENUATION` to `.false.` in the `Par_file` and set `Qmu` to 9999 here. If you want a model with no `Qkappa` attenuation, both set `FULL_ATTENUATION_SOLID` to `.false.` in the `Par_file` and set `Qkappa` to 9999 here.
 
@@ -212,11 +212,13 @@ These mesh files are needed as input files for the partitioner `xdecompose_mesh`
 
 In directory “CUBIT\_GEOCUBIT” we provide a script that can help doing the above tasks of exporting a CUBIT mesh to SPECFEM3D format automatically for you: “run\_cubit2specfem3d.py”. Just edit them to indicate the path to your local installation of CUBIT and also the name of the \*.cub existing CUBIT mesh file that you want to export to SPECFEM3D format. These scripts will do the conversion for you automatically except assigning material properties to the different mesh layers. To do so, you will then need to edit the file called “nummaterial\_velocity\_file” that will have just been created and change it from the prototype created:
 
-0 1 vol1 –\> syntax: \#material\_domain\_id \#material\_id \#rho \#vp \#vs \#Q\_kappa \#Q\_mu \#anisotropy 0 2 vol2 –\> syntax: \#material\_domain\_id \#material\_id \#rho \#vp \#vs \#Q\_kappa \#Q\_mu \#anisotropy
+        0 1 vol1 --> syntax: #material_domain_id #material_id #rho #vp #vs #Q_kappa #Q_mu #anisotropy
+        0 2 vol2 --> syntax: #material_domain_id #material_id #rho #vp #vs #Q_kappa #Q_mu #anisotropy
 
 (where “vol1” and “vol2” here represent the volume labels that you have set while creating the mesh in CUBIT) to for instance
 
-2 1 1500 2300 1800 9999.0 9999.0 0 2 2 1600 2500 20000 9999.0 9999.0 0
+        2 1 1500 2300 1800 9999.0 9999.0 0
+        2 2 1600 2500 20000 9999.0 9999.0 0
 
 #### Checking the mesh quality
 
@@ -227,11 +229,11 @@ Prior to running and compiling this code, you have to export your mesh in CUBIT 
 
 Then, in the main directory, type
 
-<span>make xcheck\_mesh\_quality\_CUBIT\_Abaqus</span>
+    make xcheck_mesh_quality_CUBIT_Abaqus
 
 and use
 
-<span>./bin/xcheck\_mesh\_quality\_CUBIT\_Abaqus</span>
+    ./bin/xcheck_mesh_quality_CUBIT_Abaqus
 
 to generate an OpenDX output file (`DX_mesh_quality.dx`<span>) that can be used to investigate mesh quality, e.g. skewness of elements, and a Gnuplot histogram (</span>`mesh_quality_histogram.txt`<span>) that can be plotted with gnuplot (type \`</span>`gnuplot plot_mesh_quality_histogram.gnu`<span>’). The histogram is also printed to the screen. Analyze that skewness histogram of mesh elements to make sure no element has a skewness above approximately 0.75, otherwise the mesh is of poor quality (and if even a single element has a skewness value above 0.80, then you must definitely improve the mesh). If you want to start designing your own meshes, this tool is useful for viewing your creations. You are striving for meshes with elements with ‘cube-like’ dimensions, e.g., the mesh should contain no very elongated or skewed elements.</span>
 
@@ -248,13 +250,13 @@ In most cases, the configuration with `./configure FC=ifort` should be sufficien
 
 When you are ready to compile, in the main directory type
 
-<span>make xdecompose\_mesh</span>
+    make xdecompose_mesh
 
 If all paths and flags have been set correctly, the executable `bin/xdecompose_mesh` should be produced.
 
 The partitioning is done in serial for now (in the next release we will provide a parallel version of that code). It needs to be run in the main directory because it expects the `./DATA/Par_file`. The synopsis is:
 
-./bin/xdecompose\_mesh nparts input\_directory output\_directory
+    ./bin/xdecompose_mesh nparts input_directory output_directory
 
 where
 
@@ -276,7 +278,7 @@ In case you successfully ran the configuration script, you are also ready to com
 
 In the main directory, type
 
-<span>make xmeshfem3D</span>
+    make xmeshfem3D
 
 If all paths and flags have been set correctly, the mesher should now compile and produce the executable `bin/xmeshfem3D`. Please note that `xmeshfem3D` must be called directly from the main directory, as most of the binaries of the package.
 
@@ -301,7 +303,8 @@ Depth of bottom of mesh in kilometers.
 
 <span>``</span>  
 UTM projection zone in which your model resides, only valid when `SUPPRESS_UTM_`
-`PROJECTION` is `.false.`. Use a negative zone number for the Southern hemisphere: the Northern hemisphere corresponds to zones +1 to +60, the Southern hemisphere to zones -1 to -60. We use the WGS84 (World Geodetic System 1984) reference ellipsoid for the UTM projection. If you prefer to use the Clarke 1866 ellipsoid, edit file `src/shared/utm_geo.f90`, uncomment that ellipsoid and recompile the code. From http://en.wikipedia.org/wiki/Universal\_Transverse\_Mercator\_coordinate\_system : The Universal Transverse Mercator coordinate system was developed by the United States Army Corps of Engineers in the 1940s. The system was based on an ellipsoidal model of Earth. For areas within the contiguous United States the Clarke Ellipsoid of 1866 was used. For the remaining areas of Earth, including Hawaii, the International Ellipsoid was used. The WGS84 ellipsoid is now generally used to model the Earth in the UTM coordinate system, which means that current UTM northing at a given point can be 200+ meters different from the old one. For different geographic regions, other datum systems (e.g.: ED50, NAD83) can be used.
+`PROJECTION` is `.false.`. Use a negative zone number for the Southern hemisphere: the Northern hemisphere corresponds to zones +1 to +60, the Southern hemisphere to zones -1 to -60. We use the WGS84 (World Geodetic System 1984) reference ellipsoid for the UTM projection. If you prefer to use the Clarke 1866 ellipsoid, edit file `src/shared/utm_geo.f90`, uncomment that ellipsoid and recompile the code. From <http://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system>:
+The Universal Transverse Mercator coordinate system was developed by the United States Army Corps of Engineers in the 1940s. The system was based on an ellipsoidal model of Earth. For areas within the contiguous United States the Clarke Ellipsoid of 1866 was used. For the remaining areas of Earth, including Hawaii, the International Ellipsoid was used. The WGS84 ellipsoid is now generally used to model the Earth in the UTM coordinate system, which means that current UTM northing at a given point can be 200+ meters different from the old one. For different geographic regions, other datum systems (e.g.: ED50, NAD83) can be used.
 
 <span>`SUPPRESS_UTM_PROJECTION`</span>  
 set to be `.false.` when your model range is specified in geographical coordinates, and needs to be `.true.` when your model is specified in Cartesian coordinates.
@@ -345,7 +348,7 @@ Directory in which the partitions generated by the mesher will be written. Gener
 <span>`NMATERIALS`</span>  
 The number of different materials in your model. In the following lines, each material needs to be defined as :
 
-material\_ID rho vp vs Q anisotropy\_flag domain\_ID
+    material_ID rho vp vs Q anisotropy_flag domain_ID
 
 where
 
@@ -358,7 +361,7 @@ where
 <span>`NREGIONS`</span>  
 The number of regions in the mesh. In the following lines, because the mesh is regular or ’almost regular’, each region is defined as :
 
-NEX\_XI\_BEGIN NEX\_XI\_END NEX\_ETA\_BEGIN NEX\_ETA\_END NZ\_BEGIN NZ\_END material\_ID
+    NEX_XI_BEGIN NEX_XI_END NEX_ETA_BEGIN NEX_ETA_END NZ_BEGIN NZ_END material_ID
 
 The `INTERFACES_FILE` parameter of `Mesh_Par_File` defines the file which contains the settings of the topography grid and of the interfaces grids. Topography is defined as a set of elevation values on a regular 2D grid. It is also possible to define interfaces between the layers of the model in the same way. The file needs to define several parameters:
 
@@ -382,9 +385,8 @@ Now that you have set the appropriate parameters in the `Mesh_Par_file` and have
 
 Mesher output is provided in the `OUTPUT_FILES` directory in `output_mesher.txt`; this file provides lots of details about the mesh that was generated. Please note that the mesher suggests a time step `DT` to run the solver with. The mesher output file also contains a table about the quality of the mesh to indicate possible problems with the distortions of elements. Alternatively, output can be directed to the screen instead by uncommenting a line in `constants.h`:
 
-! uncomment this to write messages to the screen
-
-! integer, parameter :: IMAIN = ISTANDARD\_OUTPUT
+    ! uncomment this to write messages to the screen
+    ! integer, parameter :: IMAIN = ISTANDARD_OUTPUT
 
 To control the quality of the mesh, check the standard output (either on the screen or in the `OUTPUT_FILES` directory in `output_mesher.txt`) and analyze the skewness histogram of mesh elements to make sure no element has a skewness above approximately 0.75, otherwise the mesh is of poor quality (and if even a single element has a skewness value above 0.80, then you must definitely improve the mesh). To draw the skewness histogram on the screen, type `gnuplot plot_mesh_quality_histogram.gnu`.
 

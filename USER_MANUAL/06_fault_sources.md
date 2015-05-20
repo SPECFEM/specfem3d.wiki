@@ -27,20 +27,20 @@ To facilitate the mesh generation with split nodes in CUBIT, we need to separate
 
 Here is an example CUBIT script to generate a mesh with split nodes for a buried vertical strike-slip fault:
 
-reset
-brick x 10 y 10 z 10
-webcut volume all with plane xplane
-webcut volume all with plane yplane
-webcut volume all with plane xplane offset 3
-webcut volume all with plane zplane offset 3
-webcut volume all with plane zplane offset -3
-imprint all
-merge all
-unmerge surf 160
-mesh vol all
-set node constraint off
-node in surf 168 move X 0 Y 0.01 Z 0
-node in surf 160 move X 0 Y -0.01 Z 0
+     reset
+     brick x 10 y 10 z 10
+     webcut volume all with plane xplane
+     webcut volume all with plane yplane
+     webcut volume all with plane xplane offset 3
+     webcut volume all with plane zplane offset 3
+     webcut volume all with plane zplane offset -3
+     imprint all
+     merge all
+     unmerge surf 160
+     mesh vol all
+     set node constraint off
+     node in surf 168 move X 0 Y 0.01 Z 0
+     node in surf 160 move X 0 Y -0.01 Z 0
 
 ![Screenshots of the CUBIT example for the embedded fault with split nodes: The entire mesh is decomposed into several volumes bounding the fault (top), the fault surface 168 is shown as orange squares (middle) and split nodes of the fault shown as orange dots(bottom). Note that only interior nodes of the fault are split while those on the edges of the fault surface are touching each other.<span data-label="fig:examples.splitnodes"></span>](figures/faultmesh.jpg "fig:")
 <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Screenshots of the CUBIT example for the embedded fault with split nodes: The entire mesh is decomposed into several volumes bounding the fault (top), the fault surface 168 is shown as orange squares (middle) and split nodes of the fault shown as orange dots(bottom). Note that only interior nodes of the fault are split while those on the edges of the fault surface are touching each other.<span data-label="fig:examples.splitnodes"></span></span></div>
@@ -54,7 +54,7 @@ The CUBIT scripts (<span>\*</span>.jou and <span>\*</span>.py) in the directory 
 
 Note that you should avoid gaps in the list of indices of mesh objects with the following CUBIT command:
 
-\(\mathtt{compress\: ids\: hex\: face\: edge\: node}\)
+    compress ids hex face edge node
 
 (otherwise you will get a segmentation fault during domain decomposition)
 
@@ -94,11 +94,9 @@ file \(\mathtt{fault\_file\_X.dat}\), where X is the fault id (id\_fault).
 <span>Example:</span>  
 For the example in Section [sec:Mesh-Generation-with]:
 
-\(\hphantom{}\)A1 = <span>[</span>168<span>]</span>
-
-\(\hphantom{}\)A2 = <span>[</span>160<span>]</span>
-
-\(\hphantom{}\)fault\_input(1,A1,A2)
+      A1 = [168]
+      A2 = [160]
+      fault_input(1,A1,A2)
 
 Examples
 --------
