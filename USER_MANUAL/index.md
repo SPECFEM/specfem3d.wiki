@@ -7,7 +7,7 @@ User Manual
 > For the current PDF version see: [manual_SPECFEM3D_Cartesian.pdf](https://github.com/geodynamics/specfem3d/raw/devel/doc/USER_MANUAL/manual_SPECFEM3D_Cartesian.pdf)
 >
 
-![SPECFEM3D_Cartesian](figures/specfem3d.png 'SPECFEM3D screenshot')
+![SPECFEM3D_Cartesian](figures/specfem3d.jpg 'SPECFEM3D screenshot')
 
 **Table of Contents**
 
