@@ -25,7 +25,9 @@ Movies
 
 To make a surface or volume movie of the simulation, set parameters `MOVIE_SURFACE`, `MOVIE_VOLUME`, `MOVIE_TYPE`, and `NTSTEP_BETWEEN_FRAMES` in the `Par_file`. Turning on the movie flags, in particular `MOVIE_VOLUME`, produces large output files. `MOVIE_VOLUME` files are saved in the `LOCAL_PATH` directory, whereas `MOVIE_SURFACE` output files are saved in the `OUTPUT_FILES` directory. We save the displacement field if the parameter `SAVE_DISPLACEMENT` is set, otherwise the velocity field is saved. The look of a movie is determined by the half-duration of the source. The half-duration should be large enough so that the movie does not contain frequencies that are not resolved by the mesh, i.e., it should not contain numerical noise. This can be accomplished by selecting a CMT `HALF_DURATION` \> 1.1 \(\times\) smallest period (see figure [fig:CMTSOLUTION-file]). When `MOVIE_SURFACE` = .`true.`, the half duration of each source in the `CMTSOLUTION` file is replaced by
 
-> \[\sqrt{(}\mathrm{\mathtt{HALF\_DURATIO}\mathtt{N}^{2}}+\mathrm{\mathtt{HDUR\_MOVI}\mathtt{E}^{2}})\] **NOTE:** If `HDUR_MOVIE` is set to 0.0, the code will select the appropriate value of 1.1 \(\times\) smallest period. As usual, for a point source one can set `half duration` in the `CMTSOLUTION` file to be 0.0 and `HDUR_MOVIE` = 0.0 in the `Par_file` to get the highest frequencies resolved by the simulation, but for a finite source one would keep all the `half durations` as prescribed by the finite source model and set `HDUR_MOVIE` = 0.0.
+> \[\sqrt{(}\mathrm{\mathtt{HALF\_DURATIO}\mathtt{N}^{2}}+\mathrm{\mathtt{HDUR\_MOVI}\mathtt{E}^{2}})\]
+
+**NOTE:** If `HDUR_MOVIE` is set to 0.0, the code will select the appropriate value of 1.1 \(\times\) smallest period. As usual, for a point source one can set `half duration` in the `CMTSOLUTION` file to be 0.0 and `HDUR_MOVIE` = 0.0 in the `Par_file` to get the highest frequencies resolved by the simulation, but for a finite source one would keep all the `half durations` as prescribed by the finite source model and set `HDUR_MOVIE` = 0.0.
 
 ### Movie Surface
 
@@ -51,7 +53,7 @@ When running xspecfem3D with the `MOVIE_VOLUME` flag turned on, the code outputs
 
     proc??????_velocity_X_it??????.bin
     proc??????_velocity_Y_it??????.bin
-    proc??????_velocity_Z_it??????.bin 
+    proc??????_velocity_Z_it??????.bin
 
 For elastic domains, the divergence and curl taken from the velocity field, i.e. \(\nabla\cdot{\bf {v}}\) and \(\nabla\times{\bf {v}}\), get stored as well:
 
@@ -180,7 +182,7 @@ The finite-frequency kernels computed as explained in Section [sec:Adjoint-simul
 
     8.  For more information about ParaView, see the ParaView Users Guide .
 
-![(a) Top Panel: Vertical source-receiver cross-section of the S-wave finite-frequency sensitivity kernel \(K_{\beta}\) for station GSC at an epicentral distance of 176 km from the September 3, 2002, Yorba Linda earthquake. Lower Panel: Vertical source-receiver cross-section of the 3D S-wave speed model used for the spectral-element simulations (Komatitsch et al. 2004). (b) The same as (a) but for station HEC at an epicentral distance of 165 km (Liu and Tromp 2006).<span data-label="figure:P-wave-speed-finite-frequency"></span>](figures/3D-S-Kernel.pdf)
+![(a) Top Panel: Vertical source-receiver cross-section of the S-wave finite-frequency sensitivity kernel \(K_{\beta}\) for station GSC at an epicentral distance of 176 km from the September 3, 2002, Yorba Linda earthquake. Lower Panel: Vertical source-receiver cross-section of the 3D S-wave speed model used for the spectral-element simulations (Komatitsch et al. 2004). (b) The same as (a) but for station HEC at an epicentral distance of 165 km (Liu and Tromp 2006).<span data-label="figure:P-wave-speed-finite-frequency"></span>](figures/3D-S-Kernel.jpg)
 <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: (a) Top Panel: Vertical source-receiver cross-section of the S-wave finite-frequency sensitivity kernel \(K_{\beta}\) for station GSC at an epicentral distance of 176 km from the September 3, 2002, Yorba Linda earthquake. Lower Panel: Vertical source-receiver cross-section of the 3D S-wave speed model used for the spectral-element simulations (Komatitsch et al. 2004). (b) The same as (a) but for station HEC at an epicentral distance of 165 km (Liu and Tromp 2006).<span data-label="figure:P-wave-speed-finite-frequency"></span></span></div>
 
 References

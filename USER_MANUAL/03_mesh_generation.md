@@ -212,13 +212,13 @@ These mesh files are needed as input files for the partitioner `xdecompose_mesh`
 
 In directory “CUBIT\_GEOCUBIT” we provide a script that can help doing the above tasks of exporting a CUBIT mesh to SPECFEM3D format automatically for you: “run\_cubit2specfem3d.py”. Just edit them to indicate the path to your local installation of CUBIT and also the name of the \*.cub existing CUBIT mesh file that you want to export to SPECFEM3D format. These scripts will do the conversion for you automatically except assigning material properties to the different mesh layers. To do so, you will then need to edit the file called “nummaterial\_velocity\_file” that will have just been created and change it from the prototype created:
 
-        0 1 vol1 --> syntax: #material_domain_id #material_id #rho #vp #vs #Q_kappa #Q_mu #anisotropy
-        0 2 vol2 --> syntax: #material_domain_id #material_id #rho #vp #vs #Q_kappa #Q_mu #anisotropy
+    0 1 vol1 --> syntax: #material_domain_id #material_id #rho #vp #vs #Q_kappa #Q_mu #anisotropy
+    0 2 vol2 --> syntax: #material_domain_id #material_id #rho #vp #vs #Q_kappa #Q_mu #anisotropy
 
 (where “vol1” and “vol2” here represent the volume labels that you have set while creating the mesh in CUBIT) to for instance
 
-        2 1 1500 2300 1800 9999.0 9999.0 0
-        2 2 1600 2500 20000 9999.0 9999.0 0
+    2 1 1500 2300 1800 9999.0 9999.0 0
+    2 2 1600 2500 20000 9999.0 9999.0 0
 
 #### Checking the mesh quality
 
@@ -243,7 +243,7 @@ The SPECFEM3D Cartesian software package performs large scale simulations in a p
 
 An efficient partitioning is important because it leverages the overall running time of the application. It amounts to balance the number of elements in each slice while minimizing the communication costs resulting from the placement of adjacent elements on different processors. `decompose_mesh` depends on the SCOTCH library (Pellegrini and Roman 1996), which provides efficent static mapping, graph and mesh partitioning routines. SCOTCH is a free software package developed by François Pellegrini et al. from LaBRI and INRIA in Bordeaux, France, downloadable from the web page <https://gforge.inria.fr/projects/scotch/>.
 
-In most cases, the configuration with `./configure FC=ifort` should be sufficient. During the configuration process, the script tries to find existing SCOTCH installations. In case your system has no pre-existing SCOTCH installation, we provide the source code of SCOTCH, which is released open source under the French CeCILL-C version 1 license, in directory `src/decompose_mesh/scotch_5.1.12b`. This version gets bundled with the compilation of the SPECFEM3D Cartesian package if no libraries could have been found. If this automatic compilation of the SCOTCH libraries fails, please refer to file INSTALL.txt in that directory to see further details how to compile it on your system. In case you want to use a pre-existing installation, make sure you have correctly specified the path of the SCOTCH library when using the option `--with-scotch-dir` with the `./configure` script. In the future you should be able to find more recent versions at <http://www.labri.fr/perso/pelegrin/scotch/scotch_en.html> .
+In most cases, the configuration with `./configure FC=ifort` should be sufficient. During the configuration process, the script tries to find existing SCOTCH installations. In case your system has no pre-existing SCOTCH installation, we provide the source code of SCOTCH, which is released open source under the French CeCILL-C version 1 license, in directory `src/decompose_mesh/scotch_5.1.12b`. This version gets bundled with the compilation of the SPECFEM3D Cartesian package if no libraries could have been found. If this automatic compilation of the SCOTCH libraries fails, please refer to file INSTALL.txt in that directory to see further details how to compile it on your system. In case you want to use a pre-existing installation, make sure you have correctly specified the path of the SCOTCH library when using the option `--with-scotch-dir` with the `./configure` script. In the future you should be able to find more recent versions at <http://www.labri.fr/perso/pelegrin/scotch/scotch_en.html>.
 
 ![Example of a mesh partitioning onto four cores. Each single core partition is colored differently. The executable `xdecompose_mesh` can equally distribute the mesh on any arbitrary number of cores. Domain decomposition is explained in detail in Martin et al. (2008), and excellent scaling up to 150,000 processor cores in shown for instance in Carrington et al. (2008; Komatitsch, Labarta, and Michéa 2008; Martin et al. 2008; Komatitsch et al. 2010; Komatitsch 2011).<span data-label="fig:mount.partitions"></span>](figures/mount-partitions.jpg "fig:") <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Example of a mesh partitioning onto four cores. Each single core partition is colored differently. The executable `xdecompose_mesh` can equally distribute the mesh on any arbitrary number of cores. Domain decomposition is explained in detail in Martin et al. (2008), and excellent scaling up to 150,000 processor cores in shown for instance in Carrington et al. (2008; Komatitsch, Labarta, and Michéa 2008; Martin et al. 2008; Komatitsch et al. 2010; Komatitsch 2011).<span data-label="fig:mount.partitions"></span></span></div> ![Example of a mesh partitioning onto four cores. Each single core partition is colored differently. The executable `xdecompose_mesh` can equally distribute the mesh on any arbitrary number of cores. Domain decomposition is explained in detail in Martin et al. (2008), and excellent scaling up to 150,000 processor cores in shown for instance in Carrington et al. (2008; Komatitsch, Labarta, and Michéa 2008; Martin et al. 2008; Komatitsch et al. 2010; Komatitsch 2011).<span data-label="fig:mount.partitions"></span>](figures/mount-partitions2.jpg "fig:")
 <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Example of a mesh partitioning onto four cores. Each single core partition is colored differently. The executable `xdecompose_mesh` can equally distribute the mesh on any arbitrary number of cores. Domain decomposition is explained in detail in Martin et al. (2008), and excellent scaling up to 150,000 processor cores in shown for instance in Carrington et al. (2008; Komatitsch, Labarta, and Michéa 2008; Martin et al. 2008; Komatitsch et al. 2010; Komatitsch 2011).<span data-label="fig:mount.partitions"></span></span></div>
@@ -284,7 +284,7 @@ If all paths and flags have been set correctly, the mesher should now compile an
 
 Input for the mesh generation program is provided through the parameter file `Mesh_Par_file`, which resides in the subdirectory `DATA/meshfem3D_files/`. (to see how to use it, see the EXAMPLES specific to the internal mesher in directory `EXAMPLES/meshfem3D_examples/`. Before running the mesher, a number of parameters need to be set in the `Mesh_Par_file`. This requires a basic understanding of how the SEM is implemented, and we encourage you to read D. Komatitsch and Vilotte (1998; D. Komatitsch and Tromp 1999) and Komatitsch et al. (2004).
 
-The mesher and the solver use UTM coordinates internally, therefore you need to define the zone number for the UTM projection (e.g., zone 11 for Los Angeles). Use decimal values for latitude and longitude (no minutes/seconds). These values are approximate; the mesher will round them off to define a square mesh in UTM coordinates. When running benchmarks on rectangular models, turn the UTM projection off by using the flag `SUPPRESS_UTM_PROJECTION`<span>, in which case all ‘longitude’ parameters simply refer to the \(x\) axis, and all ‘latitude’ parameters simply refer to the \(y\) axis. To run the mesher for a global simulation, the following parameters need to be set in the </span>`Mesh_Par_file`<span>:</span>
+The mesher and the solver use UTM coordinates internally, therefore you need to define the zone number for the UTM projection (e.g., zone 11 for Los Angeles). Use decimal values for latitude and longitude (no minutes/seconds). These values are approximate; the mesher will round them off to define a square mesh in UTM coordinates. When running benchmarks on rectangular models, turn the UTM projection off by using the flag `SUPPRESS_UTM_PROJECTION`, in which case all ‘longitude’ parameters simply refer to the \(x\) axis, and all ‘latitude’ parameters simply refer to the \(y\) axis. To run the mesher for a global simulation, the following parameters need to be set in the `Mesh_Par_file`:
 
 <span>`LATITUDE_MIN`</span>  
 Minimum latitude in the block (negative for South).
@@ -301,9 +301,12 @@ Maximum longitude in the block.
 <span>`DEPTH_BLOCK_KM`</span>  
 Depth of bottom of mesh in kilometers.
 
-<span>``</span>  
-UTM projection zone in which your model resides, only valid when `SUPPRESS_UTM_`
-`PROJECTION` is `.false.`. Use a negative zone number for the Southern hemisphere: the Northern hemisphere corresponds to zones +1 to +60, the Southern hemisphere to zones -1 to -60. We use the WGS84 (World Geodetic System 1984) reference ellipsoid for the UTM projection. If you prefer to use the Clarke 1866 ellipsoid, edit file `src/shared/utm_geo.f90`, uncomment that ellipsoid and recompile the code. From <http://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system>:
+<span>`UTM_PROJECTION_ZONE`</span>  
+UTM projection zone in which your model resides, only valid when `SUPPRESS_UTM_PROJECTION` is `.false.`. Use a negative zone number for the Southern hemisphere: the Northern hemisphere corresponds to zones +1 to +60, the Southern hemisphere to zones -1 to -60.
+
+We use the WGS84 (World Geodetic System 1984) reference ellipsoid for the UTM projection. If you prefer to use the Clarke 1866 ellipsoid, edit file `src/shared/utm_geo.f90`, uncomment that ellipsoid and recompile the code.
+
+From <http://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system>:
 The Universal Transverse Mercator coordinate system was developed by the United States Army Corps of Engineers in the 1940s. The system was based on an ellipsoidal model of Earth. For areas within the contiguous United States the Clarke Ellipsoid of 1866 was used. For the remaining areas of Earth, including Hawaii, the International Ellipsoid was used. The WGS84 ellipsoid is now generally used to model the Earth in the UTM coordinate system, which means that current UTM northing at a given point can be 200+ meters different from the old one. For different geographic regions, other datum systems (e.g.: ED50, NAD83) can be used.
 
 <span>`SUPPRESS_UTM_PROJECTION`</span>  
@@ -312,16 +315,16 @@ set to be `.false.` when your model range is specified in geographical coordinat
 <span>`INTERFACES_FILE `</span>  
 File which contains the description of the topography and of the interfaces between the different layers of the model, if any. The number of spectral elements in the vertical direction within each layer is also defined in this file.
 
-<span>\(\nexxi\)</span>  
+<span>`NEX_XI`</span>  
 The number of spectral elements along one side of the block. This number *must* be 8 \(\times\) a multiple of \(\nprocxi\) defined below. Based upon benchmarks against semi-analytical discrete wavenumber synthetic seismograms (Komatitsch et al. 2004), determined that a \(\nexxi=288\) run is accurate to a shortest period of roughly 2 s. Therefore, since accuracy is determined by the number of grid points per shortest wavelength, for any particular value of \(\nexxi\) the simulation will be accurate to a shortest period determined by \[\mbox{shortest period (s)}=(288/\nexxi)\times2.\label{eq:shortest_period}\] The number of grid points in each orthogonal direction of the reference element, i.e., the number of Gauss-Lobatto-Legendre points, is determined by `NGLLX` in the `constants.h` file. We generally use \(\mbox{\texttt{NGLLX\/}}=5\), for a total of \(5^{3}=125\) points per elements. We suggest not to change this value.
 
-<span>\(\nexeta\)</span>  
+<span>`NEX_ETA`</span>  
 The number of spectral elements along the other side of the block. This number *must* be 8 \(\times\) a multiple of \(\nproceta\) defined below.
 
-<span>\(\nprocxi\)</span>  
+<span>`NPROC_XI`</span>  
 The number of processors or slices along one side of the block (see Figure [fig:For-parallel-computing]); we must have \(\nexxi=8\times c\times\nprocxi\), where \(c\ge1\) is a positive integer.
 
-<span>\(\nproceta\)</span>  
+<span>`NPROC_ETA`</span>  
 The number of processors or slices along the other side of the block; we must have \(\nexeta=8\times c\times\nproceta\), where \(c\ge1\) is a positive integer.
 
 <span>`USE_REGULAR_MESH`</span>  
@@ -343,10 +346,12 @@ Set this flag to `.true.` to save Abaqus FEA mesh files for subsequent viewing. 
 Set this flag to `.true.` to save OpenDX mesh files for subsequent viewing.
 
 <span>`LOCAL_PATH`</span>  
-Directory in which the partitions generated by the mesher will be written. Generally one uses a directory on the local disk of the compute nodes, although on some machines these partitions are written on a parallel (global) file system (see also the earlier discussion of the `LOCAL_PATH_IS_ALSO_GLOBAL` flag in Chapter [cha:Getting-Started]). The mesher generates the necessary partitions in parallel, one set for each of the \(\nprocxi\times\nproceta\) slices that constitutes the mesh (see Figure [fig:For-parallel-computing]). After the mesher finishes, you can log in to one of the compute nodes and view the contents of the `LOCAL_PATH` directory to see the files generated by the mesher. These files will be needed for creating the distributed databases, and have to reside in the directory `LOCAL_PATH` specified in the main `Par_file`, e.g. in directory `OUTPUT_FILES/DATABASES_MPI`. Please see Chapter [cha:Creating-Distributed-Databases] for further details.
+Directory in which the partitions generated by the mesher will be written. Generally one uses a directory on the local disk of the compute nodes, although on some machines these partitions are written on a parallel (global) file system (see also the earlier discussion of the `LOCAL_PATH_IS_ALSO_GLOBAL` flag in Chapter [cha:Getting-Started]).
+
+The mesher generates the necessary partitions in parallel, one set for each of the \(\nprocxi\times\nproceta\) slices that constitutes the mesh (see Figure [fig:For-parallel-computing]). After the mesher finishes, you can log in to one of the compute nodes and view the contents of the `LOCAL_PATH` directory to see the files generated by the mesher. These files will be needed for creating the distributed databases, and have to reside in the directory `LOCAL_PATH` specified in the main `Par_file`, e.g. in directory `OUTPUT_FILES/DATABASES_MPI`. Please see Chapter [cha:Creating-Distributed-Databases] for further details.
 
 <span>`NMATERIALS`</span>  
-The number of different materials in your model. In the following lines, each material needs to be defined as :
+The number of different materials in your model. In the following lines, each material needs to be defined as:
 
     material_ID rho vp vs Q anisotropy_flag domain_ID
 
@@ -359,7 +364,7 @@ where
 -   `domain_id` : 1=acoustic / 2=elastic
 
 <span>`NREGIONS`</span>  
-The number of regions in the mesh. In the following lines, because the mesh is regular or ’almost regular’, each region is defined as :
+The number of regions in the mesh. In the following lines, because the mesh is regular or ’almost regular’, each region is defined as:
 
     NEX_XI_BEGIN NEX_XI_END NEX_ETA_BEGIN NEX_ETA_END NZ_BEGIN NZ_END material_ID
 

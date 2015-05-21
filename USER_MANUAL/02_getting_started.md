@@ -35,7 +35,7 @@ You will probably need to install `XCODE`.
 
 When compiling on an IBM machine with the `xlf` and `xlc` compilers, we suggest running the `configure` script with the following options:
 
-`./configure FC=xlf90_r MPIFC=mpif90 CC=xlc_r CFLAGS=-O3 -q64 FCFLAGS=-O3 -q64 -with-scotch-dir=...`.
+    ./configure FC=xlf90_r MPIFC=mpif90 CC=xlc_r CFLAGS="-O3 -q64" FCFLAGS="-O3 -q64" -with-scotch-dir=...
 
 On SGI systems, `flags.guess` automatically informs `configure` to insert ‘`` `TRAP_FPE=OFF ``’’ into the generated `Makefile` in order to turn underflow trapping off.
 
@@ -102,15 +102,15 @@ OpenMP support can be enabled in addition to MPI. However, in many cases perform
 To enable OpenMP, uncomment the OpenMP compiler option in two lines in file `src/specfem3D/Makefile.in` (before running `configure`) and also uncomment the `#define USE_OPENMP` statement in file
 `src/specfem3D/specfem3D.F90`.
 
-The DO-loop using OpenMP threads has a SCHEDULE property. The OMP\_SCHEDULE environment variable can set the scheduling policy of that DO-loop. Tests performed by Marcin Zielinski at SARA (The Netherlands) showed that often the best scheduling policy is DYNAMIC with the size of the chunk equal to the number of OpenMP threads, but most preferably being twice as the number of OpenMP threads (thus chunk size = 8 for 4 OpenMP threads etc). If OMP\_SCHEDULE is not set or is empty, the DO-loop will assume generic scheduling policy, which will slow down the job quite a bit.
+The DO-loop using OpenMP threads has a SCHEDULE property. The `OMP_SCHEDULE` environment variable can set the scheduling policy of that DO-loop. Tests performed by Marcin Zielinski at SARA (The Netherlands) showed that often the best scheduling policy is DYNAMIC with the size of the chunk equal to the number of OpenMP threads, but most preferably being twice as the number of OpenMP threads (thus chunk size = 8 for 4 OpenMP threads etc). If `OMP_SCHEDULE` is not set or is empty, the DO-loop will assume generic scheduling policy, which will slow down the job quite a bit.
 
 Compiling on an IBM BlueGene
 ----------------------------
 
 Edit file `flags.guess` and put this for `FLAGS_CHECK`:
 
-`-g -qfullpath -O2 -qsave -qstrict -qtune=qp -qarch=qp -qcache=auto -qhalt=w`
-`-qfree=f90 -qsuffix=f=f90 -qlanglvl=95pure -Q -Q+rank,swap_all -Wl,-relax`
+    -g -qfullpath -O2 -qsave -qstrict -qtune=qp -qarch=qp -qcache=auto -qhalt=w
+    -qfree=f90 -qsuffix=f=f90 -qlanglvl=95pure -Q -Q+rank,swap_all -Wl,-relax
 
 The most relevant are the -qarch and -qtune flags, otherwise if these flags are set to “auto” then they are wrongly assigned to the architecture of the frond-end node, which is different from that on the compute nodes. You will need to set these flags to the right architecture for your BlueGene compute nodes, which is not necessarily “qp”; ask your system administrator. On some machines if is necessary to use -O2 in these flags instead of -O3 due to a compiler bug of the XLF version installed. We thus suggest to first try -O3, and then if the code does not compile or does not run fine then switch back to -O2. The debug flags (-g, -qfullpath) do not influence performance but are useful to get at least some insights in case of problems.
 
@@ -118,28 +118,29 @@ Before running `configure`, select the XL Fortran compiler by typing `module loa
 
 Then, to configure the code, type this:
 
-`./configure FC=bgxlf90_r MPIFC=mpixlf90_r CC=bgxlc_r LOCAL_PATH_IS_ALSO_GLOBAL=true`
+    ./configure FC=bgxlf90_r MPIFC=mpixlf90_r CC=bgxlc_r LOCAL_PATH_IS_ALSO_GLOBAL=true
 
 In order for the SCOTCH domain decomposer to compile, on some (but not all) Blue Gene systems you may need to run `configure` with `CC=gcc` instead of `CC=bgxlc_r`.
 
 To compile the code on an IBM BlueGene, Laurent Léger from IDRIS, France, suggests the following: compile the code with
 
-` FLAGS_CHECK=-O3 -qsave -qstrict -qtune=auto -qarch=450d -qcache=auto `
-` -qfree=f90 -qsuffix=f=f90 -g -qlanglvl=95pure -qhalt=w -Q -Q+rank,swap_all -Wl,-relax`
+    FLAGS_CHECK="-O3 -qsave -qstrict -qtune=auto -qarch=450d -qcache=auto \
+      -qfree=f90 -qsuffix=f=f90 -g -qlanglvl=95pure -qhalt=w -Q \
+      -Q+rank,swap_all -Wl,-relax"
 
 Option -Wl,-relax must be added on many (but not all) BlueGene systems to be able to link the binaries `xmeshfem3D` and `xspecfem3D` because the final link step is done by the GNU `ld` linker even if one uses `FC=bgxlf90_r, MPIFC=mpixlf90_r` and `CC=bgxlc_r` to create all the object files. On the contrary, on some BlueGene systems that use the native AIX linker option -Wl,-relax can lead to problems and must be suppressed from `flags.guess`.
 
 Also, `AR=ar, ARFLAGS=cru` and `RANLIB=ranlib` are hardwired in all `Makefile.in` files by default, but to cross-compile on BlueGene/P one needs to change these values to `AR=bgar, ARFLAGS=cru` and `RANLIB=bgranlib`. Thus the easiest thing to do is to modify all `Makefile.in` files and the `configure` script to set them automatically by `configure`. One then just needs to pass the right commands to the `configure` script:
 
-` ./configure --prefix=/path/to/SPECFEM3DG_SP --host=Babel --build=BGP `
-` FC=bgxlf90_r MPIFC=mpixlf90_r CC=bgxlc_r AR=bgar ARFLAGS=cru `
-` RANLIB=bgranlib LOCAL_PATH_IS_ALSO_GLOBAL=false`
+    ./configure --prefix=/path/to/SPECFEM3DG_SP --host=Babel --build=BGP \
+      FC=bgxlf90_r MPIFC=mpixlf90_r CC=bgxlc_r AR=bgar ARFLAGS=cru \
+      RANLIB=bgranlib LOCAL_PATH_IS_ALSO_GLOBAL=false
 
 This trick can be useful for all hosts on which one needs to cross-compile.
 
 On BlueGene, one also needs to run the `xcreate_header_file` binary file manually rather than in the Makefile:
 
-`bgrun -np 1 -mode VN -exe ./bin/xcreate_header_file`
+    bgrun -np 1 -mode VN -exe ./bin/xcreate_header_file
 
 Visualizing the subroutine calling tree of the source code
 ----------------------------------------------------------
@@ -198,9 +199,10 @@ To do your own call graphs, you can follow these simple steps below.
 
     <span>`EXCLUDE`</span>  
     Here, you can exclude:
-    `../../src/specfem3D/older_not_maintained_partial_OpenMP_port`
-    `../../src/decompose_mesh/scotch`
-    `../../src/decompose_mesh/scotch_5.1.12b`
+
+        ../../src/specfem3D/older_not_maintained_partial_OpenMP_port
+        ../../src/decompose_mesh/scotch
+        ../../src/decompose_mesh/scotch_5.1.12b
 
     <span>`DOT_GRAPH_MAX_NODES`</span>  
     to set the maximum number of nodes that will be shown in the graph. If the number of nodes in a graph becomes larger than this value, doxygen will truncate the graph, which is visualized by representing a node as a red box. Minimum value: 0, maximum value: 10000, default value: 50.

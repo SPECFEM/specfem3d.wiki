@@ -10,7 +10,7 @@ Creating the Distributed Databases
 After using `xmeshfem3D` or `xdecompose_mesh`, the next step in the workflow is to compile `xgenerate_`
 `databases`. This program is going to create all the missing information needed by the SEM solver.
 
-![Schematic workflow for a SPECFEM3D Cartesian simulation. The executable `xgenerate_databases` creates the GLL mesh points and assigns specific model parameters.<span data-label="fig:workflow.databases"></span>](figures/workflow.pdf)
+![Schematic workflow for a SPECFEM3D Cartesian simulation. The executable `xgenerate_databases` creates the GLL mesh points and assigns specific model parameters.<span data-label="fig:workflow.databases"></span>](figures/workflow.jpg)
 <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Schematic workflow for a SPECFEM3D Cartesian simulation. The executable `xgenerate_databases` creates the GLL mesh points and assigns specific model parameters.<span data-label="fig:workflow.databases"></span></span></div>
 
 In the main directory, type
@@ -30,9 +30,8 @@ is set to 1 for forward simulations, 2 for adjoint simulations (see Section [sec
 <span>`SAVE_FORWARD`</span>  
 is only set to `.true.` for a forward simulation with the last frame of the simulation saved, as part of the finite-frequency kernel calculations (see Section [sec:Finite-Frequency-Kernels]). For a regular forward simulation, leave `SIMULATION_TYPE` and `SAVE_FORWARD` at their default values.
 
-<span>``</span>  
-UTM projection zone in which your model resides, only valid when `SUPPRESS_UTM_`
-`PROJECTION` is `.false.`.
+<span>`UTM_PROJECTION_ZONE`</span>  
+UTM projection zone in which your model resides, only valid when `SUPPRESS_UTM_PROJECTION` is `.false.`.
 
 <span>`SUPPRESS_UTM_PROJECTION`</span>  
 set to be `.false.` when your model range is specified in the geographical coordinates, and needs to be `.true.` when your model is specified in a cartesian coordinates.
@@ -47,7 +46,7 @@ The number of time steps of the simulation. This controls the length of the nume
 The length of each time step in seconds. This feature is not used at the time of generating the distributed databases but is required for the solver. Please see also Section [sec:Choosing-the-Time-Step] for further details.
 
 <span>`NGNOD`</span>  
-The number of nodes for 2D and 3D shape functions for hexahedra. We use either 8-node mesh elements (bricks) or 27-node elements. If you use the internal mesher, the only option is 8-node bricks (27-node elements are not supported). `CUBIT` does not support HEX27 elements either (it can generate them, but they are flat, i.e. identical to HEX8). To generate HEX27 elements with curvature properly taken into account, you can use `Gmsh` <http://geuz.org/gmsh/>
+The number of nodes for 2D and 3D shape functions for hexahedra. We use either 8-node mesh elements (bricks) or 27-node elements. If you use the internal mesher, the only option is 8-node bricks (27-node elements are not supported). `CUBIT` does not support HEX27 elements either (it can generate them, but they are flat, i.e. identical to HEX8). To generate HEX27 elements with curvature properly taken into account, you can use Gmsh <http://geuz.org/gmsh/>
 
 <span>`MODEL`</span>  
 Must be set to one of the following:
@@ -158,7 +157,9 @@ This parameter specifies the interval at which basic information about a run is 
 This parameter specifies the interval at which synthetic seismograms are written in the `LOCAL_PATH` directory. If a run crashes, you may still find usable (but shorter than requested) seismograms in this directory. On a fast machine set `NTSTEP_BETWEEN_OUTPUT_SEISMOS` to a relatively high value to avoid writing to the seismograms too often. This feature is only relevant for the solver.
 
 <span>`USE_FORCE_POINT_SOURCE`</span>  
-Turn this flag on to use a (tilted) `FORCESOLUTION` force point source instead of a `CMTSOLUTION` moment-tensor source. When the force source does not fall exactly at a grid point, the solver interpolates the force between grid points using Lagrange interpolants. This can be useful e.g. for oil industry foothills simulations in which the source is a vertical force, normal force, tilted force, or an impact etc. Note that in the `FORCESOLUTION` file, you will need to edit the East, North and vertical components of an arbitrary (not necessarily unitary, the code will normalize it automatically) direction vector of the force vector; thus refer to Appendix [cha:Coordinates] for the orientation of the reference frame. This vector is made unitary internally in the solver and thus only its direction matters here; its norm is ignored and the norm of the force used is the factor force source times the source time function. When using this option, by default the code can locate the force source anywhere between mesh points in order to honor its exact location; this is more precise than using the closest GLL mesh point, but it is also a bit slower. If needed, you can change that default behavior and force the code to use the closest GLL mesh point instead by setting flag `USE_BEST_LOCATION` to `.false.` instead of `.true.` in file `src/shared/constants.h.in` and running the `configure` script again and recompiling the code.
+Turn this flag on to use a (tilted) `FORCESOLUTION` force point source instead of a `CMTSOLUTION` moment-tensor source. When the force source does not fall exactly at a grid point, the solver interpolates the force between grid points using Lagrange interpolants. This can be useful e.g. for oil industry foothills simulations in which the source is a vertical force, normal force, tilted force, or an impact etc. Note that in the `FORCESOLUTION` file, you will need to edit the East, North and vertical components of an arbitrary (not necessarily unitary, the code will normalize it automatically) direction vector of the force vector; thus refer to Appendix [cha:Coordinates] for the orientation of the reference frame. This vector is made unitary internally in the solver and thus only its direction matters here; its norm is ignored and the norm of the force used is the factor force source times the source time function.
+
+When using this option, by default the code can locate the force source anywhere between mesh points in order to honor its exact location; this is more precise than using the closest GLL mesh point, but it is also a bit slower. If needed, you can change that default behavior and force the code to use the closest GLL mesh point instead by setting flag `USE_BEST_LOCATION` to `.false.` instead of `.true.` in file `src/shared/constants.h.in` and running the `configure` script again and recompiling the code.
 
 <span>`USE_RICKER_TIME_FUNCTION`</span>  
 Turn this flag on to use a Ricker source time function instead of the source time functions set by default to represent a (tilted) `FORCESOLUTION` force point source or a `CMTSOLUTION` moment-tensor source. Originally, if a `CMTSOLUTION` moment-tensor source is used, a (pseudo) Heaviside step function with a very short half duration is defined for elastic cases to represent the permanent slip on the fault while in the acoustic case a Gaussian source time function with a similarly short half duration is defined to physically describe actions within the fluid. Otherwise, if a `FORCESOLUTION` force source is used, a (pseudo) Dirac delta source time function is defined by default. Any other source-time function may then be obtained by convolution.
@@ -167,7 +168,11 @@ Turn this flag on to use a Ricker source time function instead of the source tim
 Turn this flag on to print information about the source time function in the file `OUTPUT_FILES/plot_source_time_function.txt`. This feature is only relevant for the solver.
 
 <span>`NUMBER_OF_SIMULTANEOUS_RUNS`</span>  
-adds the ability to run several calculations (several earthquakes) in an embarrassingly-parallel fashion from within the same run; this can be useful when using a very large supercomputer to compute many earthquakes in a catalog, in which case it can be better from a batch job submission point of view to start fewer and much larger jobs, each of them computing several earthquakes in parallel. To turn that option on, set parameter NUMBER\_OF\_SIMULTANEOUS\_RUNS to a value greater than 1. To implement that, we create NUMBER\_OF\_SIMULTANEOUS\_RUNS MPI sub-communicators, each of them being labeled “my\_local\_mpi\_comm\_world”, and we use them in all the routines in “src/shared/parallel.f90”, except in MPI\_ABORT() because in that case we need to kill the entire run. When that option is on, of course the number of processor cores used to start the code in the batch system must be a multiple of NUMBER\_OF\_SIMULTANEOUS\_RUNS, all the individual runs must use the same number of processor cores, which as usual is NPROC in the Par\_file, and thus the total number of processor cores to request from the batch system should be NUMBER\_OF\_SIMULTANEOUS\_RUNS \* NPROC. All the runs to perform must be placed in directories called run0001, run0002, run0003 and so on (with exactly four digits).
+adds the ability to run several calculations (several earthquakes) in an embarrassingly-parallel fashion from within the same run; this can be useful when using a very large supercomputer to compute many earthquakes in a catalog, in which case it can be better from a batch job submission point of view to start fewer and much larger jobs, each of them computing several earthquakes in parallel.
+
+To turn that option on, set parameter `NUMBER_OF_SIMULTANEOUS_RUNS` to a value greater than 1. To implement that, we create `NUMBER_OF_SIMULTANEOUS_RUNS` MPI sub-communicators, each of them being labeled `my_local_mpi_comm_world`, and we use them in all the routines in “src/shared/parallel.f90”, except in MPI\_ABORT() because in that case we need to kill the entire run.
+
+When that option is on, of course the number of processor cores used to start the code in the batch system must be a multiple of `NUMBER_OF_SIMULTANEOUS_RUNS`, all the individual runs must use the same number of processor cores, which as usual is NPROC in the Par\_file, and thus the total number of processor cores to request from the batch system should be `NUMBER_OF_SIMULTANEOUS_RUNS` \* `NPROC`. All the runs to perform must be placed in directories called run0001, run0002, run0003 and so on (with exactly four digits).
 
 Imagine you have 10 independent calculations to do, each of them on 100 cores; you have three options:
 
@@ -177,17 +182,19 @@ Imagine you have 10 independent calculations to do, each of them on 100 cores; y
 
 3/ submit a single job on 1000 cores to the batch, start SPECFEM3D on 1000 cores, create 10 sub-communicators, cd into one of 10 subdirectories (called e.g. run0001, run0002,... run0010) depending on the sub-communicator your MPI rank belongs to, and run normally on 100 cores using that sub-communicator.
 
-The option NUMBER\_OF\_SIMULTANEOUS\_RUNS implements 3/.
+The option `NUMBER_OF_SIMULTANEOUS_RUNS` implements 3/.
 
 <span>`BROADCAST_SAME_MESH_AND_MODEL`</span>  
-: if we perform simultaneous runs in parallel, if only the source and receivers vary between these runs but not the mesh nor the model (velocity and density) then we can also read the mesh and model files from a single run in the beginning and broadcast them to all the others; for a large number of simultaneous runs for instance when solving inverse problems iteratively this can DRASTICALLY reduce I/Os to disk in the solver (by a factor equal to NUMBER\_OF\_SIMULTANEOUS\_RUNS), and reducing I/Os is crucial in the case of huge runs. Thus, always set this option to .true. if the mesh and the model are the same for all simultaneous runs. In that case there is no need to duplicate the mesh and model file database (the content of the DATABASES\_MPI directories) in each of the run0001, run0002,... directories, it is sufficient to have one in run0001 and the code will broadcast it to the others).
+if we perform simultaneous runs in parallel, if only the source and receivers vary between these runs but not the mesh nor the model (velocity and density) then we can also read the mesh and model files from a single run in the beginning and broadcast them to all the others; for a large number of simultaneous runs for instance when solving inverse problems iteratively this can DRASTICALLY reduce I/Os to disk in the solver (by a factor equal to `NUMBER_OF_SIMULTANEOUS_RUNS`), and reducing I/Os is crucial in the case of huge runs. Thus, always set this option to .true. if the mesh and the model are the same for all simultaneous runs. In that case there is no need to duplicate the mesh and model file database (the content of the DATABASES\_MPI directories) in each of the run0001, run0002,... directories, it is sufficient to have one in run0001 and the code will broadcast it to the others).
 
 <span>`USE_FAILSAFE_MECHANISM`</span>  
-: if one or a few of these simultaneous runs fail, kill all the runs or let the others finish using a fail-safe mechanism (in most cases, should be set to true).
+if one or a few of these simultaneous runs fail, kill all the runs or let the others finish using a fail-safe mechanism (in most cases, should be set to true).
 
-TODO / future work to do: currently the BROADCAST\_SAME\_MESH\_AND\_MODEL option assumes to have the (master) mesh files in run0001/DATABASES\_MPI or run0001/OUTPUT\_FILES/DATABASES\_MPI. However, for adjoint runs you still need a DATABASES\_MPI folder in each of the sub-runs directories, e.g. run0002/DATABASES\_MPI, etc. to store the forward wavefields, kernels etc. of each sub-run. This would not be needed for forward simulations.
+TODO / future work to do: currently the `BROADCAST_SAME_MESH_AND_MODEL` option assumes to have the (master) mesh files in run0001/DATABASES\_MPI or run0001/OUTPUT\_FILES/DATABASES\_MPI. However, for adjoint runs you still need a DATABASES\_MPI folder in each of the sub-runs directories, e.g. run0002/DATABASES\_MPI, etc. to store the forward wavefields, kernels etc. of each sub-run. This would not be needed for forward simulations.
 
-TODO / future work to do: the sensitivity kernel summing and smoothing tools in directory src/tomography are currently not ported to this new option to do many runs simultaneously, only the solver (src/specfem3d) is. Thus these tools should work, but in their current version will need to be run for each simulation result independently. More precisely, the current kernel summing and smoothing routines work fine, with the exception that you need to move out the mesh files (and also the parameters). This works because these routines consider multiple runs by design. You simply have to provide them the directories where the kernels are.
+TODO / future work to do: the sensitivity kernel summing and smoothing tools in directory src/tomography are currently not ported to this new option to do many runs simultaneously, only the solver (src/specfem3d) is. Thus these tools should work, but in their current version will need to be run for each simulation result independently.
+
+More precisely, the current kernel summing and smoothing routines work fine, with the exception that you need to move out the mesh files (and also the parameters). This works because these routines consider multiple runs by design. You simply have to provide them the directories where the kernels are.
 
 <span>`GPU_MODE`</span>  
 Turn this flag on to use GPUs.
@@ -214,20 +221,20 @@ The way we prescribe material property for porous material in SPECFEM3D is as fo
      rhos rhof phi c kxx kxy kxz kyy kyz kzz Ks Kf Kfr etaf mufr
 
 where
-rho\_s = solid density
-rho\_f = fluid density
-phi = porosity
-tort = tortuosity
-kxx = xx component of permeability tensor
-kxy = xy,yx components of permeability tensor
-kyy = yy component of permeability tensor
-kxz = xz,zx components of permeability tensor
-kzz = zz component of permeability tensor
-kappa\_s = solid bulk modulus
-kappa\_f= fluid bulk modulus
-kappa\_fr= frame bulk modulus
-eta\_f = fluid viscosity
-mu\_fr = frame shear modulus.
+`rho_s` = solid density,
+`rho_f` = fluid density,
+`phi` = porosity,
+`tort` = tortuosity,
+`kxx` = xx component of permeability tensor,
+`kxy` = xy,yx components of permeability tensor,
+`kyy` = yy component of permeability tensor,
+`kxz` = xz,zx components of permeability tensor,
+`kzz` = zz component of permeability tensor,
+`kappa_s` = solid bulk modulus,
+`kappa_f` = fluid bulk modulus,
+`kappa_fr` = frame bulk modulus,
+`eta_f` = fluid viscosity,
+`mu_fr` = frame shear modulus.
 
 Using an external mesh (for instance coming from CUBIT/TRELIS), poroelastic materials have the ID number 3, while 1 is elastic, 2 is acoustic ? see the example in the package: examples/homogeneous\_poroelastic.
 

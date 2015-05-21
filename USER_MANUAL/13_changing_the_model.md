@@ -121,8 +121,8 @@ reference isotropic model parameters for density \(\rho\), \(v_{p}\) and \(v_{s}
 
 Output from the routine consists of the following non-dimensional model parameters:
 
-<span>`c11`,</span>  
-**\(\cdots\),** `c66` 21 dimensionalized anisotropic elastic parameters.
+<span>`c11,..,c66`</span>  
+21 dimensionalized anisotropic elastic parameters.
 
 You can replace the `model_aniso.f90` file by your own version *provided you do not change the call structure of the routine*, i.e., the new routine should take exactly the same input and produce the required relative output.
 
