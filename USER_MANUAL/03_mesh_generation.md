@@ -83,7 +83,9 @@ S-wave speed of the material (given in m/s).
 density of the material (given in kg/m\(^{3}\)).
 
 <span>Q</span>  
-quality factor to use in case of a simulation with attenuation turned on. It should be between 1 and 9000. In case no attenuation information is available, it can be set to zero. Please note that your Vp- and Vs-speeds are given for a reference frequency. To change this reference frequency, you change the value of `ATTENUATION_f0_REFERENCE` in the main constants file `constants.h` found in subdirectory `src/shared/`.
+quality factor to use in case of a simulation with attenuation turned on. It should be between 1 and 9000. In case no attenuation information is available, it can be set to zero. You can either specify a single Q value, in which case it will be assumed to be pure shear attenuation \(Q_{\mu}\), or two separate values for bulk and shear attenuation, \(Q_{\kappa}\) and \(Q_{\mu}\) respectively.
+
+Please note that your Vp- and Vs-speeds are given for a reference frequency. To change this reference frequency, you change the value of `ATTENUATION_f0_REFERENCE` in the main constants file `constants.h` found in subdirectory `src/shared/`.
 
 <span>anisotropic\_flag</span>  
 Flag describing the anisotropic model to use in case an anisotropic simulation should be conducted. See the file `model_aniso.f90` in subdirectory `src/generate_databases/` for an implementation of the anisotropic models. In case no anisotropy is available, it can be set to zero.
@@ -210,7 +212,7 @@ Contains the surface connectivity of the absorbing boundary surface at the botto
 
 These mesh files are needed as input files for the partitioner `xdecompose_mesh` to load-balance the mesh. Please see the next section for further details.
 
-In directory “CUBIT\_GEOCUBIT” we provide a script that can help doing the above tasks of exporting a CUBIT mesh to SPECFEM3D format automatically for you: “run\_cubit2specfem3d.py”. Just edit them to indicate the path to your local installation of CUBIT and also the name of the \*.cub existing CUBIT mesh file that you want to export to SPECFEM3D format. These scripts will do the conversion for you automatically except assigning material properties to the different mesh layers. To do so, you will then need to edit the file called “nummaterial\_velocity\_file” that will have just been created and change it from the prototype created:
+In directory “CUBIT\_GEOCUBIT/” we provide a script that can help doing the above tasks of exporting a CUBIT mesh to SPECFEM3D format automatically for you: “run\_cubit2specfem3d.py”. Just edit them to indicate the path to your local installation of CUBIT and also the name of the \*.cub existing CUBIT mesh file that you want to export to SPECFEM3D format. These scripts will do the conversion for you automatically except assigning material properties to the different mesh layers. To do so, you will then need to edit the file called “nummaterial\_velocity\_file” that will have just been created and change it from the prototype created:
 
     0 1 vol1 --> syntax: #material_domain_id #material_id #rho #vp #vs #Q_kappa #Q_mu #anisotropy
     0 2 vol2 --> syntax: #material_domain_id #material_id #rho #vp #vs #Q_kappa #Q_mu #anisotropy
@@ -229,11 +231,11 @@ Prior to running and compiling this code, you have to export your mesh in CUBIT 
 
 Then, in the main directory, type
 
-    make xcheck_mesh_quality_CUBIT_Abaqus
+    make xcheck_mesh_quality
 
 and use
 
-    ./bin/xcheck_mesh_quality_CUBIT_Abaqus
+    ./bin/xcheck_mesh_quality
 
 to generate an OpenDX output file (`DX_mesh_quality.dx`<span>) that can be used to investigate mesh quality, e.g. skewness of elements, and a Gnuplot histogram (</span>`mesh_quality_histogram.txt`<span>) that can be plotted with gnuplot (type \`</span>`gnuplot plot_mesh_quality_histogram.gnu`<span>’). The histogram is also printed to the screen. Analyze that skewness histogram of mesh elements to make sure no element has a skewness above approximately 0.75, otherwise the mesh is of poor quality (and if even a single element has a skewness value above 0.80, then you must definitely improve the mesh). If you want to start designing your own meshes, this tool is useful for viewing your creations. You are striving for meshes with elements with ‘cube-like’ dimensions, e.g., the mesh should contain no very elongated or skewed elements.</span>
 
@@ -241,7 +243,7 @@ to generate an OpenDX output file (`DX_mesh_quality.dx`<span>) that can be used 
 
 The SPECFEM3D Cartesian software package performs large scale simulations in a parallel ’Single Process Multiple Data’ way. The spectral-element mesh created with CUBIT needs to be distributed on the processors. This partitioning is executed once and for all prior to the execution of the solver so it is referred to as a static mapping.
 
-An efficient partitioning is important because it leverages the overall running time of the application. It amounts to balance the number of elements in each slice while minimizing the communication costs resulting from the placement of adjacent elements on different processors. `decompose_mesh` depends on the SCOTCH library (Pellegrini and Roman 1996), which provides efficent static mapping, graph and mesh partitioning routines. SCOTCH is a free software package developed by François Pellegrini et al. from LaBRI and INRIA in Bordeaux, France, downloadable from the web page <https://gforge.inria.fr/projects/scotch/>.
+An efficient partitioning is important because it leverages the overall running time of the application. It amounts to balance the number of elements in each slice while minimizing the communication costs resulting from the placement of adjacent elements on different processors. `decompose_mesh` depends on the SCOTCH library (Pellegrini and Roman 1996), which provides efficient static mapping, graph and mesh partitioning routines. SCOTCH is a free software package developed by François Pellegrini et al. from LaBRI and INRIA in Bordeaux, France, downloadable from the web page <https://gforge.inria.fr/projects/scotch/>.
 
 In most cases, the configuration with `./configure FC=ifort` should be sufficient. During the configuration process, the script tries to find existing SCOTCH installations. In case your system has no pre-existing SCOTCH installation, we provide the source code of SCOTCH, which is released open source under the French CeCILL-C version 1 license, in directory `src/decompose_mesh/scotch_5.1.12b`. This version gets bundled with the compilation of the SPECFEM3D Cartesian package if no libraries could have been found. If this automatic compilation of the SCOTCH libraries fails, please refer to file INSTALL.txt in that directory to see further details how to compile it on your system. In case you want to use a pre-existing installation, make sure you have correctly specified the path of the SCOTCH library when using the option `--with-scotch-dir` with the `./configure` script. In the future you should be able to find more recent versions at <http://www.labri.fr/perso/pelegrin/scotch/scotch_en.html>.
 
@@ -357,7 +359,7 @@ The number of different materials in your model. In the following lines, each ma
 
 where
 
--   `Q` : quality factor (0=no attenuation)
+-   `Q` : quality factor (0=no attenuation) for shear attenuation \(Q_{\mu}\)
 
 -   `anisotropy_flag` : 0=no anisotropy / 1,2,.. check with implementation in `aniso_model.f90`
 

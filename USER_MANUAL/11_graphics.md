@@ -67,7 +67,7 @@ The files denoted `proc??????_div_glob_it??????.bin` and `proc??????_curl_glob_i
 ![Paraview visualization using movie volume files (converted by `xcombine_vol_data` and `mesh2vtu.pl`) and showing snapshots of vertical velocity components at different times.<span data-label="fig:movie.volume"></span>](figures/movie_volume_1.jpg "fig:") <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Paraview visualization using movie volume files (converted by `xcombine_vol_data` and `mesh2vtu.pl`) and showing snapshots of vertical velocity components at different times.<span data-label="fig:movie.volume"></span></span></div> ![Paraview visualization using movie volume files (converted by `xcombine_vol_data` and `mesh2vtu.pl`) and showing snapshots of vertical velocity components at different times.<span data-label="fig:movie.volume"></span>](figures/movie_volume_2.jpg "fig:") <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Paraview visualization using movie volume files (converted by `xcombine_vol_data` and `mesh2vtu.pl`) and showing snapshots of vertical velocity components at different times.<span data-label="fig:movie.volume"></span></span></div> ![Paraview visualization using movie volume files (converted by `xcombine_vol_data` and `mesh2vtu.pl`) and showing snapshots of vertical velocity components at different times.<span data-label="fig:movie.volume"></span>](figures/movie_volume_3.jpg "fig:")
 <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Paraview visualization using movie volume files (converted by `xcombine_vol_data` and `mesh2vtu.pl`) and showing snapshots of vertical velocity components at different times.<span data-label="fig:movie.volume"></span></span></div>
 
-To visualize these files, we use an auxilliary program `combine_vol_data.f90` to combine the data from all slices into one mesh file. To compile it in the root directory, type:
+To visualize these files, we use an auxiliary program `combine_vol_data.f90` to combine the data from all slices into one mesh file. To compile it in the root directory, type:
 
     make xcombine_vol_data
 
@@ -105,7 +105,7 @@ Then, to do a movie with several iterations, you have to repeat this process for
 Finite-Frequency Kernels
 ------------------------
 
-The finite-frequency kernels computed as explained in Section [sec:Adjoint-simulation-finite] are saved in the `LOCAL_PATH` at the end of the simulation. Therefore, we first need to collect these files on the front end, combine them into one mesh file, and visualize them with some auxilliary programs.
+The finite-frequency kernels computed as explained in Section [sec:Adjoint-simulation-finite] are saved in the `LOCAL_PATH` at the end of the simulation. Therefore, we first need to collect these files on the front end, combine them into one mesh file, and visualize them with some auxiliary programs.
 
 1.  **Create slice files**
 
@@ -135,7 +135,7 @@ The finite-frequency kernels computed as explained in Section [sec:Adjoint-simul
 
 3.  **Combine kernel files into one mesh file**
 
-    We use an auxilliary program `combine_vol_data.f90` to combine the kernel files from all slices into one mesh file.
+    We use an auxiliary program `combine_vol_data.f90` to combine the kernel files from all slices into one mesh file.
 
     1.  Compile it in the root directory:
 

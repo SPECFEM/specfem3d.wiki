@@ -16,9 +16,15 @@ To download the SPECFEM3D\_Cartesian software package, type this:
 
 We recommend that you add <span>`ulimit -S -s unlimited`</span> to your <span>`.bash_profile`</span> file and/or <span>`limit stacksize unlimited `</span> to your <span>`.cshrc`</span> file to suppress any potential limit to the size of the Unix stack.
 
-Then, to configure the software for your system, run the `configure` shell script. This script will attempt to guess the appropriate configuration values for your system. However, at a minimum, it is recommended that you explicitly specify the appropriate command names for your Fortran compiler and MPI package (another option is to define FC, CC and MPIF90 in your .bash\_profile or your .cshrc file):
+Then, to configure the software for your system, run the `configure` shell script. This script will attempt to guess the appropriate configuration values for your system. However, at a minimum, it is recommended that you explicitly specify the appropriate command names for your Fortran compiler (another option is to define FC, CC and MPIF90 in your .bash\_profile or your .cshrc file):
 
-    ./configure FC=ifort MPIFC=mpif90
+        ./configure FC=gfortran CC=gcc
+
+If you want to run in parallel, i.e., using more than one processor core, then you would type
+
+        ./configure FC=gfortran CC=gcc MPIFC=mpif90 --with-mpi
+
+You can replace the GNU compilers above (gfortran and gcc) with other compilers if you want to; for instance for Intel ifort and icc use FC=ifort CC=icc instead.
 
 Note that MPI must be installed with MPI-IO enabled because parts of SPECFEM3D perform I/Os through MPI-IO.
 
@@ -45,7 +51,7 @@ Note that we use CUBIT (now called Trelis) to create meshes of hexahedra, but ot
 
 The SPECFEM3D Cartesian software package relies on the SCOTCH library to partition meshes created with CUBIT. METIS (Karypis and Kumar 1998a; Karypis and Kumar 1998b; Karypis and Kumar 1998c) can also be used instead of SCOTCH if you prefer, by editing file src/decompose\_mesh/decompose\_mesh.F90 and uncommenting the flag USE\_METIS\_INSTEAD\_OF\_SCOTCH. You will also then need to install and compile Metis version 4.0 (do <span>\*</span>NOT<span>\*</span> install Metis version 5.0, which has incompatible function calls) and edit `src/decompose_mesh/Makefile.in` and uncomment the METIS link flag in that file before running `configure`.
 
-The SCOTCH library (Pellegrini and Roman 1996) provides efficent static mapping, graph and mesh partitioning routines. SCOTCH is a free software package developed by François Pellegrini et al. from LaBRI and INRIA in Bordeaux, France, downloadable from the web page <https://gforge.inria.fr/projects/scotch/>. In case no SCOTCH libraries can be found on the system, the configuration will bundle the version provided with the source code for compilation. The path to an existing SCOTCH installation can to be set explicitly with the option `--with-scotch-dir`. Just as an example:
+The SCOTCH library (Pellegrini and Roman 1996) provides efficient static mapping, graph and mesh partitioning routines. SCOTCH is a free software package developed by François Pellegrini et al. from LaBRI and INRIA in Bordeaux, France, downloadable from the web page <https://gforge.inria.fr/projects/scotch/>. In case no SCOTCH libraries can be found on the system, the configuration will bundle the version provided with the source code for compilation. The path to an existing SCOTCH installation can to be set explicitly with the option `--with-scotch-dir`. Just as an example:
 
     ./configure FC=ifort MPIFC=mpif90 --with-scotch-dir=/opt/scotch
 
@@ -71,7 +77,7 @@ Some systems require this flag to link to MPI libraries.
 <span>`FLAGS_CHECK`</span>  
 Compiler flags.
 
-The configuration script automatically creates for each executable a corresponding `Makefile` in the `src/` subdirectoy. The `Makefile` contains a number of suggested entries for various compilers, e.g., Portland, Intel, Absoft, NAG, and Lahey. The software has run on a wide variety of compute platforms, e.g., various PC clusters and machines from Sun, SGI, IBM, Compaq, and NEC. Select the compiler you wish to use on your system and choose the related optimization flags. Note that the default flags in the `Makefile` are undoubtedly not optimal for your system, so we encourage you to experiment with these flags and to solicit advice from your systems administrator. Selecting the right compiler and optimization flags can make a tremendous difference in terms of performance. We welcome feedback on your experience with various compilers and flags.
+The configuration script automatically creates for each executable a corresponding `Makefile` in the `src/` subdirectory. The `Makefile` contains a number of suggested entries for various compilers, e.g., Portland, Intel, Absoft, NAG, and Lahey. The software has run on a wide variety of compute platforms, e.g., various PC clusters and machines from Sun, SGI, IBM, Compaq, and NEC. Select the compiler you wish to use on your system and choose the related optimization flags. Note that the default flags in the `Makefile` are undoubtedly not optimal for your system, so we encourage you to experiment with these flags and to solicit advice from your systems administrator. Selecting the right compiler and optimization flags can make a tremendous difference in terms of performance. We welcome feedback on your experience with various compilers and flags.
 
 Now that you have set the compiler information, you need to select a number of flags in the `constants.h` file depending on your system:
 
@@ -235,7 +241,7 @@ Finally, some useful links:
 Using the ADIOS library for I/O
 -------------------------------
 
-Regular POSIX I/O can be problematic when dealing with large simulations one large clusters (typically more than \(10,000\) processes). SPECFEM3D use the ADIOS library Liu et al. (2013) to deal transparently take advantage of advanced paralllel file system features. To enable ADIOS, the following steps should be done:
+Regular POSIX I/O can be problematic when dealing with large simulations one large clusters (typically more than \(10,000\) processes). SPECFEM3D use the ADIOS library Liu et al. (2013) to deal transparently take advantage of advanced parallel file system features. To enable ADIOS, the following steps should be done:
 
 1.  Install ADIOS (available from <https://www.olcf.ornl.gov/center-projects/adios/>). Make sure that your environment variables reference it.
 
@@ -249,6 +255,8 @@ Becoming a developer of the code, or making small modifications in the source co
 ----------------------------------------------------------------------------------
 
 If you want to develop new features in the code, and/or if you want to make small changes, improvements, or bug fixes, you are very welcome to contribute. To do so, i.e. to access the development branch of the source code with read/write access (in a safe way, no need to worry too much about breaking the package, there is a robot called BuildBot that is in charge of checking and validating all new contributions and changes), please visit this Web page: <https://github.com/geodynamics/specfem3d/wiki/Using-Hub>.
+
+To visualize the call tree (calling tree) of the source code, you can see the Doxygen tool available in directory `doc/call_trees_of_the_source_code`.
 
 References
 ----------

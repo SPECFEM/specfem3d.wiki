@@ -73,7 +73,7 @@ For a user-specified fully anisotropic model. Parameters are set up in routines 
 For a user-specified isotropic model which uses externally defined model parameters. Uses external model definitions set up in routines located in file `model_external_values.f90` in directory `src/generate_databases/`. Please modify these generic template routines to use your own model definitions.
 
 <span>`gll`</span>  
-For a user-specified isotropic model which uses external binary files for \(v_{p}\), \(v_{s}\) and \(\rho\). Binary files are given in the same format as when outputted by the `xgenerate_databases` executable when using option `SAVE_MESH_FILES`. These binary files define the model parameters on all GLL points which can be used for iterative inversion procedures.
+For a user-specified isotropic model which uses external binary files for \(v_{p}\), \(v_{s}\) and \(\rho\). Binary files are given in the same format as when outputted by the `xgenerate_databases` executable when using option `SAVE_MESH_FILES`. These binary files define the model parameters on all GLL points which can be used for iterative inversion procedures. Note that for simulation setups with attenuation, it will also read in the external binary mesh files for \(Q_{\kappa}\) and \(Q_{\mu}\).
 
 <span>`salton_trough`</span>  
 A 3D \(V_{p}\) model for Southern California. Users must provide the corresponding data file `regrid3_vel_p.bin` in directory `DATA/st_3D_block_harvard/`.
@@ -190,7 +190,7 @@ if we perform simultaneous runs in parallel, if only the source and receivers va
 <span>`USE_FAILSAFE_MECHANISM`</span>  
 if one or a few of these simultaneous runs fail, kill all the runs or let the others finish using a fail-safe mechanism (in most cases, should be set to true).
 
-TODO / future work to do: currently the `BROADCAST_SAME_MESH_AND_MODEL` option assumes to have the (master) mesh files in run0001/DATABASES\_MPI or run0001/OUTPUT\_FILES/DATABASES\_MPI. However, for adjoint runs you still need a DATABASES\_MPI folder in each of the sub-runs directories, e.g. run0002/DATABASES\_MPI, etc. to store the forward wavefields, kernels etc. of each sub-run. This would not be needed for forward simulations.
+TODO / future work to do: currently the `BROADCAST_SAME_MESH_AND_MODEL` option assumes to have the (master) mesh files in `run0001/DATABASES_MPI` or `run0001/OUTPUT_FILES/DATABASES_MPI`. However, for adjoint runs you still need a `DATABASES_MPI/` folder in each of the sub-runs directories, e.g. `run0002/DATABASES_MPI`, etc. to store the forward wavefields, kernels etc. of each sub-run. This would not be needed for forward simulations.
 
 TODO / future work to do: the sensitivity kernel summing and smoothing tools in directory src/tomography are currently not ported to this new option to do many runs simultaneously, only the solver (src/specfem3d) is. Thus these tools should work, but in their current version will need to be run for each simulation result independently.
 
@@ -216,7 +216,7 @@ Turn this flag on to produce ADIOS kernels that can later be visualized with the
 
 The present version of SPECFEM can handle fully saturated porous simulations, Christina Morency implemented Biot equation. But the code cannot calculate partially saturated cases in its state. Christina Morency is presently working on a dual porosity, dual permeability formulation, type Pride and Berryman, for an other project, but it will not be available for some time.
 
-The way we prescribe material property for porous material in SPECFEM3D is as follow: We use a file name nummaterial\_poroelastic\_file, which is located in the directory MESH, the format is as follow:
+The way we prescribe material property for porous material in SPECFEM3D is as follow: We use a file name “nummaterial\_poroelastic\_file”, which is located in the directory `MESH/`, the format is as follow:
 
      rhos rhof phi c kxx kxy kxz kyy kyz kzz Ks Kf Kfr etaf mufr
 
@@ -236,7 +236,7 @@ where
 `eta_f` = fluid viscosity,
 `mu_fr` = frame shear modulus.
 
-Using an external mesh (for instance coming from CUBIT/TRELIS), poroelastic materials have the ID number 3, while 1 is elastic, 2 is acoustic ? see the example in the package: examples/homogeneous\_poroelastic.
+Using an external mesh (for instance coming from CUBIT/TRELIS), poroelastic materials have the ID number 3, while 1 is acoustic and 2 is elastic (see the example in the package: EXAMPLES/homogeneous\_poroelastic).
 
 If you use PML, the mesh elements that belong to the PML layers can be acoustic or elastic, but not viscoelastic nor poroelastic. Then, when defining your model, you should define these absorbing elements as either acoustic or elastic. In you forget to do that, the code will fix the problem by automatically converting the viscoelastic or poroelastic PML elements to elastic. This means that strictly speaking the PML layer will not be perfectly matched any more, since the physical model will change from viscoelastic or poroelastic to elastic at the entrance of the PML, but in practice this is sufficient and produces only tiny / negligible spurious reflections.
 

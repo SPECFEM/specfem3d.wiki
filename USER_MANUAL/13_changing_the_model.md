@@ -29,7 +29,7 @@ where:
 `elastic` keyword for elastic material definition,
 `file_name` the name of the tomography file and 1 a positive unique identifier.
 
-The external tomographic model is represented by a grid of points with assigned material properties and homogeneous resolution along each spatial direction x, y and z. The ASCII file `file_name` that describe the tomography should be located in the `TOMOGRAPHY_PATH` directory, set in the `Par_file`. The format of the file, as read from `model_tomography.f90` located in the `src/generate_databases` directory, looks like Figure [fig:tomography<sub>f</sub>ile], where
+The external tomographic model is represented by a grid of points with assigned material properties and homogeneous resolution along each spatial direction x, y and z. The ASCII file `file_name` that describe the tomography should be located in the `TOMOGRAPHY_PATH` directory, set in the `Par_file`. The format of the file, as read from `model_tomography.f90` located in the `src/generate_databases` directory, looks like Figure [fig:tomography<sub>f</sub>ile], starting with a header information where
 
 <span>`ORIG_X`, `END_X`</span>  
 are, respectively, the coordinates of the initial and final tomographic grid points along the x direction (in the mesh units, e.g., \(m\));
@@ -49,10 +49,24 @@ the number of grid points along the spatial directions x, y and z, respectively;
 <span>`VP_MIN`, `VP_MAX`, `VS_MIN`, `VS_MAX`, `RHO_MIN`, `RHO_MAX`</span>  
 the minimum and maximum values of the wave speed `vp` and `vs` (in \(m\, s^{-1}\)) and of the density `rho` (in \(kg\, m^{-3}\)); these values could be the actual limits of the tomographic parameters in the grid or the minimum and maximum values to which we force the cut of velocity and density in the model.
 
-After the first four lines, in the file `file_name` the tomographic grid points are listed with the corresponding values of `vp`, `vs` and `rho`, scanning the grid along the x coordinate (from `ORIG_X` to `END_X` with step of `SPACING_X`) for each given y (from `ORIG_Y` to `END_Y`, with step of `SPACING_Y`) and each given z (from `ORIG_Z` to `END_Z`, with step of `SPACING_Z`).
+After the first four lines, the tomography file `file_name` lists the data record where all tomographic grid points are listed with the corresponding values of `vp`, `vs` and `rho` (and optionally \(Q_{p}\) and \(Q_{s}\)), scanning the grid along the x coordinate (from `ORIG_X` to `END_X` with step of `SPACING_X`) for each given y (from `ORIG_Y` to `END_Y`, with step of `SPACING_Y`) and each given z (from `ORIG_Z` to `END_Z`, with step of `SPACING_Z`).
 
-![Tomography file `file_name` that describes an external Earth model. The coordinates x, y and z of the grid, their limits ORIG\_X, ORIG\_Y, ORIG\_Z, END\_X, END\_Y, END\_Z and the grid spacings SPACING\_X, SPACING\_Y, SPACING\_Z should be in the units of the constructed mesh (e.g., UTM coordinates in meters).<span data-label="fig:tomographyfile"></span>](figures/tomo_file.jpg)
-<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Tomography file `file_name` that describes an external Earth model. The coordinates x, y and z of the grid, their limits ORIG\_X, ORIG\_Y, ORIG\_Z, END\_X, END\_Y, END\_Z and the grid spacings SPACING\_X, SPACING\_Y, SPACING\_Z should be in the units of the constructed mesh (e.g., UTM coordinates in meters).<span data-label="fig:tomographyfile"></span></span></div>
+Each data record line provides the velocity model values in a format like:
+
+    # data record format: purely isotropic model
+    x   y   z       vp      vs      rho
+    ..
+
+or
+
+    # data record format: anelastic isotropic model
+    x   y   z       vp      vs      rho Qp  Qs
+    ..
+
+where `x`, `y`, `z` are the grid point position, `vp`, `vs` and `rho` the P- and S-wave speeds and density, and `Qp` and `Qs` the quality factors for P- and S-wave speeds. The quality factors are optional and can be omitted for purely elastic models (the tomography routine will recognize both formats). Internally, the quality factors will be converted to bulk and shear attenuation values, \(Q_{\kappa}\) and \(Q_{\mu}\) respectively (Anderson and Hart 1978). For simulations with attenuation, please note that the Vp- and Vs-velocities of your model are given for a reference frequency. To change this reference frequency, you change the value of `ATTENUATION_f0_REFERENCE` in the main constants file `constants.h` found in subdirectory `src/shared/`.
+
+![Tomography file `file_name` that describes an external, purely elastic Earth model. The coordinates x, y and z of the grid, their limits ORIG\_X, ORIG\_Y, ORIG\_Z, END\_X, END\_Y, END\_Z and the grid spacings SPACING\_X, SPACING\_Y, SPACING\_Z should be in the units of the constructed mesh (e.g., UTM coordinates in meters).<span data-label="fig:tomographyfile"></span>](figures/tomo_file.jpg)
+<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Tomography file `file_name` that describes an external, purely elastic Earth model. The coordinates x, y and z of the grid, their limits ORIG\_X, ORIG\_Y, ORIG\_Z, END\_X, END\_Y, END\_Z and the grid spacings SPACING\_X, SPACING\_Y, SPACING\_Z should be in the units of the constructed mesh (e.g., UTM coordinates in meters).<span data-label="fig:tomographyfile"></span></span></div>
 
 The user can implement his own interpolation algorithm for the tomography model by changing the routine `model_tomography.f90` located in the `src/generate_databases/` directory. Moreover, for models that involve both fully defined materials and a tomography description, the `nummaterial_velocity_file` has multiple lines each with the corresponding suitable format described above.
 
@@ -62,7 +76,7 @@ The example in Figure [fig:tomography<sub>f</sub>ile] is for an external tomogra
 
     2  -1 tomography elastic tomography_model.xyz 1
 
-and the file `tomography_model.xyz` will need to reside in `DATA/`. All entries in the second column of `materials_file` will be `-1`, which means that each element in the mesh will be interpolated accordind to the values in `tomography_model.xyz`.
+and the file `tomography_model.xyz` will need to reside in `DATA/`. All entries in the second column of `materials_file` will be `-1`, which means that each element in the mesh will be interpolated according to the values in `tomography_model.xyz`.
 
 In some cases it may be desirable to have an external tomography model that is described in more than one file. For example, in cases like southern California, the length scale of variation in the structure of the wave speed model is much shorter in the sedimentary basin models within the upper 15 km. Therefore one might want to use an external tomography file that is sampled with, say, \(\Delta x = 1000\) m, \(\Delta y = 1000\) m, and \(\Delta z = 250\) m in the uppermost 15 km, and then use \(\Delta x = 2000\) m, \(\Delta y = 2000\) m, and \(\Delta z = 1000\) m below a depth of 15 km. If these intervals are chosen appropriately, then it will result in a pair of external tomography file that is much smaller than the alternative of having a single file with the fine discretization. In this case `nummaterial_velocity_file` is
 
@@ -79,7 +93,7 @@ External (an)elastic Models
 To use your own external model, you can set in the `Par_file` the model parameter `MODEL = external`. Three-dimensional acoustic and/or (an)elastic (attenuation) models may then be superimposed onto the mesh based upon your subroutine in `model_external_values.f90` located in directory `src/generate_databases`. The call to this routine would be as follows
 
     call model_external_values(xmesh, ymesh, zmesh, &
-                               rho, vp, vs, qmu_atten, iflag_aniso, idomain_id)
+                rho, vp, vs, qkappa_atten, qmu_atten, iflag_aniso, idomain_id)
 
 Input to this routine consists of:
 
@@ -91,8 +105,8 @@ Output to this routine consists of:
 <span>`rho,vp,vs`</span>  
 isotropic model parameters for density \(\rho\) (\(kg/m^{3}\)), \(v_{p}\) (\(m/s\)) and \(v_{s}\) (\(m/s\))
 
-<span>`qmu_atten`</span>  
-Shear wave quality factor: \(0<Q_{\mu}<9000\)
+<span>`qkappa_atten,qmu_atten`</span>  
+Bulk and shear wave quality factor: \(0<Q_{\kappa,\mu}<9000\)
 
 <span>`iflag_aniso`</span>  
 anisotropic model flag, \(0\) indicating no anisotropy or \(1\) using anisotropic model parameters as defined in routine file `model_aniso.f90`
@@ -138,6 +152,11 @@ In `DATA/Par_file`, `MODEL` should be set to `sep`, and `SEP_MODEL_DIRECTORY` sh
 Note that in order not to overload the parameter file, SEP header files should be named `vp.H`, `vs.H` and `rho.H`. The `in` field in these binary files can be any path as long as it is relative to the previously set `SEP_MODEL_DIRECTORY`. We also assume that any dimensional value inside SEP header files is given in meters and that binary files are single precision floating point numbers stored in little endian format. There is currently only support for `vp`, `vs` and `rho` variables.
 
 An example demonstrating the use SEP models is given in: `EXAMPLES/meshfem3D_examples/sep_bathymetry`.
+
+References
+----------
+
+Anderson, Don L., and R. S. Hart. 1978. “Q of the Earth.” *J. Geophys. Res.* 83 (B12).
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)

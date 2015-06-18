@@ -16,7 +16,7 @@ When a specific misfit function between data and synthetics is minimized to inve
 
 1.  **Prepare the adjoint sources** [enu:Prepare-the-adjoint]
 
-    1.  First, run a regular forward simlation (`SIMULATION_TYPE = 1` and `SAVE_FORWARD = .false.`). You can automatically set these two variables using the `utils/change_simulation_type.pl`<span> script:</span>
+    1.  First, run a regular forward simulation (`SIMULATION_TYPE = 1` and `SAVE_FORWARD = .false.`). You can automatically set these two variables using the `utils/change_simulation_type.pl`<span> script:</span>
 
             utils/change_simulation_type.pl -f
 
@@ -93,7 +93,7 @@ Finite-frequency sensitivity kernels are computed in two successive simulations 
 
     Instead of the kernels for the isotropic wave speeds, you can also compute the kernels for the 21 independent components \(C_{IJ},\, I,J=1,...,6\) (using Voigt’s notation) of the elastic tensor in the cartesian coordinate system. This is done by setting `ANISOTROPIC_KL` `=` `.true.` in `constants.h` before compiling the package. The definition of the parameters \(C_{IJ}\) in terms of the corresponding components \(c_{ijkl},ijkl,i,j,k,l=1,2,3\) of the elastic tensor in cartesian coordinates follows Chen and Tromp (2007). The 21 anisotropic kernels are saved in the `LOCAL_PATH` in one file with the name of `proc??????_cijkl_kernel.bin` (with `proc??????` the processor number). The output kernels correspond to absolute perturbations \(\delta C_{IJ}\) of the elastic parameters and their unit is in \(s/GPa/km^{3}\). For consistency, the output density kernels with this option turned on are for a perturbation \(\delta\rho\) (and not \(\frac{\delta\rho}{\rho}\)) and their unit is in s / (kg/m\(^{3}\)) / km\(^{3}\). These ‘primary’ anisotropic kernels can then be combined to obtain the kernels for different parameterizations of anisotropy. This can be done, for example, when combining the kernel files from slices into one mesh file (see Section [sec:Finite-Frequency-Kernels]).
 
-    If `ANISOTROPIC_KL` `=` `.true.` by additionally setting `ANISOTROPIC_KL` `=` `.true.` in `constants.h` the package will save anisotropic kernels paramterized as velocities related to transverse isotropy based on the the Chen and Tromp parameters Chen and Tromp (2007). The kernels are saved as relative perturbations for horizontal and vertical P and S velocities, \(\alpha_{v},\alpha_{h},\beta_{v},\beta_{h}\). Explicit relations can be found in appendix B. of Sieminski et al. (2007)
+    If `ANISOTROPIC_KL` `=` `.true.` by additionally setting `ANISOTROPIC_KL` `=` `.true.` in `constants.h` the package will save anisotropic kernels parameterized as velocities related to transverse isotropy based on the the Chen and Tromp parameters Chen and Tromp (2007). The kernels are saved as relative perturbations for horizontal and vertical P and S velocities, \(\alpha_{v},\alpha_{h},\beta_{v},\beta_{h}\). Explicit relations can be found in appendix B. of Sieminski et al. (2007)
 
     The anisotropic kernels are only currently available for CPU mode.
 
