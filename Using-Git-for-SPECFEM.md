@@ -137,8 +137,9 @@ Regular daily usage
 
         $ vi some_file.f90
 
--   commit your changes locally, adding a very short message (one line) explaining what you have changed
+-   commit your changes locally, adding a very short message (one line) explaining what you have changed; it is recommended to do a git pull right before that in order to make sure that your local copy is up-to-date
 
+        $ git pull
         $ git commit -a -m "Explain your commit"
 
 -   if you get conflicts when committing your changes (i.e. if your changes conflict with changes made by others on the same line of the same file of the source code), a powerful way of resolving them is to type this: (_meld_ needs to be installed on your system; if it is not, you can install it with _apt-get install meld_ or similar)
@@ -150,13 +151,14 @@ Regular daily usage
         $ git status -s
         $ git diff
 
--   push your changes to your GitHub fork
+-   push your changes to your GitHub fork; it is recommended to do a git pull right before that in order to make sure that your local copy is up-to-date
 
+        $ git pull
         $ git push
 
--   Create a pull-request to get your changes into the main repository (this is needed only once for each change; if you are fixing an existing change after receiving an error message from our BuildBot code-consistency checking system, you need the "git push" above again but you do NOT need to create a pull request a second time)
+-   Create a pull-request to get your changes into the main repository (this is needed only once for each change; if you are fixing an existing change after receiving an error message from our BuildBot code-consistency checking system, you need the "git push" above again but you do NOT need to create a pull request a second time); it is recommended to do a git pull right before that in order to make sure that your local copy is up-to-date
 
+        $ git pull
         $ git pull-request
 
 _Note (optional):_ It is not strictly necessary to create a pull request for *every* commit you make if you do not want to, you can safely submit pull requests after making a few commits instead if you prefer. However, it also does not hurt to do so.
-
