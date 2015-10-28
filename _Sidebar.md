@@ -4,6 +4,7 @@
 - [[Using Git for SPECFEM]]
 - [[FOR ADVANCED USERS ONLY / PLEASE DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING / Advanced Git Topics]]
 - [[Versioning Conventions]]
+- [[Merging Development Branches into Master]]
 
 **User manual**
 - [[01_introduction]]

@@ -73,7 +73,7 @@ For a user-specified fully anisotropic model. Parameters are set up in routines 
 For a user-specified isotropic model which uses externally defined model parameters. Uses external model definitions set up in routines located in file `model_external_values.f90` in directory `src/generate_databases/`. Please modify these generic template routines to use your own model definitions.
 
 <span>`gll`</span>  
-For a user-specified isotropic model which uses external binary files for \(v_{p}\), \(v_{s}\) and \(\rho\). Binary files are given in the same format as when outputted by the `xgenerate_databases` executable when using option `SAVE_MESH_FILES`. These binary files define the model parameters on all GLL points which can be used for iterative inversion procedures. Note that for simulation setups with attenuation, it will also read in the external binary mesh files for \(Q_{\kappa}\) and \(Q_{\mu}\).
+For a user-specified isotropic model which uses external binary files for \(v_{p}\), \(v_{s}\) and \(\rho\). Binary files are given in the same format as when outputted by the `xgenerate_databases` executable when using option `SAVE_MESH_FILES`. These binary files define the model parameters on all GLL points which can be used for iterative inversion procedures. Note that for simulation setups with attenuation, it will also read in the external binary mesh files for \(Q_{\kappa}\) and \(Q_{\mu}\). Note that Qmu is always equal to Qs, but Qkappa is in general not equal to Qp. To convert one to the other see doc/note\_on\_Qkappa\_versus\_Qp.pdf and utils/attenuation/conversion\_from\_Qkappa\_Qmu\_to\_Qp\_Qs\_from\_Dahlen\_Tromp\_959\_960.f90.
 
 <span>`salton_trough`</span>  
 A 3D \(V_{p}\) model for Southern California. Users must provide the corresponding data file `regrid3_vel_p.bin` in directory `DATA/st_3D_block_harvard/`.
@@ -91,7 +91,7 @@ This feature is only effective if `APPROXIMATE_OCEAN_LOAD` is set to `.true.`. S
 Set to `.true.` if attenuation should be incorporated. Turning this feature on increases the memory requirements significantly (roughly by a factor of 1.5), and is numerically fairly expensive. See Komatitsch and Tromp (1999; Komatitsch and Tromp 2002b) for a discussion on the implementation of attenuation based upon standard linear solids. Please note that the Vp- and Vs-velocities of your model are given for a reference frequency. To change this reference frequency, you change the value of `ATTENUATION_f0_REFERENCE` in the main constants file `constants.h` found in subdirectory `src/shared/`.
 
 <span>`FULL_ATTENUATION_SOLID`</span>  
-Set to `.true.` to add \(Q_{\kappa}\) attenuation to the simulations in addition to \(Q_{\mu}\) attenuation when the `ATTENUATION` flag above is on. Should be off in almost all cases for seismic wave propagation, since \(Q_{\kappa}\) is almost always negligible in Earth models. However, this parameter can be useful for instance for ocean acoustics simulations, when \(Q_{\kappa}\) is not negligible in the solid layer at the sea bottom.
+Set to `.true.` to add \(Q_{\kappa}\) attenuation to the simulations in addition to \(Q_{\mu}\) attenuation when the `ATTENUATION` flag above is on. Should be off in almost all cases for seismic wave propagation, since \(Q_{\kappa}\) is almost always negligible in Earth models. However, this parameter can be useful for instance for ocean acoustics simulations, when \(Q_{\kappa}\) is not negligible in the solid layer at the sea bottom. Note that Qmu is always equal to Qs, but Qkappa is in general not equal to Qp. To convert one to the other see doc/note\_on\_Qkappa\_versus\_Qp.pdf and utils/attenuation/conversion\_from\_Qkappa\_Qmu\_to\_Qp\_Qs\_from\_Dahlen\_Tromp\_959\_960.f90.
 
 <span>`ANISOTROPY`</span>  
 Set to `.true.` if you want to use an anisotropy model. Please see the file `model_aniso.f90` in subdirectory `src/generate_databases/` for the current implementation of anisotropic models.
@@ -268,7 +268,7 @@ The database generator `xgenerate_databases`, as well as the internal mesher `xm
 References
 ----------
 
-Dziewoński, A. M., and D. L. Anderson. 1981. “Preliminary Reference Earth Model.” *Phys. Earth Planet. In.* 25 (4): 297–356.
+Dziewoński, A. M., and D. L. Anderson. 1981. “Preliminary Reference Earth Model.” *Phys. Earth Planet. Inter.* 25 (4): 297–356.
 
 Komatitsch, D., and J. Tromp. 1999. “Introduction to the Spectral-Element Method for 3-D Seismic Wave Propagation.” *Geophys. J. Int.* 139 (3): 806–22. doi:[10.1046/j.1365-246x.1999.00967.x](http://dx.doi.org/10.1046/j.1365-246x.1999.00967.x).
 
@@ -276,7 +276,7 @@ Komatitsch, D., and J. Tromp. 1999. “Introduction to the Spectral-Element Meth
 
 ———. 2002b. “Spectral-Element Simulations of Global Seismic Wave Propagation-I. Validation.” *Geophys. J. Int.* 149 (2): 390–412. doi:[10.1046/j.1365-246X.2002.01653.x](http://dx.doi.org/10.1046/j.1365-246X.2002.01653.x).
 
-Olsen, K. B., S. M. Day, and C. R. Bradley. 2003. “Estimation of \(Q\) for Long-Period (\>2 Sec) Waves in the Los Angeles Basin.” *Bull. Seismol. Soc. Am.* 93 (2): 627–38.
+Olsen, K. B., S. M. Day, and C. R. Bradley. 2003. “Estimation of \(Q\) for Long-Period (\>2 Sec) Waves in the Los Angeles Basin.” *Bull. Seism. Soc. Am.* 93 (2): 627–38.
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)

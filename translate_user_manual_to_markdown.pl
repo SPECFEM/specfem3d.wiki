@@ -1,7 +1,8 @@
 #!/usr/bin/perl
 #
 #
-#  Script to automatically translate .tex files into markdown 
+#  Script to automatically translate .tex files into markdown
+#  (see original translate script in SPECFEM3D/wiki/)
 #
 # reads all .tex files in the doc/USER_MANUAL/ directory
 #################################################################################
@@ -35,7 +36,7 @@ $bibfile = 'bibliography.bib';
 ## adds info string
 $add_info = 1;
 
-## Cartesian version
+## Cartesian version (0==Globe/1==Cartesian version)
 $version_cartesian = 1;
 
 #################################################################################
@@ -57,9 +58,9 @@ $current = `pwd`;
 chomp($current);
 
 print STDOUT "Current directory is $current\n";
-if (-d "wiki") {  
+if (-d "wiki") {
   print STDOUT "Changing directory to $current/wiki/\n";
-  chdir("./wiki/");  
+  chdir("./wiki/");
 }
 $current = `pwd`;
 chomp($current);
@@ -71,19 +72,21 @@ if (! -e $bib ){
   die("\nFile $bib not found, please check your path ...\n");
 }
 
-# all user manual .tex file 
+# all user manual .tex file
 @objects = `ls $indir/*.tex `;
 
 # creates output directory
 system("mkdir -p $outdir");
-system("mkdir -p figures");  # wiki needs all figures in top-directory
-system("mkdir -p $outdir/figures"); # readthedocs needs figures in sub-directory
 
 # updates figures
+# wiki needs all figures in top-directory
+system("mkdir -p figures");
 system("rsync -avz $indir/figures/*.jpg figures/");
 system("rsync -avz $indir/figures/*.png figures/");
 system("rsync -avz $indir/figures/*.pdf figures/");
 
+# readthedocs needs figures in sub-directory?
+system("mkdir -p $outdir/figures");
 system("rsync -avz $indir/figures/*.jpg $outdir/figures/");
 system("rsync -avz $indir/figures/*.png $outdir/figures/");
 system("rsync -avz $indir/figures/*.pdf $outdir/figures/");
@@ -96,13 +99,16 @@ $info .= "> based on the User manual (LaTeX version) in folder doc/USER_MANUAL/\
 $sidebar = '';
 $sidebar .= "**Development wiki**\n";
 $sidebar .= "- [[Home]]\n";
+
 # SPECFEM3D_Cartesian wiki
 if ($version_cartesian == 1){
   $sidebar .= "- [[Best Practices]]\n";
   $sidebar .= "- [[Using Git for SPECFEM]]\n";
   $sidebar .= "- [[FOR ADVANCED USERS ONLY / PLEASE DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING / Advanced Git Topics]]\n";
   $sidebar .= "- [[Versioning Conventions]]\n";
+  $sidebar .= "- [[Merging Development Branches into Master]]\n";
 }
+
 # user manual
 $sidebar .= "\n";
 $sidebar .= "**User manual**\n";
@@ -116,7 +122,7 @@ $pages = '';
 # loops over .tex files
 foreach $name (@objects) {
   chomp $name;
-  
+
   # creates new file name
   $basename = `basename $name`;
   chomp $basename;
@@ -124,7 +130,7 @@ foreach $name (@objects) {
   # skips newcommands definitions
   if ( $basename =~ /newcommands.tex/ ){ next;}
 
-  # file name	
+  # file name
   ($filename,undef) = split('.tex',$basename);
 
   # adds to sidebar
@@ -148,7 +154,7 @@ foreach $name (@objects) {
     $category = 'About';
   }
 
-  # temporary file 
+  # temporary file
   $tmp = '_____tutu01_____';
   system("cat $name > $tmp");
 
@@ -161,7 +167,7 @@ foreach $name (@objects) {
     open(FILE,">>$tmp") or die "Couldn't open temporary file: $tmp";
     print FILE "\n\n\\section*{References}\n\n";
     close(FILE);
-  }else{ 
+  }else{
      #print STDOUT "  no citations\n";
   }
 
@@ -199,7 +205,7 @@ foreach $name (@objects) {
   # converts latex to markup
   system("$pandoc -s $tmp -f latex -t $format -o $mkname --biblio $bib --filter pandoc-citeproc $addons");
 
-  # modifies table of contents 
+  # modifies table of contents
   if ( $format =~ /markdown/ ){
     # checks if chapter line exists
     $title = `fgrep '===' -B 1 $mkname | awk '{if(NR==1) print \$0}' `;
@@ -243,7 +249,7 @@ foreach $name (@objects) {
           $title =~ s/^\s+//;
           $title =~ s/\s+$//;
           if (length($title) > 0){
-            $link = $title; 
+            $link = $title;
             # low line from LaTex \_ becomes character 95 in html
             $link =~ s/\\_/95/g;
             # removes punctuation (except underscore,hyphen,periods)
@@ -264,8 +270,8 @@ foreach $name (@objects) {
           # adds unaltered text
           push(@newtext,$line);
         }
-      }    
-      # replaces text 
+      }
+      # replaces text
       open(FILE,">$mkname");
       # adds table title
       print FILE $table;
@@ -285,7 +291,7 @@ foreach $name (@objects) {
     chomp($title);
 
     #adds to content
-    if (length($title) > 0){ 
+    if (length($title) > 0){
       # wiki link
       $name = $filename;
       # replaces underscore(_) with space(" ")
@@ -350,15 +356,15 @@ foreach $name (@objects) {
               # div-section
               if (length($caption) > 0){ $newline .= $divstart . $caption . $divend; }
               # finishes if no additional figures on line
-              $istart = index($line,'![',$offset); 
+              $istart = index($line,'![',$offset);
               if ($istart < 0){
                 # finishes line
                 $newline .= substr($line,$offset,length($line)-$offset+1);
               }
-              #print STDOUT "  newline: $newline\n"; 
+              #print STDOUT "  newline: $newline\n";
             } else {
               # caption starts (multiple lines)
-              $caption = substr($line,$istart+2,length($line)-$istart-1); 
+              $caption = substr($line,$istart+2,length($line)-$istart-1);
               $newline .= substr($line,$offset,length($line)-$offset+1);
               $offset = length($line);
             }
@@ -384,7 +390,7 @@ foreach $name (@objects) {
               if (length($caption) > 0){ $newline .= $divstart . $caption . $divend; }
               # finishes line
               $newline .= substr($line,$offset,length($line)-$offset+1);
-              #print STDOUT "  multiple newline: $newline\n";  
+              #print STDOUT "  multiple newline: $newline\n";
             }else{
               # caption continues
               $caption .= $line;
@@ -399,10 +405,10 @@ foreach $name (@objects) {
         }
       }
       # replaces text
-      #system("cp -v $mkname $mkname.org"); 
+      #system("cp -v $mkname $mkname.org");
       open(FILE,">$mkname");
       print FILE @newtext;
-      close(FILE);      
+      close(FILE);
     }
 
     # small tweaks for single pages
@@ -420,7 +426,7 @@ foreach $name (@objects) {
       # replaces figure line
       $i = 0;
       foreach $line (@text){
-        if ($line =~ /figures\/mpi\_slices\.pdf/){ 
+        if ($line =~ /figures\/mpi\_slices\.pdf/){
           ($divstring) = $line =~ /<div(.*)<\/div>/;
           #print STDOUT "  div string: $divstring\n";
           $newline = '![](figures/mpi_slices.pdf) ![](figures/fullmesh_18.pdf) ';
@@ -487,15 +493,74 @@ if ( $format =~ /markdown/ ){
   print FILE "\n**Table of Contents**\n\n";
   print FILE $contents;
   close(FILE);
+}
 
-  # pages for mkdocs
-  print STDOUT "\nmkdocs configuration:\n";
-  print STDOUT "pages:\n";
-  print STDOUT "- [index.md, 'Home']\n";
-  print STDOUT $pages . "\n";
+# mkdocs settings
+if ( $format =~ /markdown/ ){
+  # updates settings file for mkdocs (used by readthedocs.org site)
+  $name = "mkdocs.yml";
+  open(FILE,">$name") or die "Couldn't open file: $name";
+
+  # settings site info
+  if ($version_cartesian == 1){
+    # Cartesian version
+    print FILE "#\n";
+    print FILE "# readthedocs - user manual documentation for SPECFEM3D_Cartesian\n";
+    print FILE "#\n";
+    print FILE "# see: http://specfem3d.readthedocs.org/\n";
+    print FILE "#\n";
+    print FILE "\n";
+    print FILE "site_name: SPECFEM3D_Cartesian\n";
+    print FILE "site_url: https://geodynamics.org/cig/software/specfem3d/\n";
+    print FILE "site_description: Documentation for SPECFEM3D_Cartesian\n";
+    print FILE "\n";
+    print FILE "repo_url: https://github.com/geodynamics/specfem3d\n";
+    print FILE "copyright: Copyright &copy; <a href=\"https://github.com/geodynamics/specfem3d\">SPECFEM3D_Cartesian</a>\n";
+  }else{
+    # global version
+    print FILE "#\n";
+    print FILE "# readthedocs - user manual documentation for SPECFEM3D_GLOBE\n";
+    print FILE "#\n";
+    print FILE "# see: http://specfem3d-globe.readthedocs.org/\n";
+    print FILE "#\n";
+    print FILE "\n";
+    print FILE "site_name: SPECFEM3D_GLOBE\n";
+    print FILE "site_url: https://geodynamics.org/cig/software/specfem3d_globe/\n";
+    print FILE "site_description: Documentation for SPECFEM3D_GLOBE\n";
+    print FILE "\n";
+    print FILE "repo_url: https://github.com/geodynamics/specfem3d_globe\n";
+    print FILE "copyright: Copyright &copy; <a href=\"https://github.com/geodynamics/specfem3d_globe\">SPECFEM3D_GLOBE</a>\n";
+  }
+
+  # theme
+  print FILE "\n";
+  print FILE "# RTD hardcodes the theme to readthedocs, see: https://github.com/rtfd/readthedocs.org/issues/978\n";
+  print FILE "# but bootstrap would be nicer...\n";
+  print FILE "theme: readthedocs\n";
+  print FILE "#theme: bootstrap\n";
+  print FILE "\n";
+  print FILE "docs_dir: ./USER_MANUAL\n";
+  print FILE "site_dir: ./site\n";
+  print FILE "\n";
+  print FILE "strict: true\n";
+  print FILE "\n\n";
+
+  # pages layout
+  print FILE "pages:\n";
+  print FILE "- [index.md, 'Home']\n";
+  print FILE $pages . "\n";
+  close(FILE);
+
+  # info output for mkdocs
+  print STDOUT "\nmkdocs configuration:\n\n";
+  open(FILE,"<$name") or die("Couldn't open file: $name");
+  @text = <FILE>;
+  close(FILE);
+  print STDOUT @text;
+  print STDOUT "\n";
 }
 
 print STDOUT "\nCurrent directory is $current\n";
-print STDOUT "See files in directory $current/$outdir\n";
+print STDOUT "See files in directory $current/$outdir\n\n";
 
 

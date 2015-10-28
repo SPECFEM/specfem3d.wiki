@@ -6,13 +6,14 @@
 
 site_name: SPECFEM3D_Cartesian
 site_url: https://geodynamics.org/cig/software/specfem3d/
-site_description: Documentation for SPECFEM3D_Cartesian 
+site_description: Documentation for SPECFEM3D_Cartesian
 
 repo_url: https://github.com/geodynamics/specfem3d
+copyright: Copyright &copy; <a href="https://github.com/geodynamics/specfem3d">SPECFEM3D_Cartesian</a>
 
 # RTD hardcodes the theme to readthedocs, see: https://github.com/rtfd/readthedocs.org/issues/978
 # but bootstrap would be nicer...
-theme: readthedocs 
+theme: readthedocs
 #theme: bootstrap
 
 docs_dir: ./USER_MANUAL
@@ -20,7 +21,6 @@ site_dir: ./site
 
 strict: true
 
-copyright: Copyright &copy; <a href="https://github.com/geodynamics/specfem3d">SPECFEM3D_Cartesian</a>
 
 pages:
 - [index.md, 'Home']
@@ -48,5 +48,4 @@ pages:
 - [copyright_and_version.md, 'About', 'Copyright And Version']
 - [notes_and_acknowledgement.md, 'About', 'Notes And Acknowledgement']
 - [sponsors.md, 'About', 'Sponsors']
-
 

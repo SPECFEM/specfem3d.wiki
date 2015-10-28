@@ -83,7 +83,7 @@ S-wave speed of the material (given in m/s).
 density of the material (given in kg/m\(^{3}\)).
 
 <span>Q</span>  
-quality factor to use in case of a simulation with attenuation turned on. It should be between 1 and 9000. In case no attenuation information is available, it can be set to zero. You can either specify a single Q value, in which case it will be assumed to be pure shear attenuation \(Q_{\mu}\), or two separate values for bulk and shear attenuation, \(Q_{\kappa}\) and \(Q_{\mu}\) respectively.
+quality factor to use in case of a simulation with attenuation turned on. It should be between 1 and 9000. In case no attenuation information is available, it can be set to zero. You can either specify a single Q value, in which case it will be assumed to be pure shear attenuation \(Q_{\mu}\), or two separate values for bulk and shear attenuation, \(Q_{\kappa}\) and \(Q_{\mu}\) respectively. Note that Qmu is always equal to Qs, but Qkappa is in general not equal to Qp. To convert one to the other see doc/note\_on\_Qkappa\_versus\_Qp.pdf and utils/attenuation/conversion\_from\_Qkappa\_Qmu\_to\_Qp\_Qs\_from\_Dahlen\_Tromp\_959\_960.f90.
 
 Please note that your Vp- and Vs-speeds are given for a reference frequency. To change this reference frequency, you change the value of `ATTENUATION_f0_REFERENCE` in the main constants file `constants.h` found in subdirectory `src/shared/`.
 
@@ -172,7 +172,7 @@ Defines the material properties.
 
         domain_ID material_ID rho vp vs Qkappa Qmu anisotropy_flag
 
-    where `domain_ID` **is 1 for acoustic and 2 for elastic or viscoelastic materials,** `material_ID` a unique identifier, `rho` the density in \(kg\, m^{-3}\), `vp` the P-wave speed in \(m\, s^{-1}\), `vs` the S-wave speed in \(m\, s^{-1}\), `Q` the quality factor and `anisotropy_flag` an identifier for anisotropic models. Note that the `Qkappa` value is ignored by the code unless `FULL_ATTENUATION_SOLID` is set. Note also that both `Qkappa` and `Qmu` are ignored by the code unless `ATTENUATION` is set. If you want a model with no `Qmu` attenuation, both set `ATTENUATION` to `.false.` in the `Par_file` and set `Qmu` to 9999 here. If you want a model with no `Qkappa` attenuation, both set `FULL_ATTENUATION_SOLID` to `.false.` in the `Par_file` and set `Qkappa` to 9999 here.
+    where `domain_ID` **is 1 for acoustic and 2 for elastic or viscoelastic materials,** `material_ID` a unique identifier, `rho` the density in \(kg\, m^{-3}\), `vp` the P-wave speed in \(m\, s^{-1}\), `vs` the S-wave speed in \(m\, s^{-1}\), `Q` the quality factor and `anisotropy_flag` an identifier for anisotropic models. Note that the `Qkappa` value is ignored by the code unless `FULL_ATTENUATION_SOLID` is set. Note also that both `Qkappa` and `Qmu` are ignored by the code unless `ATTENUATION` is set. If you want a model with no `Qmu` attenuation, both set `ATTENUATION` to `.false.` in the `Par_file` and set `Qmu` to 9999 here. If you want a model with no `Qkappa` attenuation, both set `FULL_ATTENUATION_SOLID` to `.false.` in the `Par_file` and set `Qkappa` to 9999 here. Note that Qmu is always equal to Qs, but Qkappa is in general not equal to Qp. To convert one to the other see doc/note\_on\_Qkappa\_versus\_Qp.pdf and utils/attenuation/conversion\_from\_Qkappa\_Qmu\_to\_Qp\_Qs\_from\_Dahlen\_Tromp\_959\_960.f90.
 
 -   For tomographic velocity models, please read Chapter [cha:-Changing-the] and Section [sec:Using-tomographic] ‘Using external tomographic Earth models’ for further details.
 
@@ -333,13 +333,13 @@ The number of processors or slices along the other side of the block; we must ha
 set to be `.true.` if you want a perfectly regular mesh or `.false.` if you want to add doubling horizontal layers to coarsen the mesh. In this case, you also need to provide additional information by setting up the next three parameters.
 
 <span>`NDOUBLINGS`</span>  
-The number of horizontal doubling layers. Must be set to `1` or `2` if `USE_REGULAR_MESH` is set to `.true.`.
+The number of horizontal doubling layers. Must be set at least to `1` if `USE_REGULAR_MESH` is set to `.true.`. Multiple mesh doublings can be chosen, for which each an `NZ_DOUBLING_*` entry must be given. By default, we only provide two possible entries in the `Mesh_Par_file`. For higher numbers of doubling layers, additional entries must be added.
 
 <span>`NZ_DOUBLING_1`</span>  
 The position of the first doubling layer (only interpreted if `USE_REGULAR_MESH` is set to `.true.`).
 
 <span>`NZ_DOUBLING_2`</span>  
-The position of the second doubling layer (only interpreted if `USE_REGULAR_MESH` is set to `.true.` and if `NDOUBLINGS` is set to `2`).
+The position of the second doubling layer (only interpreted if `USE_REGULAR_MESH` is set to `.true.` and if `NDOUBLINGS` is set to `2`). Doubling layers must be at least `2` layers apart. The layer count starts from the bottom layer. More entries must be listed by the user if `NDOUBLINGS` is larger than `2`.
 
 <span>`CREATE_ABAQUS_FILES`</span>  
 Set this flag to `.true.` to save Abaqus FEA mesh files for subsequent viewing. Turning the flag on generates files in the `LOCAL_PATH` directory. See Section [sec:Mesh-graphics] for a discussion of mesh viewing features.
@@ -404,7 +404,7 @@ Carrington, Laura, Dimitri Komatitsch, Michael Laurenzano, Mustafa Tikir, David 
 
 Komatitsch, D., and J. Tromp. 1999. “Introduction to the Spectral-Element Method for 3-D Seismic Wave Propagation.” *Geophys. J. Int.* 139 (3): 806–22. doi:[10.1046/j.1365-246x.1999.00967.x](http://dx.doi.org/10.1046/j.1365-246x.1999.00967.x).
 
-Komatitsch, D., and J. P. Vilotte. 1998. “The Spectral-Element Method: An Efficient Tool to Simulate the Seismic Response of 2D and 3D Geological Structures.” *Bull. Seismol. Soc. Am.* 88 (2): 368–92.
+Komatitsch, D., and J. P. Vilotte. 1998. “The Spectral-Element Method: An Efficient Tool to Simulate the Seismic Response of 2D and 3D Geological Structures.” *Bull. Seism. Soc. Am.* 88 (2): 368–92.
 
 Komatitsch, Dimitri. 2011. “Fluid-Solid Coupling on a Cluster of GPU Graphics Cards for Seismic Wave Propagation.” *C. R. Acad. Sci., Ser. IIb Mec.* 339: 125–35. doi:[10.1016/j.crme.2010.11.007](http://dx.doi.org/10.1016/j.crme.2010.11.007).
 
@@ -412,7 +412,7 @@ Komatitsch, Dimitri, Gordon Erlebacher, Dominik Göddeke, and David Michéa. 201
 
 Komatitsch, Dimitri, Jesús Labarta, and David Michéa. 2008. “A Simulation of Seismic Wave Propagation at High Resolution in the Inner Core of the Earth on 2166 Processors of MareNostrum.” *Lecture Notes in Computer Science* 5336: 364–77.
 
-Komatitsch, Dimitri, Qinya Liu, Jeroen Tromp, Peter Süss, Christiane Stidham, and John H. Shaw. 2004. “Simulations of Ground Motion in the Los Angeles Basin Based Upon the Spectral-Element Method.” *Bull. Seismol. Soc. Am.* 94 (1): 187–206. doi:[10.1785/0120030077](http://dx.doi.org/10.1785/0120030077).
+Komatitsch, Dimitri, Qinya Liu, Jeroen Tromp, Peter Süss, Christiane Stidham, and John H. Shaw. 2004. “Simulations of Ground Motion in the Los Angeles Basin Based Upon the Spectral-Element Method.” *Bull. Seism. Soc. Am.* 94 (1): 187–206. doi:[10.1785/0120030077](http://dx.doi.org/10.1785/0120030077).
 
 Martin, Roland, Dimitri Komatitsch, Céline Blitz, and Nicolas <span>Le Goff</span>. 2008. “Simulation of Seismic Wave Propagation in an Asteroid Based Upon an Unstructured MPI Spectral-Element Method: Blocking and Non-Blocking Communication Strategies.” *Lecture Notes in Computer Science* 5336: 350–63.
 

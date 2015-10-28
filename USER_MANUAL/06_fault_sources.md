@@ -132,7 +132,7 @@ Traction is defined as the stress induced on side 1 by side 2, which is the stre
 Input Files
 -----------
 
-Three additional input files are required in the `DATA/` directory for dynamic and kinematic faults. They are \(\mathtt{Par\_file\_faults}\), \(\mathtt{FAULT\_STATIONS}\) and \(\mathtt{input\_file.txt}\) (optional). If the former does not exist, the code assumes that there are no faults.
+Three additional input files are required in the `DATA/` directory for dynamic and kinematic faults. They are \(\mathtt{Par\_file\_faults}\), \(\mathtt{FAULT\_STATIONS}\) and \(\mathtt{input\_file.txt}\) or \(\mathtt{rsf\_hete\_input\_file.txt}\)(optional). If the former does not exist, the code assumes that there are no faults.
 
 <span>00.00.0000</span>
 
@@ -161,7 +161,11 @@ NF+6: Slip velocity threshold to define the rupture front. Only used for outputs
 
 The rest of this file is made of namelist input blocks (see namelist in a Fortran 9x manual). The input for each fault has the following sequence (arguments in <span>[</span>brackets<span>]</span> are optional):
 
+&**RUPTURE\_SWITCHES** / RATE\_AND\_STATE ,TPV16 ,HETE\_RSF ,TPV10X
+
 &**BEGIN\_FAULT** /
+
+&**STRESS\_TENSOR** Sigma = \(\sigma_{xx}\),\(\sigma_{yy}\),\(\sigma_{zz}\),\(\sigma_{xy}\),\(\sigma_{xz}\),\(\sigma_{yz}\) /
 
 &**INIT\_STRESS** S1, S2, S3 <span>[</span>,n1, n2, n3<span>]</span> /
 
@@ -169,9 +173,27 @@ followed by (n1+n2+n3) &**DIST2D** blocks
 
 &**SWF** mus, mud, dc <span>[</span>, nmus, nmud, ndc<span>]</span> /
 
-followed by (nmus+nmud+ndc) &**DIST2D** blocks
+&**RSF** V0,f0,a,b,L,V\_init,theta\_init,C,StateLaw <span>[</span> nV0,nf0,na,nb,nL,nV\_init,ntheta\_init,nC <span>]</span> /
+
+followed by (nV0+nf0+na+nb+nL+nV\_init+ntheta\_init+nC) &**DIST2D** blocks
 
 <span>00.00.0000</span>
+
+input block sets some switches in the simulation process.
+
+<span>RATE\_AND\_STATE</span>  
+= .TRUE. use rate and state friction,=.FALSE. use slip weakening friction
+
+<span>TPV16</span>  
+=.TRUE turn on heterogeneity fault property input for slip weakening friction from DATAinput\_file.txt, =.FALSE. turn off such feature
+
+<span>HETE\_RSF</span>  
+=.TRUE. turn on heterogeneity fault property input for rate and state friction using input from DATArsf\_hete\_input\_filr.txt, =.FALSE. turn off such feature
+
+<span>TPV10X</span>  
+=.TRUE. turn on some ad hoc features for TPV101-104 simulations, a rate strengthening layer surrounding the rate weakening region. =.FALSE. turn off such feature
+
+input block sets the initial fault stresses by projecting a uniform regional stress field onto the fault plane.So that the tractions \(\tau = \sigma : n\) while \(n\) is the local norm of the fault plane. Sigma = \(\sigma_{xx}\),\(\sigma_{yy}\),\(\sigma_{zz}\),\(\sigma_{xy}\),\(\sigma_{xz}\),\(\sigma_{yz}\) (in Pa)
 
 input block sets the initial fault stresses relative to the foot-wall side of the fault. Initial stresses are composed of a constant background value possibly overwritten in prescribed regions by heterogeneous distributions (see &**DIST2D** blocks below):
 
@@ -213,6 +235,41 @@ input block sets the slip-weakening friction parameters of the fault:
 <span>ndc</span>  
 = number of heterogeneous items for critical slip-weakening distance <span>[</span>default is 0<span>]</span>
 
+input block sets the rate and state friction parameters of the fault:
+
+  
+We refer to the well known rate and state friction formula: \[\mu = f_0 + a* log(\frac{v}{v_0}) + b* log(\frac{v_0}{\theta L}))\]
+
+<span>V0</span>  
+= constant background value of \(V_0\)
+
+<span>f0</span>  
+= constant background value of \(f_0\)
+
+<span>a</span>  
+= constant background value of \(a\)
+
+<span>b</span>  
+= constant background value of \(b\)
+
+<span>L</span>  
+= constant background value of \(L\)
+
+<span>V\_init</span>  
+= constant background value of along strike right lateral slip rate at time 0
+
+<span>theta\_init</span>  
+= constant background value of state variable \(\theta\) at time 0
+
+<span>C</span>  
+= constant background value of cohesion (in Pa)
+
+<span>StateLaw</span>  
+= 1 or 2. 1 for aging law , 2 for slip law with strong dynamic weakening.
+
+<span>n\*\*</span>  
+= number of heterogeneous items for quantity \*\*
+
 input blocks modify (overwrite) the value of a fault parameter by a heterogeneous spatial distribution:
 
 &**DIST2D** shape=’\(\mathtt{square}\)’, val, xc, yc, zc, l /
@@ -243,11 +300,53 @@ The fault-id identifies the fault that contains the station. It is the index of 
 
 <span>00.00.0000</span>
 
-Heterogeneous stresses and friction parameters are documented in page 10 of
+Heterogeneous stresses and friction for linear slip weakening friction parameters are documented in page 10 of
 
 <span>00.00.0000</span>
 
-To activate this feature, in fault\_solver\_dynamic.f90 set **TPV16** = .true. then re-compile the code.
+To activate this feature, in Par\_file\_faults name list &**RUPTURE\_SWITCHES**, set TPV16=.TRUE..
+
+<span>00.00.0000</span>
+
+Heterogeneous stresses and friction input for rate and state friction. To activate this feature, in Par\_file\_faults name list &**RUPTURE\_SWITCHES**, set RSF\_HETE=.TRUE..
+
+The format of <span>**DATA/rsf\_hete\_input\_file.txt**</span> is as such, in the first line there are four integers
+
+that are sequentially documenting the number of divisions along strike, number of divisions along
+
+dip, cell size along strike , cell size along dip. Then the following N(N=NumberOfDivisionsAlongStrike
+
+\* NumberOfDivisionsAlongDip) lines will document the stress and friction properties on the grid.
+
+There are a total of 13 columns.
+
+1.  <span>Column1</span> = Along strike distance(m)
+
+2.  <span>Column2</span> = Along dip distances(m) The distance should be negative for points at depth
+
+3.  <span>Column3</span> = Normal stress(Pa)
+
+4.  <span>Column4</span> = Horizontal right-lateral shear stress(Pa)
+
+5.  <span>Column5</span> = Vertical up-dip shear stress(Pa)
+
+6.  <span>Column6</span> = \(V_0\) value in RSF(m/s)
+
+7.  <span>Column7</span> = \(f_0\) value in RSF
+
+8.  <span>Column8</span> = a value in RSF
+
+9.  <span>Column9</span> = b value in RSF
+
+10. <span>Column10</span> = L value in RSF
+
+11. <span>Column11</span> = Initial slip velocity(m/s)
+
+12. <span>Column12</span> = State variable \(\theta\)
+
+13. <span>Column13</span> = Cohesion(Pa)
+
+Note that the input grid file do not have to coincide with the mesh. For each fault node on the mesh, they will use the value from the nearest node on the input grid.
 
 Setting the Kelvin-Voigt Damping Parameter
 ------------------------------------------

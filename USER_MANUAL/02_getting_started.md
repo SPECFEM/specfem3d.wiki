@@ -261,7 +261,7 @@ To visualize the call tree (calling tree) of the source code, you can see the Do
 References
 ----------
 
-Geuzaine, C., and J. F. Remacle. 2009. “Gmsh: A Three-Dimensional Finite Element Mesh Generator with Built-in Pre- and Post-Processing Facilities.” *Int. J. Numer. Meth. Eng.* 79 (11): 1309–31.
+Geuzaine, C., and J. F. Remacle. 2009. “Gmsh: A Three-Dimensional Finite Element Mesh Generator with Built-in Pre- and Post-Processing Facilities.” *Int. J. Numer. Methods Eng.* 79 (11): 1309–31.
 
 Karypis, George, and Vipin Kumar. 1998a. “A Fast and High-Quality Multilevel Scheme for Partitioning Irregular Graphs.” *SIAM Journal on Scientific Computing* 20 (1): 359–92.
 

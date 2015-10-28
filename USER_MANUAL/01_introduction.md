@@ -104,7 +104,7 @@ Chen, Min, and Jeroen Tromp. 2007. “Theoretical and Numerical Investigations o
 
 Chevrot, S., N. Favier, and D. Komatitsch. 2004. “Shear Wave Splitting in Three-Dimensional Anisotropic Media.” *Geophys. J. Int.* 159 (2): 711–20. doi:[10.1111/j.1365-246X.2004.02432.x](http://dx.doi.org/10.1111/j.1365-246X.2004.02432.x).
 
-Cockburn, Bernardo, George E. Karniadakis, and Chi-Wang Shu. 2000. *Discontinuous Galerkin Methods: Theory, Computation and Applications*. Heidelberg, Germany: Springer.
+Cockburn, Bernardo, George E. Karniadakis, and Chi-Wang Shu. 2000. *Discontinuous Galerkin Methods: Theory, Computation and Applications*. Heidelberg, Germany: Springer Verlag.
 
 Cohen, G., P. Joly, and N. Tordjman. 1993. “Construction and Analysis of Higher-Order Finite Elements with Mass Lumping for the Wave Equation.” In *Proceedings of the Second International Conference on Mathematical and Numerical Aspects of Wave Propagation*, edited by R. Kleinman, 152–60. SIAM, Philadelphia, Pennsylvania, USA.
 
@@ -118,7 +118,7 @@ De Basabe, J. D., M. K. Sen, and M. F. Wheeler. 2008. “The Interior Penalty Di
 
 Deville, M. O., P. F. Fischer, and E. H. Mund. 2002. *High-Order Methods for Incompressible Fluid Flow*. Cambridge, United Kingdom: Cambridge University Press.
 
-Dreger, D. S., and D. V. Helmberger. 1990. “Broadband Modeling of Local Earthquakes.” *Bull. Seismol. Soc. Am.* 80: 1162–79.
+Dreger, D. S., and D. V. Helmberger. 1990. “Broadband Modeling of Local Earthquakes.” *Bull. Seism. Soc. Am.* 80: 1162–79.
 
 Dumbser, M., and M. Käser. 2006. “An Arbitrary High-Order Discontinuous Galerkin Method for Elastic Waves on Unstructured Meshes-II. The Three-Dimensional Isotropic Case.” *Geophys. J. Int.* 167 (1): 319–36. doi:[10.1111/j.1365-246X.2006.03120.x](http://dx.doi.org/10.1111/j.1365-246X.2006.03120.x).
 
@@ -134,7 +134,7 @@ Fichtner, Andreas, Heiner Igel, Hans-Peter Bunge, and Brian L. N. Kennett. 2009.
 
 Giraldo, F. X., J. S. Hesthaven, and T. Warburton. 2002. “Nodal High-Order Discontinuous Galerkin Methods for the Spherical Shallow Water Equations.” *J. Comput. Phys.* 181 (2): 499–525. doi:[10.1006/jcph.2002.7139](http://dx.doi.org/10.1006/jcph.2002.7139).
 
-Godinho, L., P. Amado Mendes, A. Tadeu, A. Cadena-Isaza, C. Smerzini, F. J. Sánchez-Sesma, R. Madec, and Dimitri Komatitsch. 2009. “Numerical Simulation of Ground Rotations Along 2D Topographical Profiles Under the Incidence of Elastic Plane Waves.” *Bull. Seismol. Soc. Am.* 99 (2B): 1147–61. doi:[10.1785/0120080096](http://dx.doi.org/10.1785/0120080096).
+Godinho, L., P. Amado Mendes, A. Tadeu, A. Cadena-Isaza, C. Smerzini, F. J. Sánchez-Sesma, R. Madec, and Dimitri Komatitsch. 2009. “Numerical Simulation of Ground Rotations Along 2D Topographical Profiles Under the Incidence of Elastic Plane Waves.” *Bull. Seism. Soc. Am.* 99 (2B): 1147–61. doi:[10.1785/0120080096](http://dx.doi.org/10.1785/0120080096).
 
 Gropp, W., E. Lusk, and A. Skjellum. 1994. *Using MPI, Portable Parallel Programming with the Message-Passing Interface*. Cambridge, USA: MIT Press.
 
@@ -144,7 +144,7 @@ Hauksson, E. 2000. “Crustal Structure and Seismicity Distribution Adjacent to 
 
 Hu, Fang Q., M. Y. Hussaini, and Patrick Rasetarinera. 1999. “An Analysis of the Discontinuous Galerkin Method for Wave Propagation Problems.” *J. Comput. Phys.* 151 (2): 921–46. doi:[10.1006/jcph.1999.6227](http://dx.doi.org/10.1006/jcph.1999.6227).
 
-Ji, Chen, Seiji Tsuboi, Dimitri Komatitsch, and Jeroen Tromp. 2005. “Rayleigh-Wave Multipathing Along the West Coast of North America.” *Bull. Seismol. Soc. Am.* 95 (6): 2115–24. doi:[10.1785/0120040180](http://dx.doi.org/10.1785/0120040180).
+Ji, Chen, Seiji Tsuboi, Dimitri Komatitsch, and Jeroen Tromp. 2005. “Rayleigh-Wave Multipathing Along the West Coast of North America.” *Bull. Seism. Soc. Am.* 95 (6): 2115–24. doi:[10.1785/0120040180](http://dx.doi.org/10.1785/0120040180).
 
 Johnson, C., and J. Pitkäranta. 1986. “An Analysis of the Discontinuous Galerkin Method for a Scalar Hyperbolic Equation.” *Math. Comp.* 46: 1–26. doi:[10.1090/S0025-5718-1986-0815828-4](http://dx.doi.org/10.1090/S0025-5718-1986-0815828-4).
 
@@ -154,7 +154,7 @@ Komatitsch, D., and J. Tromp. 1999. “Introduction to the Spectral-Element Meth
 
 ———. 2002b. “Spectral-Element Simulations of Global Seismic Wave Propagation-II. 3-D Models, Oceans, Rotation, and Self-Gravitation.” *Geophys. J. Int.* 150 (1): 303–18. doi:[10.1046/j.1365-246X.2002.01716.x](http://dx.doi.org/10.1046/j.1365-246X.2002.01716.x).
 
-Komatitsch, D., and J. P. Vilotte. 1998. “The Spectral-Element Method: An Efficient Tool to Simulate the Seismic Response of 2D and 3D Geological Structures.” *Bull. Seismol. Soc. Am.* 88 (2): 368–92.
+Komatitsch, D., and J. P. Vilotte. 1998. “The Spectral-Element Method: An Efficient Tool to Simulate the Seismic Response of 2D and 3D Geological Structures.” *Bull. Seism. Soc. Am.* 88 (2): 368–92.
 
 Komatitsch, D., R. Martin, J. Tromp, M. A. Taylor, and B. A. Wingate. 2001. “Wave Propagation in 2-D Elastic Media Using a Spectral Element Method with Triangles and Quadrangles.” *J. Comput. Acoust.* 9 (2): 703–18. doi:[10.1142/S0218396X01000796](http://dx.doi.org/10.1142/S0218396X01000796).
 
@@ -172,7 +172,7 @@ Komatitsch, Dimitri, Gordon Erlebacher, Dominik Göddeke, and David Michéa. 201
 
 Komatitsch, Dimitri, Jesús Labarta, and David Michéa. 2008. “A Simulation of Seismic Wave Propagation at High Resolution in the Inner Core of the Earth on 2166 Processors of MareNostrum.” *Lecture Notes in Computer Science* 5336: 364–77.
 
-Komatitsch, Dimitri, Qinya Liu, Jeroen Tromp, Peter Süss, Christiane Stidham, and John H. Shaw. 2004. “Simulations of Ground Motion in the Los Angeles Basin Based Upon the Spectral-Element Method.” *Bull. Seismol. Soc. Am.* 94 (1): 187–206. doi:[10.1785/0120030077](http://dx.doi.org/10.1785/0120030077).
+Komatitsch, Dimitri, Qinya Liu, Jeroen Tromp, Peter Süss, Christiane Stidham, and John H. Shaw. 2004. “Simulations of Ground Motion in the Los Angeles Basin Based Upon the Spectral-Element Method.” *Bull. Seism. Soc. Am.* 94 (1): 187–206. doi:[10.1785/0120030077](http://dx.doi.org/10.1785/0120030077).
 
 Komatitsch, Dimitri, David Michéa, and Gordon Erlebacher. 2009. “Porting a High-Order Finite-Element Earthquake Modeling Application to NVIDIA Graphics Cards Using CUDA.” *Journal of Parallel and Distributed Computing* 69 (5): 451–60. doi:[10.1016/j.jpdc.2009.01.006](http://dx.doi.org/10.1016/j.jpdc.2009.01.006).
 
@@ -180,27 +180,27 @@ Komatitsch, Dimitri, Seiji Tsuboi, Chen Ji, and Jeroen Tromp. 2003. “A 14.6 B
 
 Kopriva, D. A. 2006. “Metric Identities and the Discontinuous Spectral Element Method on Curvilinear Meshes.” *Journal of Scientific Computing* 26 (3): 301–27. doi:[10.1007/s10915-005-9070-8](http://dx.doi.org/10.1007/s10915-005-9070-8).
 
-Kopriva, D. A., S. L. Woodruff, and M. Y. Hussaini. 2002. “Computation of Electromagnetic Scattering with a Non-Conforming Discontinuous Spectral Element Method.” *Int. J. Numer. Meth. Eng.* 53 (1): 105–22. doi:[10.1002/nme.394](http://dx.doi.org/10.1002/nme.394).
+Kopriva, D. A., S. L. Woodruff, and M. Y. Hussaini. 2002. “Computation of Electromagnetic Scattering with a Non-Conforming Discontinuous Spectral Element Method.” *Int. J. Numer. Methods Eng.* 53 (1): 105–22. doi:[10.1002/nme.394](http://dx.doi.org/10.1002/nme.394).
 
-Krishnan, Swaminathan, Chen Ji, Dimitri Komatitsch, and Jeroen Tromp. 2006a. “Case Studies of Damage to Tall Steel Moment-Frame Buildings in Southern California During Large San Andreas Earthquakes.” *Bull. Seismol. Soc. Am.* 96 (4A): 1523–37. doi:[10.1785/0120050145](http://dx.doi.org/10.1785/0120050145).
+Krishnan, Swaminathan, Chen Ji, Dimitri Komatitsch, and Jeroen Tromp. 2006a. “Case Studies of Damage to Tall Steel Moment-Frame Buildings in Southern California During Large San Andreas Earthquakes.” *Bull. Seism. Soc. Am.* 96 (4A): 1523–37. doi:[10.1785/0120050145](http://dx.doi.org/10.1785/0120050145).
 
 ———. 2006b. “Performance of Two 18-Story Steel Moment-Frame Buildings in Southern California During Two Large Simulated San Andreas Earthquakes.” *Earthquake Spectra* 22 (4): 1035–61. doi:[10.1193/1.2360698](http://dx.doi.org/10.1193/1.2360698).
 
-Lee, S. J., Dimitri Komatitsch, B. S. Huang, and J. Tromp. 2009. “Effects of Topography on Seismic Wave Propagation: An Example from Northern Taiwan.” *Bull. Seismol. Soc. Am.* 99 (1): 314–25. doi:[10.1785/0120080020](http://dx.doi.org/10.1785/0120080020).
+Lee, S. J., Dimitri Komatitsch, B. S. Huang, and J. Tromp. 2009. “Effects of Topography on Seismic Wave Propagation: An Example from Northern Taiwan.” *Bull. Seism. Soc. Am.* 99 (1): 314–25. doi:[10.1785/0120080020](http://dx.doi.org/10.1785/0120080020).
 
-Lee, Shiann Jong, Yu Chang Chan, Dimitri Komatitsch, Bor Shouh Huang, and Jeroen Tromp. 2009. “Effects of Realistic Surface Topography on Seismic Ground Motion in the Yangminshan Region of Taiwan Based Upon the Spectral-Element Method and LiDAR DTM.” *Bull. Seismol. Soc. Am.* 99 (2A): 681–93. doi:[10.1785/0120080264](http://dx.doi.org/10.1785/0120080264).
+Lee, Shiann Jong, Yu Chang Chan, Dimitri Komatitsch, Bor Shouh Huang, and Jeroen Tromp. 2009. “Effects of Realistic Surface Topography on Seismic Ground Motion in the Yangminshan Region of Taiwan Based Upon the Spectral-Element Method and LiDAR DTM.” *Bull. Seism. Soc. Am.* 99 (2A): 681–93. doi:[10.1785/0120080264](http://dx.doi.org/10.1785/0120080264).
 
-Lee, Shiann Jong, How Wei Chen, Qinya Liu, Dimitri Komatitsch, Bor Shouh Huang, and Jeroen Tromp. 2008. “Three-Dimensional Simulations of Seismic Wave Propagation in the Taipei Basin with Realistic Topography Based Upon the Spectral-Element Method.” *Bull. Seismol. Soc. Am.* 98 (1): 253–64. doi:[10.1785/0120070033](http://dx.doi.org/10.1785/0120070033).
+Lee, Shiann Jong, How Wei Chen, Qinya Liu, Dimitri Komatitsch, Bor Shouh Huang, and Jeroen Tromp. 2008. “Three-Dimensional Simulations of Seismic Wave Propagation in the Taipei Basin with Realistic Topography Based Upon the Spectral-Element Method.” *Bull. Seism. Soc. Am.* 98 (1): 253–64. doi:[10.1785/0120070033](http://dx.doi.org/10.1785/0120070033).
 
-Legay, A., H. W. Wang, and T. Belytschko. 2005. “Strong and Weak Arbitrary Discontinuities in Spectral Finite Elements.” *Int. J. Numer. Meth. Eng.* 64 (8): 991–1008. doi:[10.1002/nme.1388](http://dx.doi.org/10.1002/nme.1388).
+Legay, A., H. W. Wang, and T. Belytschko. 2005. “Strong and Weak Arbitrary Discontinuities in Spectral Finite Elements.” *Int. J. Numer. Methods Eng.* 64 (8): 991–1008. doi:[10.1002/nme.1388](http://dx.doi.org/10.1002/nme.1388).
 
 Lesaint, P., and P. A. Raviart. 1974. “On a Finite Element Method for Solving the Neutron Transport Equation (Proc. Symposium, Mathematical Research Center).” In *Mathematical Aspects of Finite Elements in Partial Differential Equations*, edited by Univ. of Wisconsin-Madison, 33:89–123. New York, USA: Academic Press.
 
 Liu, Q., and J. Tromp. 2008. “Finite-Frequency Sensitivity Kernels for Global Seismic Wave Propagation Based Upon Adjoint Methods.” *Geophys. J. Int.* 174 (1): 265–86. doi:[10.1111/j.1365-246X.2008.03798.x](http://dx.doi.org/10.1111/j.1365-246X.2008.03798.x).
 
-Liu, Qinya, and Jeroen Tromp. 2006. “Finite-Frequency Kernels Based on Adjoint Methods.” *Bull. Seismol. Soc. Am.* 96 (6): 2383–97. doi:[10.1785/0120060041](http://dx.doi.org/10.1785/0120060041).
+Liu, Qinya, and Jeroen Tromp. 2006. “Finite-Frequency Kernels Based on Adjoint Methods.” *Bull. Seism. Soc. Am.* 96 (6): 2383–97. doi:[10.1785/0120060041](http://dx.doi.org/10.1785/0120060041).
 
-Lovely, P., J. Shaw, Q. Liu, and J. Tromp. 2006. “A Structural Model of the Salton Trough and Its Implications for Seismic Hazard.” *Bull. Seismol. Soc. Am.* 96: 1882–96.
+Lovely, P., J. Shaw, Q. Liu, and J. Tromp. 2006. “A Structural Model of the Salton Trough and Its Implications for Seismic Hazard.” *Bull. Seism. Soc. Am.* 96: 1882–96.
 
 Maday, Y., and A. T. Patera. 1989. “Spectral-Element Methods for the Incompressible Navier-Stokes Equations.” In *State of the Art Survey in Computational Mechanics*, 71–143.
 
@@ -214,7 +214,7 @@ Martin, Roland, Dimitri Komatitsch, and Stephen D. Gedney. 2008. “A Variationa
 
 Martin, Roland, Dimitri Komatitsch, Céline Blitz, and Nicolas <span>Le Goff</span>. 2008. “Simulation of Seismic Wave Propagation in an Asteroid Based Upon an Unstructured MPI Spectral-Element Method: Blocking and Non-Blocking Communication Strategies.” *Lecture Notes in Computer Science* 5336: 350–63.
 
-Martin, Roland, Dimitri Komatitsch, Stephen D. Gedney, and Emilien Bruthiaux. 2010. “A High-Order Time and Space Formulation of the Unsplit Perfectly Matched Layer for the Seismic Wave Equation Using Auxiliary Differential Equations (ADE-PML).” *Comput. Model. Eng. Sci.* 56 (1): 17–42.
+Martin, Roland, Dimitri Komatitsch, Stephen D. Gedney, and Émilien Bruthiaux. 2010. “A High-Order Time and Space Formulation of the Unsplit Perfectly Matched Layer for the Seismic Wave Equation Using Auxiliary Differential Equations (ADE-PML).” *Comput. Model. Eng. Sci.* 56 (1): 17–42.
 
 Melvin, Thomas, Andrew Staniforth, and John Thuburn. 2012. “Dispersion Analysis of the Spectral-Element Method.” *Quarterly Journal of the Royal Meteorological Society* 138 (668): 1934–47. doi:[10.1002/qj.1906](http://dx.doi.org/10.1002/qj.1906).
 
@@ -242,7 +242,7 @@ Ritsema, J., L. A. Rivera, D. Komatitsch, J. Tromp, and H. J. van Heijst. 2002. 
 
 Rivière, B., and M. F. Wheeler. 2003. “Discontinuous Finite Element Methods for Acoustic and Elastic Wave Problems.” *Contemporary Mathematics* 329: 271–82.
 
-Savage, Brian, Dimitri Komatitsch, and Jeroen Tromp. 2010. “Effects of 3D Attenuation on Seismic Wave Amplitude and Phase Measurements.” *Bull. Seismol. Soc. Am.* 100 (3): 1241–51. doi:[10.1785/0120090263](http://dx.doi.org/10.1785/0120090263).
+Savage, Brian, Dimitri Komatitsch, and Jeroen Tromp. 2010. “Effects of 3D Attenuation on Seismic Wave Amplitude and Phase Measurements.” *Bull. Seism. Soc. Am.* 100 (3): 1241–51. doi:[10.1785/0120090263](http://dx.doi.org/10.1785/0120090263).
 
 Seriani, G., and S. P. Oliveira. 2008. “Dispersion Analysis of Spectral-Element Methods for Elastic Wave Propagation.” *Wave Motion* 45: 729–44. doi:[10.1016/j.wavemoti.2007.11.007](http://dx.doi.org/10.1016/j.wavemoti.2007.11.007).
 
@@ -264,11 +264,11 @@ Tromp, J., and D. Komatitsch. 2000. “Spectral-Element Simulations of Wave Prop
 
 Tromp, Jeroen, Dimitri Komatitsch, and Qinya Liu. 2008. “Spectral-Element and Adjoint Methods in Seismology.” *Communications in Computational Physics* 3 (1): 1–32.
 
-Tromp, Jeroen, Dimitri Komatitsch, Vala Hjoerleifsdottir, Qinya Liu, Hejun Zhu, Daniel Peter, Ebru Bozda<span>ğ</span>, et al. 2010. “Near Real-Time Simulations of Global CMT Earthquakes.” *Geophys. J. Int.* 183 (1): 381–89. doi:[10.1111/j.1365-246X.2010.04734.x](http://dx.doi.org/10.1111/j.1365-246X.2010.04734.x).
+Tromp, Jeroen, Dimitri Komatitsch, Vala Hjörleifsdóttir, Qinya Liu, Hejun Zhu, Daniel Peter, Ebru Bozda<span>ğ</span>, et al. 2010. “Near Real-Time Simulations of Global CMT Earthquakes.” *Geophys. J. Int.* 183 (1): 381–89. doi:[10.1111/j.1365-246X.2010.04734.x](http://dx.doi.org/10.1111/j.1365-246X.2010.04734.x).
 
 Tromp, Jeroen, Carl Tape, and Qinya Liu. 2005. “Seismic Tomography, Adjoint Methods, Time Reversal and Banana-Doughnut Kernels.” *Geophys. J. Int.* 160 (1): 195–216. doi:[10.1111/j.1365-246X.2004.02453.x](http://dx.doi.org/10.1111/j.1365-246X.2004.02453.x).
 
-Tsuboi, Seiji, Dimitri Komatitsch, Chen Ji, and Jeroen Tromp. 2003. “Broadband Modeling of the 2002 Denali Fault Earthquake on the Earth Simulator.” *Phys. Earth Planet. In.* 139 (3-4): 305–13. doi:[10.1016/j.pepi.2003.09.012](http://dx.doi.org/10.1016/j.pepi.2003.09.012).
+Tsuboi, Seiji, Dimitri Komatitsch, Chen Ji, and Jeroen Tromp. 2003. “Broadband Modeling of the 2002 Denali Fault Earthquake on the Earth Simulator.” *Phys. Earth Planet. Inter.* 139 (3-4): 305–13. doi:[10.1016/j.pepi.2003.09.012](http://dx.doi.org/10.1016/j.pepi.2003.09.012).
 
 Vai, R., J. M. Castillo-Covarrubias, F. J. Sánchez-Sesma, D. Komatitsch, and J. P. Vilotte. 1999. “Elastic Wave Propagation in an Irregularly Layered Medium.” *Soil Dynamics and Earthquake Engineering* 18 (1): 11–18. doi:[10.1016/S0267-7261(98)00027-X](http://dx.doi.org/10.1016/S0267-7261(98)00027-X).
 

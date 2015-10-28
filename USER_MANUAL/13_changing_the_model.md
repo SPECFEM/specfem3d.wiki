@@ -54,16 +54,16 @@ After the first four lines, the tomography file `file_name` lists the data recor
 Each data record line provides the velocity model values in a format like:
 
     # data record format: purely isotropic model
-    x   y   z       vp      vs      rho
+    x y z   vp    vs    rho
     ..
 
 or
 
     # data record format: anelastic isotropic model
-    x   y   z       vp      vs      rho Qp  Qs
+    x y z   vp    vs    rho Qp  Qs
     ..
 
-where `x`, `y`, `z` are the grid point position, `vp`, `vs` and `rho` the P- and S-wave speeds and density, and `Qp` and `Qs` the quality factors for P- and S-wave speeds. The quality factors are optional and can be omitted for purely elastic models (the tomography routine will recognize both formats). Internally, the quality factors will be converted to bulk and shear attenuation values, \(Q_{\kappa}\) and \(Q_{\mu}\) respectively (Anderson and Hart 1978). For simulations with attenuation, please note that the Vp- and Vs-velocities of your model are given for a reference frequency. To change this reference frequency, you change the value of `ATTENUATION_f0_REFERENCE` in the main constants file `constants.h` found in subdirectory `src/shared/`.
+where `x`, `y`, `z` are the grid point position, `vp`, `vs` and `rho` the P- and S-wave speeds and density, and `Qp` and `Qs` the quality factors for P- and S-wave speeds. The quality factors are optional and can be omitted for purely elastic models (the tomography routine will recognize both formats). Internally, the quality factors will be converted to bulk and shear attenuation values, \(Q_{\kappa}\) and \(Q_{\mu}\) respectively (Anderson and Hart 1978). Note that Qmu is always equal to Qs, but Qkappa is in general not equal to Qp. To convert one to the other see doc/note\_on\_Qkappa\_versus\_Qp.pdf and utils/attenuation/conversion\_from\_Qkappa\_Qmu\_to\_Qp\_Qs\_from\_Dahlen\_Tromp\_959\_960.f90. For simulations with attenuation, please note that the Vp- and Vs-velocities of your model are given for a reference frequency. To change this reference frequency, you change the value of `ATTENUATION_f0_REFERENCE` in the main constants file `constants.h` found in subdirectory `src/shared/`.
 
 ![Tomography file `file_name` that describes an external, purely elastic Earth model. The coordinates x, y and z of the grid, their limits ORIG\_X, ORIG\_Y, ORIG\_Z, END\_X, END\_Y, END\_Z and the grid spacings SPACING\_X, SPACING\_Y, SPACING\_Z should be in the units of the constructed mesh (e.g., UTM coordinates in meters).<span data-label="fig:tomographyfile"></span>](figures/tomo_file.jpg)
 <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Tomography file `file_name` that describes an external, purely elastic Earth model. The coordinates x, y and z of the grid, their limits ORIG\_X, ORIG\_Y, ORIG\_Z, END\_X, END\_Y, END\_Z and the grid spacings SPACING\_X, SPACING\_Y, SPACING\_Z should be in the units of the constructed mesh (e.g., UTM coordinates in meters).<span data-label="fig:tomographyfile"></span></span></div>
@@ -106,7 +106,7 @@ Output to this routine consists of:
 isotropic model parameters for density \(\rho\) (\(kg/m^{3}\)), \(v_{p}\) (\(m/s\)) and \(v_{s}\) (\(m/s\))
 
 <span>`qkappa_atten,qmu_atten`</span>  
-Bulk and shear wave quality factor: \(0<Q_{\kappa,\mu}<9000\)
+Bulk and shear wave quality factor: \(0<Q_{\kappa,\mu}<9000\). Note that Qmu is always equal to Qs, but Qkappa is in general not equal to Qp. To convert one to the other see doc/note\_on\_Qkappa\_versus\_Qp.pdf and utils/attenuation/conversion\_from\_Qkappa\_Qmu\_to\_Qp\_Qs\_from\_Dahlen\_Tromp\_959\_960.f90.
 
 <span>`iflag_aniso`</span>  
 anisotropic model flag, \(0\) indicating no anisotropy or \(1\) using anisotropic model parameters as defined in routine file `model_aniso.f90`
