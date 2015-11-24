@@ -1,8 +1,6 @@
 **Table of Contents**
 
 -   [Running the Solver `xspecfem3D`](#running-the-solver-xspecfem3d)
--   [Note on the SPECFEM acoustic formulation](#note-on-the-specfem-acoustic-formulation)
-    -   [About the potential formulation used in SPECFEM for purely acoustic waves (i.e. in the absence of gravity terms)](#about-the-potential-formulation-used-in-specfem-for-purely-acoustic-waves-ie-in-the-absence-of-gravity-terms)
 
 Running the Solver `xspecfem3D`
 ===============================
@@ -55,7 +53,7 @@ The `CMTSOLUTION` file should be edited in the following way:
 
 -   Set the `time shift` parameter equal to \(0.0\) (the solver will not run otherwise.) The time shift parameter would simply apply an overall time shift to the synthetics, something that can be done in the post-processing (see Section [sec:Process-data-and-syn]).
 
--   For point-source simulations (see finite sources, page ) we recommend setting the source half-duration parameter `half duration` equal to zero, which corresponds to simulating a step source-time function, i.e., a moment-rate function that is a delta function. If `half duration` is not set to zero, the code will use a Gaussian (i.e., a signal with a shape similar to a ‘smoothed triangle’, as explained in D. Komatitsch and Tromp (2002) and shown in Fig [fig:gauss.vs.triangle]) source-time function with half-width `half duration`. We prefer to run the solver with `half duration` set to zero and convolve the resulting synthetic seismograms in post-processing after the run, because this way it is easy to use a variety of source-time functions (see Section [sec:Process-data-and-syn]). D. Komatitsch and Tromp (2002) determined that the noise generated in the simulation by using a step source time function may be safely filtered out afterward based upon a convolution with the desired source time function and/or low-pass filtering. Use the serial code `convolve_source_timefunction.f90` and the script `convolve_source_timefunction.csh` for this purpose, or alternatively use signal-processing software packages such as SAC . Type
+-   For point-source simulations (see finite sources, page ) we recommend setting the source half-duration parameter `half duration` equal to zero, which corresponds to simulating a step source-time function, i.e., a moment-rate function that is a delta function. If `half duration` is not set to zero, the code will use a Gaussian (i.e., a signal with a shape similar to a ‘smoothed triangle’, as explained in Komatitsch and Tromp (2002) and shown in Fig [fig:gauss.vs.triangle]) source-time function with half-width `half duration`. We prefer to run the solver with `half duration` set to zero and convolve the resulting synthetic seismograms in post-processing after the run, because this way it is easy to use a variety of source-time functions (see Section [sec:Process-data-and-syn]). Komatitsch and Tromp (2002) determined that the noise generated in the simulation by using a step source time function may be safely filtered out afterward based upon a convolution with the desired source time function and/or low-pass filtering. Use the serial code `convolve_source_timefunction.f90` and the script `convolve_source_timefunction.csh` for this purpose, or alternatively use signal-processing software packages such as SAC . Type
 
         make xconvolve_source_timefunction
 
@@ -136,65 +134,14 @@ For the same model, one can rerun the solver for different events by simply chan
 
 We have also added the ability to run several calculations (several earthquakes) in an embarrassingly-parallel fashion from within the same run; this can be useful when using a very large supercomputer to compute many earthquakes in a catalog, in which case it can be better from a batch job submission point of view to start fewer and much larger jobs, each of them computing several earthquakes in parallel. To turn that option on, set parameter `NUMBER_OF_SIMULTANEOUS_RUNS` to a value greater than 1 in file setup/constants.h.in before configuring and compiling the code. When that option is on, of course the number of processor cores used to start the code in the batch system must be a multiple of `NUMBER_OF_SIMULTANEOUS_RUNS`, all the individual runs must use the same number of processor cores, which as usual is `NPROC` in the input file `DATA/Par_file`, and thus the total number of processor cores to request from the batch system should be `NUMBER_OF_SIMULTANEOUS_RUNS \times NPROC`. All the runs to perform must be placed in directories called `run0001`, `run0002`, `run0003` and so on (with exactly four digits) and you must create a link from the root directory of the code to the first copy of the executable programs by typing `ln -s run0001/bin bin`.
 
-Note on the SPECFEM acoustic formulation
-========================================
-
-<span>Note from Quentin Brissaud, Dimitri Komatitsch and Raphaël Garcia, October 2015,with feedback from Jeroen Tromp and from Emmanuel Chaljub</span>
-
-About the potential formulation used in SPECFEM for purely acoustic waves (i.e. in the absence of gravity terms)
-----------------------------------------------------------------------------------------------------------------
-
-In SPECFEM, when considering purely acoustic waves (neglecting gravity acceleration and viscosity) in fluid regions one uses a potential formulation to represent the “density times displacement” perturbation (Emmanuel Chaljub et al. 2007): \[\rho \mathbf{u} = \nabla \chi
-\label{potential}\] where \(\mathbf{u}\) is the displacement perturbation, \(\rho\) the background density and \(\chi\) is the scalar potential.
-This formulation has several great advantages: it reduces the number of unknowns from three to one, and it also automatically removes artefacts in finite-element methods (FEM) caused by the displacement formulation (Hamdi, Ousset, and Verchery 1978). This is crucial since it is the main reason for which a displacement formulation cannot be used in fluid regions in a FEM. It also permits acoustic-elastic coupling based on a non-iterative time scheme (E. Chaljub and Valette 2004). Displacement is then: u = grad(Chi) / rho, velocity is then: v = grad(Chi\_dot) / rho (Chi\_dot being the time derivative of Chi) and pressure is: p = - Chi\_dot\_dot (Chi\_dot\_dot being the time second derivative of Chi). First-order acoustic-acoustic discontinuities are also handled automatically because pressure is continuous at such an interface, therefore Chi\_dot\_dot is continuous, therefore Chi is also continuous, which is consistent with the spectral-element basis functions and with the assembling process. This is the reason why a simple displacement potential u = grad(Chi) would not work because it would be discontinuous at such an interface and would therefore not be consistent with the basis functions. And first-order acoustic-acoustic discontinuities are used routinely in several domains, e.g. in the oil industry when dealing with geological models as acoustic only (no S waves), or in ocean acoustics when considering the ocean bottom as fluid (again, no S waves).
-
-However, this formulation indirectly assumes that the density is spatially constant, or locally slowly varying (e.g. inside a given spectral element), because acoustic displacements must be irrotational. Since we know that \(\nabla \times \mathbf{u}\) must be equal to zero we can see that when density has strong local variations, equation ([potential]) is not valid any more. Indeed, taking the rotational of \[\begin{aligned}
-\nabla \times (\rho \mathbf{u}) &=& \nabla\times\nabla \chi \, ,\end{aligned}\] since the curl of a gradient is always zero i.e. for any scalar \(\chi\), \( \nabla\times\nabla \chi = \mathbf{0}\), we get \[\begin{aligned}
-\nabla\rho\times\mathbf{u} + \rho\nabla\times\mathbf{u} &=& \mathbf{0}\\
-\nabla\times\mathbf{u}&=&-(1/\rho)\nabla\rho\times\mathbf{u}\end{aligned}\] Then, one notices that in the case of strong density gradients the rotational of \(\mathbf{u}\) is no longer zero. Thus, the potential formulation is no more valid. It is valid only when \((1/\rho)\nabla\rho\times\mathbf{u}\) can be considered negligible, i.e. when both the gradient of density and the value of displacement are small, or if the displacement is parallel or quasi-parallel to the gradient of density, in which case their rotational is also close to zero.
-
-Another approach exists for acoustic waves, based on a displacement potential instead of on a potential of \(\rho \mathbf{u}\): \[\mathbf{u} = \nabla \chi \, ,\] which correctly gives \(\nabla\times\mathbf{u} = \mathbf{0}\). But in this case the gradient of density is neglected in the Eulerian momentum equation in order to identify gradient terms. Indeed, from the Eulerian momentum equation for inviscid acoustic waves only \[\begin{aligned}
-\rho\partial_t^2\mathbf{u} &=& -\nabla p\\
-\nabla (\partial_t^2\chi)&=& -(1/\rho)\nabla p \, .\end{aligned}\] When \(\nabla\rho \gg \mathbf{0}\) strictly speaking one cannot identify \(\partial_t^2\chi\) with \(p\).
-
-A solution to this could be to work with pressure as the scalar unknown (Godin (2011), equation 23), or even better with the time integral (the primitive) of pressure (see e.g. Everstine (1981)); this was the approach that was originally implemented in SPECFEM until 10 years ago or so, but E. Chaljub and Valette (2004) showed that switching to a displacement potential or to a potential of \(\rho \mathbf{u}\) enables one to couple the fluid and solid regions without iterating on the coupling condition in the time scheme, thus resulting in much easier and cheaper implementation; since at that time SPECFEM users were not studying media with strong local variations of density (in solid Earth geophysics such large local variations in fluid regions never happen), the SPECFEM developers permanently switched to such a displacement-based potential formulation. However, for media with strong local variations of density in a fluid region we should reconsider the issue and consider trying the pressure-based formulation again to see if there is a way of using it without having to numerically iterate on the fluid-solid matching condition.
-
-Another possibility, suggested by Emmanuel Chaljub, would be to use two potentials instead of a single one (see Section 2.4 of Emmanuel Chaljub et al. (2007)).
-
-Cases in which this can be problematic may include e.g. upper atmosphere studies: the density there is very small but displacements can become very large; in 1D atmosphere models \(\frac{\nabla \rho}{\rho}\) is approximately constant and equal to -1/H, where H is the scaling height, which leads to \(\frac{\nabla \rho}{\rho} \simeq\) 3.42\*1e-5, i.e. very small; however displacements there can be large and thus it is not clear if \((1/\rho)\nabla\rho\times\mathbf{u}\) can be considered negligible there.
-
-Note that it is only when gravity is off that there is potentially a problem. More details on the case with gravity can be found in E. Chaljub and Valette (2004) (in particular in their Figure 2 and Section 2.1) and in D. Komatitsch, Tsuboi, and Tromp (2005). As summarized by Jeroen Tromp, note that in the presence of gravity and rotation we do not assume that density is constant in the fluid (see Section 3.3 in D. Komatitsch, Tsuboi, and Tromp (2005)). Instead, we assume that the fluid is stably stratified, i.e., that the Brunt-Väisälä frequency vanishes. Only in the step leading to eqns. (35) and (36) in D. Komatitsch, Tsuboi, and Tromp (2005) do we make the Cowling approximation (Cowling (1941)) and set the Brunt-Väisälä frequency equal to zero. If we make the Cowling approximation, assume the core is stably stratified, and ignore rotation, then we obtain eqn. (41). In that case the displacement is the gradient of a potential (not density times the gradient of a potential). More generally, the displacement is given by eqn. (28). The results with and without rotation (always assuming stable stratification), are implemented in SPECFEM3D\_GLOBE.
-
-The question for regional simulations, e.g., in an ocean layer, is whether or not we should incorporate gravity in the analysis, and whether or not we can assume that, on the time scales of seismic waves, the ocean is stably stratified.
-
-Note that one cannot have density gradients coming out of nowhere, i.e., in principle one cannot ignore gravity. In practice, density gradients are controlled by the Brunt-Väisälä frequency, be it in the oceans or the outer core. If we assume stable stratification, then we are naturally led to (35) and (36) in D. Komatitsch, Tsuboi, and Tromp (2005), or (41) in the absence of rotation. Jeroen Tromp thinks we either need to assume \(N^2=0\) or \(N^2>0\), since when \(N^2<0\) the fluid will overturn. SPECFEM3D/SPECFEM3D\_GLOBE currently implement the \(N^2=0\) case, so the question is whether we need to worry about the case \(N^2>0\). The latter corresponds to eqns. (33) and (34) in Komatitsch et al. (2007) (with phi=0 in the Cowling approximation).
-
-Regarding always including the effect of gravity in order to avoid this issue, one (important) exception could be the oil industry case when they use P waves only, in which case they do not include gravity and their spatially-varying density is just rho taken from the elastic model... These days they mostly run fully elastic simulations instead? (although some groups still often uses the acoustic approximation for large inverse problems); that’s also true in ocean acoustics because the approximation often made is to consider the solid ocean bottom as fluid (no S waves, again just taking rho and cp from the elastic model).
-
-So, as summarized by Jeroen, the question is whether we can safely assume \(N^2=0\) as we currently do, or whether we also need to consider the case \(N^2>0\).
-
 References
 ----------
 
 Aki, K., and P. G. Richards. 1980. *Quantitative Seismology, Theory and Methods*. San Francisco, USA: W. H. Freeman.
 
-Chaljub, E., and B. Valette. 2004. “Spectral Element Modelling of Three-Dimensional Wave Propagation in a Self-Gravitating Earth with an Arbitrarily Stratified Outer Core.” *Geophys. J. Int.* 158: 131–41.
-
-Chaljub, Emmanuel, Dimitri Komatitsch, Jean Pierre Vilotte, Yann Capdeville, Bernard Valette, and Gaetano Festa. 2007. “Spectral Element Analysis in Seismology.” In *Advances in Wave Propagation in Heterogeneous Media*, edited by Ru-Shan Wu and Valérie Maupin, 48:365–419. Advances in Geophysics. Elsevier - Academic Press, London, UK.
-
-Cowling, T. G. 1941. “The Non-Radial Oscillations of Polytropic Stars.” *Mon. Not. Roy. Astron. Soc.* 101: 369–73.
-
 Dahlen, F. A., and J. Tromp. 1998. *Theoretical Global Seismology*. Princeton, New-Jersey, USA: Princeton University Press.
 
-Everstine, G. C. 1981. “A Symmetric Potential Formulation for Fluid-Structure Interaction.” *ASME J. Sound Vib.* 79 (1): 157–60.
-
-Godin, O. A. 2011. “An Exact Wave Equation for Sound in Inhomogeneous, Moving, and Non-Stationary Fluids.” In *Proceedings of the OCEANS 2011 Conference*, 1–5.
-
-Hamdi, M. A., Y. Ousset, and G. Verchery. 1978. “A Displacement Method for the Analysis of Vibrations of Coupled Fluid-Structure Systems.” *Int. J. Numer. Methods Eng.* 13: 139–50.
-
 Komatitsch, D., and J. Tromp. 2002. “Spectral-Element Simulations of Global Seismic Wave Propagation-I. Validation.” *Geophys. J. Int.* 149 (2): 390–412. doi:[10.1046/j.1365-246X.2002.01653.x](http://dx.doi.org/10.1046/j.1365-246X.2002.01653.x).
-
-Komatitsch, D., S. Tsuboi, and J. Tromp. 2005. “The Spectral-Element Method in Seismology.” In *Seismic Earth: Array Analysis of Broadband Seismograms*, edited by Alan Levander and Guust Nolet, 157:205–28. Geophysical Monograph. American Geophysical Union.
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
