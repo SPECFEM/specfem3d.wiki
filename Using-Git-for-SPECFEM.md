@@ -54,7 +54,7 @@ and then, to install the new version of Git from its source code, type this:
 Install hub
 -----------
 
--   Follow the instructions at https://github.com/github/hub under https://github.com/github/hub#standalone. Basically you just download the binary and put it somewhere in your PATH.
+-   Follow the instructions at https://github.com/github/hub under https://github.com/github/hub#standalone. Basically you just need to download the binary and put it somewhere in your PATH.
 
 -   Permanently alias `git` to `hub` by putting this in your `.bashrc`:
 
