@@ -41,7 +41,7 @@ When modifying an existing file, try to maintain consistency with its original s
 As a general guideline, we recommend the following code formatting style (examples are given in fortran90 since it is mostly used in the package, but this would hold for other languages as well):
 
 
-**space for breathing:**
+**give space for breathing:**
 
 good
 ~~~fortran
@@ -55,7 +55,7 @@ bad
 
 Note that in performance critical sections, please use multiplication by 0.5 rather than divide by 2 for floating-points.
 
-**consistent 2-space indents:**
+**use consistent 2-space indents:**
 
 good
 ~~~fortran
@@ -67,7 +67,7 @@ good
 bad
 ~~~fortran
   if(i == 1)then
-    print *,'not so great'
+        print *,'not so great'
   endif
 ~~~
 
@@ -159,24 +159,27 @@ bad
   ..
 ~~~
 
-Note that we haven't been very strict in adopting a doxygen-readable function declaration. It would be nice to have though.
+Note that we haven't been very strict in adopting a doxygen-readable function declaration. It is nice though to have it.
 For example, you would do:
 ~~~fortran
-!> Build the restriction matrix for the aggregation
-!! method.
-!! @param aggr information about the aggregates
-!! @todo Handle special case
-subroutine intrestbuild(A,aggr,Restrict,A_ghost)
-  implicit none
-  type(spmtx), intent(in) :: a !< our fine level matrix
-  type(aggrs), intent(in) :: aggr
-  type(spmtx), intent(out) :: restrict !< Our restriction matrix
-  !...
-end subroutine
+!> Define an ADIOS scalar integer variable and autoincrement the adios
+!! group size by (4).
+!! \param adios_group The adios group where the variables belongs
+!! \param group_size_inc The inout adios group size to increment
+!!                       with the size of the variable
+!! \param path The logical path structuring the data and containing
+!!             the variable
+!! \param name The variable name in the ADIOS file.
+!! \param var The variable to be defined. Used for type inference. Can be
+!             ignored.
+!!
+!! \note See define_adios_double_scalar()
+  subroutine define_adios_integer_scalar(adios_group, group_size_inc, path, name, var)
+  ..
 ~~~
 
 
-**double-colons for parameter declarations:**
+**use double-colons for parameter declarations:**
 
 good
 ~~~fortran
