@@ -71,7 +71,7 @@ bad
   endif
 ~~~
 
-** start your code with an indent:**
+**start your code with an indent:**
 
 good
 ~~~fortran
