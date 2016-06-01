@@ -4,9 +4,9 @@ Table of Contents
   - [Use *issues* to discuss intended modifications](#use-issues-to-discuss-any-intended-modifications)
   - [Document your code](#document-your-code)
   - [Coding style](#coding-style)
+  - [MPI wrappers](#mpi-wrappers)
   - [Please do NOT use MPI BARRIERS unless you know exactly what you are doing](#please-do-not-use-mpi-barriers-unless-you-know-exactly-what-you-are-doing)
   - [External tools and libraries](#external-tools-and-libraries)
-  - [MPI wrappers](#mpi-wrappers)
   - [Unit testing and regression testing](#unit-testing-and-regression-testing)
   - [Wiki usage](#wiki-usage)
 
@@ -26,15 +26,199 @@ The issue tracker interface lets us track bugs being fixed and enhancements bein
 
 -   *enhancement* for feature development.
 
+
 Document your code
 ------------------
 
 Any new code should be fully Doxygen commented. If you have some free time, feel free to comment any code you modify.
 
+
 Coding style
 ------------
 
 When modifying an existing file, try to maintain consistency with its original style.  If the code you add looks drastically different from the original code, it may be difficult for readers to follow. Try to avoid this.
+
+As a general guideline, we recommend the following code formatting style (examples are given in fortran90 since it is mostly used in the package, but this would hold for other languages as well):
+
+
+**space for breathing:**
+
+good
+~~~fortran
+  dx = 0.5 * fac * (a - b)
+~~~
+
+bad
+~~~fortran
+  dx=1/2*fac*(a-b)
+~~~
+
+Note that in performance critical sections, please use multiplication by 0.5 rather than divide by 2 for floating-points.
+
+**consistent 2-space indents:**
+
+good
+~~~fortran
+  if (i == 1) then
+    print *,'great'
+  endif
+~~~
+
+bad
+~~~fortran
+  if(i == 1)then
+    print *,'not so great'
+  endif
+~~~
+
+** start your code with an indent:**
+
+good
+~~~fortran
+  subroutine scotch_partitioning()
+  implicit none
+  ..
+~~~
+
+bad
+~~~fortran
+subroutine scotch_partitioning
+  implicit none
+  ..
+~~~
+
+The line beginning should only be used for *very important* sections, as it makes the line *very prominent* to read.
+For example, only use it for function descriptions, important comments, or file headers. For comments, see also next point...
+
+*our exception, module definitions start at beginning:*
+
+good
+~~~fortran
+module my_par
+  integer :: count
+end module
+~~~
+
+bad
+~~~fortran
+  module my_par
+  integer :: count
+  end module  
+~~~
+
+**comment, comment, comment your code:**
+
+good
+~~~fortran  
+  ! gets associated normal on GLL point
+  ! (note convention: pointing outwards of acoustic element)
+  nx = coupling_ac_el_normal(1,igll,iface)
+
+  ! continuity of displacement and pressure on global point
+  accel(1,iglob) = accel(1,iglob) + jacobianw*nx*pressure  
+~~~
+
+bad
+~~~fortran
+  nx = coupling_ac_el_normal(1,igll,iface)
+  accel(1,iglob) = accel(1,iglob) + jacobianw*nx*pressure
+~~~
+
+Note we prefer indenting the comments as well to make it easier for reading the code, e.g., when inside multiple if-then statements. Putting the comment at the beginning breaks the flow...
+
+*(the only exception to this rule is made by Dimitri)*
+
+**comment, comment, comment your functions:**
+
+good
+~~~fortran
+  subroutine get_cg_direction_tiso()
+
+! calculates TI gradient based on a conjugate gradient method
+!
+! based on: Tarantola, inverse problem theory, 2005.
+!                  section 6.22.7 conjugate directions, page 217.
+!                  formula for alpha_n based on Polak & Ribiere (1969)
+!
+! note: we use a preconditioner F_0 = 1, thus lambda_n = gamma_n in (6.322)
+!          and use gamma_n as the smoothed kernel (for bulk_c, bulk_betav,..).
+!
+!          however, one could see smoothing as preconditioner F_0, thus
+!          gamma_n would be un-smoothed kernel and lambda_n would be smoothed one...
+!          i'm not sure if this makes a difference.
+
+  ..
+~~~
+
+bad
+~~~fortran
+  subroutine get_cg_direction_tiso()
+
+! CG step
+
+  ..
+~~~
+
+Note that we haven't been very strict in adopting a doxygen-readable function declaration. It would be nice to have though.
+For example, you would do:
+~~~fortran
+!> Build the restriction matrix for the aggregation
+!! method.
+!! @param aggr information about the aggregates
+!! @todo Handle special case
+subroutine intrestbuild(A,aggr,Restrict,A_ghost)
+  implicit none
+  type(spmtx), intent(in) :: a !< our fine level matrix
+  type(aggrs), intent(in) :: aggr
+  type(spmtx), intent(out) :: restrict !< Our restriction matrix
+  !...
+end subroutine
+~~~
+
+
+**double-colons for parameter declarations:**
+
+good
+~~~fortran
+  integer :: i,j,k
+~~~
+
+bad
+~~~fortran
+  integer i,j,k
+~~~
+
+**use separators between subroutines:**
+
+good
+~~~fortran
+  ..
+  end subroutine
+
+!
+!----------------------------------------------------------
+!
+
+  subroutine get_color(icolor)
+  ..
+~~~
+
+bad
+~~~fortran
+  ..
+end subroutine
+
+subroutine get_color(icolor)
+  ..
+~~~
+
+
+
+MPI wrappers
+------------
+
+When programming new features or routines for SPECFEM3D or SPECFEM3D_GLOBE, if you need to use MPI, please do not call MPI directly but rather use the wrapper routines that you will find in file `src/shared/parallel.f90`.
+
 
 Please do NOT use MPI BARRIERS unless you know exactly what you are doing
 -------------------------------------------------------------------------
@@ -43,17 +227,13 @@ In the past we sometimes got deadlocking in the code because of MPI_BARRIERS tha
 
 Thus, please do not add MPI_BARRIERs unless you know exactly what you are doing (in 99% of the cases they are useless anyway).
 
-In particular, never put them in "if" statements.
+In particular, *never put them in "if" statements*.
+
 
 External tools and libraries
 ----------------------------
 
 Important note for all developers: we should never use Release Candidate (rc) versions of any external package used by the SPECFEM codes, only stable versions. For instance, regarding SCOTCH, please do not use e.g. `scotch_6.0.1rc2` but rather a stable version such as `scotch_5.1.12b`.
-
-MPI wrappers
-------------
-
-When programming new features or routines for SPECFEM3D or SPECFEM3D_GLOBE, if you need to use MPI, please do not call MPI directly but rather use the wrapper routines that you will find in file `src/shared/parallel.f90`.
 
 
 Unit testing and regression testing
@@ -67,5 +247,3 @@ Wiki usage
 The Wiki is meant to be used as a developer reference, not a replacement for the user manual. In general, the Wiki should only contain entries on software engineering and computer science aspects of SPECFEM development.
 
 Anyone with pull access to the central repository is allowed to make changes to the Wiki. Note that the Wiki is itself a Git repository that you can clone locally, modify with your favourite Markdown editor and push your changes to the remote server.
-
-
