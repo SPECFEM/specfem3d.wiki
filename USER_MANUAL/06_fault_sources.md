@@ -24,7 +24,7 @@ Mesh Generation with Split Nodes
 
 Faults need to be handled in a special way during mesh generation. A fault surface must lie at the interface between elements (the mesh must honor the fault surfaces). Moreover, a fault is made of two surfaces in contact. Each of these two surfaces needs a separate set of nodes. This approach is known as split nodes. Currently faults can only be run with `xdecompose_mesh` and `CUBIT`. `xmeshfem3D` is not yet ready to handle faults.
 
-To facilitate the mesh generation with split nodes in CUBIT, we need to separate the two fault surfaces by a small distance, effectively creating a tiny opening of the fault (Figure [fig:examples.splitnodes], [fig:examples.splitnodes-surfacetrace]). Note that only the interior of the fault must be opened, its edges must remain closed (except the edge on the free surface). The fault is automatically closed later by SPECFEM3D.
+To facilitate the mesh generation with split nodes in CUBIT, we need to separate the two fault surfaces by a small distance, effectively creating a tiny opening of the fault (Figure [fig:examples.splitnodes], [fig:examples.splitnodes-surfacetrace]). Note that the opening distance should not be too small especially in single precision simulations (For example, if your fault is at \(y=y_0\) plane, then the opening distance should be at least \(10^{-6}y_0\) since single precision can ensure precision within only 7 digits). Note that only the interior of the fault must be opened, its edges must remain closed (except the edge on the free surface). The fault is automatically closed later by SPECFEM3D.
 
 Here is an example CUBIT script to generate a mesh with split nodes for a buried vertical strike-slip fault:
 

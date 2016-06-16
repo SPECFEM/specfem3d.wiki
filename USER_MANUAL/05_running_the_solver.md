@@ -1,6 +1,7 @@
 **Table of Contents**
 
 -   [Running the Solver `xspecfem3D`](#running-the-solver-xspecfem3d)
+    -   [Note on the viscoelastic model used](#note-on-the-viscoelastic-model-used)
 
 Running the Solver `xspecfem3D`
 ===============================
@@ -53,7 +54,7 @@ The `CMTSOLUTION` file should be edited in the following way:
 
 -   Set the `time shift` parameter equal to \(0.0\) (the solver will not run otherwise.) The time shift parameter would simply apply an overall time shift to the synthetics, something that can be done in the post-processing (see Section [sec:Process-data-and-syn]).
 
--   For point-source simulations (see finite sources, page ) we recommend setting the source half-duration parameter `half duration` equal to zero, which corresponds to simulating a step source-time function, i.e., a moment-rate function that is a delta function. If `half duration` is not set to zero, the code will use a Gaussian (i.e., a signal with a shape similar to a ‘smoothed triangle’, as explained in Komatitsch and Tromp (2002) and shown in Fig [fig:gauss.vs.triangle]) source-time function with half-width `half duration`. We prefer to run the solver with `half duration` set to zero and convolve the resulting synthetic seismograms in post-processing after the run, because this way it is easy to use a variety of source-time functions (see Section [sec:Process-data-and-syn]). Komatitsch and Tromp (2002) determined that the noise generated in the simulation by using a step source time function may be safely filtered out afterward based upon a convolution with the desired source time function and/or low-pass filtering. Use the serial code `convolve_source_timefunction.f90` and the script `convolve_source_timefunction.csh` for this purpose, or alternatively use signal-processing software packages such as SAC . Type
+-   For point-source simulations (see finite sources, page ) we recommend setting the source half-duration parameter `half duration` equal to zero, which corresponds to simulating a step source-time function, i.e., a moment-rate function that is a delta function. If `half duration` is not set to zero, the code will use a Gaussian (i.e., a signal with a shape similar to a ‘smoothed triangle’, as explained in D. Komatitsch and Tromp (2002) and shown in Fig [fig:gauss.vs.triangle]) source-time function with half-width `half duration`. We prefer to run the solver with `half duration` set to zero and convolve the resulting synthetic seismograms in post-processing after the run, because this way it is easy to use a variety of source-time functions (see Section [sec:Process-data-and-syn]). D. Komatitsch and Tromp (2002) determined that the noise generated in the simulation by using a step source time function may be safely filtered out afterward based upon a convolution with the desired source time function and/or low-pass filtering. Use the serial code `convolve_source_timefunction.f90` and the script `convolve_source_timefunction.csh` for this purpose, or alternatively use signal-processing software packages such as SAC . Type
 
         make xconvolve_source_timefunction
 
@@ -97,6 +98,8 @@ Where necessary, set a `FORCESOLUTION` file in the same way you configure a `CMT
 
 <span>[fig:source<sub>t</sub>iming] </span>
 
+In addition to inbuild source time function, the solver can also use an external source time function defined by the user. This option can be activated by setting `EXTERNAL_SOURCE_FILE` to true in `Par_File` and by adding the name of the file containing the source time function at the end of `FORCESOLUTION` or `CMTSOLUTION` files. The source time function file must contain 2 columns with the current time and the amplitude of the soure function. The time step must be the same as used for the simulation. Note when the `EXTERNAL_SOURCE_FILE` is set to false then the line with the external source time function file must not appear in the files `FORCESOLUTION` and `CMTSOLUTION` otherwise the solver will exit with an error.
+
 The solver can calculate seismograms at any number of stations for basically the same numerical cost, so the user is encouraged to include as many stations as conceivably useful in the `STATIONS` file, which looks like this:
 
 ![Sample `STATIONS` file. Station latitude and longitude should be provided in geographical coordinates. The width of the station label should be no more than 32 characters (see `MAX_LENGTH_STATION_NAME` in the `constants.h` file), and the network label should be no more than 8 characters (see `MAX_LENGTH_NETWORK_NAME` in the `constants.h` file).<span data-label="fig:Sample-STATIONS-file."></span>](figures/STATIONS_basin_explained.jpg)
@@ -107,6 +110,36 @@ Each line represents one station in the following format:
     Station Network Latitude(degrees) Longitude(degrees) Elevation(m) burial(m)
 
 The solver `xspecfem3D` filters the list of stations in file `DATA/STATIONS` to exclude stations that are not located within the region given in the `Par_file` (between `LATITUDE_MIN` and `LATITUDE_MAX` and between `LONGITUDE_MIN` and `LONGITUDE_MAX`). The filtered file is called `DATA/STATIONS_FILTERED`.
+
+Elevation and burial are generally applicable to geographical regions. Burial is measured down from the top surface. For other problems in other fields (ultrasonic testing, medical imaging etc...), it may be confusing. We generally follow either of the following procedures for those kind of problems:
+
+Procedure 1:
+============
+
+- Always put the origin on the top of the model.
+
+- Let’s say you want to place two receivers at (x1,y1,z1) and (x2,y2,z2). Your STATIONS file should look like:
+
+BONE GR y1 x1 0.00 -z1
+BONE GR y2 x2 0.00 -z2
+
+Depending on the geometry of the models it may not work in some cases.
+
+Procedure 2: (less recommended)
+============
+
+- Open setup/constants.h.in file and change the line logical, parameter :: USE\_SOURCES\_RECEIVERS\_Z = .false.
+to
+logical, parameter :: USE\_SOURCES\_RECEIVERS\_Z = .true.
+configure the package and compile.
+
+- Let’s say you want to place two receivers at (x1,y1,z1) and (x2,y2,z2). Your STATIONS file should look like:
+BONE GR y1 x1 0.00 z1
+BONE GR y2 x2 0.00 z2
+The option set to .true. in 1 will discard the elevation and set burial as the \(z\) coordinate.
+Third column is Y and Fourth is X due to the latitude/longitude convention.
+You can replace the station name “BONE” with any word of length less than 32, and the network name “GR” with any word of length less than 8.
+You can always plot OUTPUT\_FILES/sr.vtk file in ParaView to check the source/receiver locations after your simulation.
 
 Solver output is provided in the `OUTPUT_FILES` directory in the `output_solver.txt` file. Output can be directed to the screen instead by uncommenting a line in `constants.h`:
 
@@ -134,10 +167,19 @@ For the same model, one can rerun the solver for different events by simply chan
 
 We have also added the ability to run several calculations (several earthquakes) in an embarrassingly-parallel fashion from within the same run; this can be useful when using a very large supercomputer to compute many earthquakes in a catalog, in which case it can be better from a batch job submission point of view to start fewer and much larger jobs, each of them computing several earthquakes in parallel. To turn that option on, set parameter `NUMBER_OF_SIMULTANEOUS_RUNS` to a value greater than 1 in file setup/constants.h.in before configuring and compiling the code. When that option is on, of course the number of processor cores used to start the code in the batch system must be a multiple of `NUMBER_OF_SIMULTANEOUS_RUNS`, all the individual runs must use the same number of processor cores, which as usual is `NPROC` in the input file `DATA/Par_file`, and thus the total number of processor cores to request from the batch system should be `NUMBER_OF_SIMULTANEOUS_RUNS \times NPROC`. All the runs to perform must be placed in directories called `run0001`, `run0002`, `run0003` and so on (with exactly four digits) and you must create a link from the root directory of the code to the first copy of the executable programs by typing `ln -s run0001/bin bin`.
 
+Note on the viscoelastic model used
+-----------------------------------
+
+The model used is a constant \(Q\), thus with no dependence on frequency (\(Q(f)\) = constant). See e.g. Blanc et al. (2016).
+
+However in practice for technical reasons it is approximated based on the sum of different Generalized Zener body mechanisms and thus the code outputs the band in which the approximation is very good, outside of that range it can be less accurate. The logarithmic center of that frequency band is the `ATTENUATION_f0` parameter defined (in Hz) in input file `DATA/Par_file`.
+
 References
 ----------
 
 Aki, K., and P. G. Richards. 1980. *Quantitative Seismology, Theory and Methods*. San Francisco, USA: W. H. Freeman.
+
+Blanc, Émilie, Dimitri Komatitsch, Emmanuel Chaljub, Bruno Lombard, and Zhinan Xie. 2016. “Highly Accurate Stability-Preserving Optimization of the Zener Viscoelastic Model, with Application to Wave Propagation in the Presence of Strong Attenuation.” *Geophys. J. Int.* 205 (1): 427–39. doi:[10.1093/gji/ggw024](http://dx.doi.org/10.1093/gji/ggw024).
 
 Dahlen, F. A., and J. Tromp. 1998. *Theoretical Global Seismology*. Princeton, New-Jersey, USA: Princeton University Press.
 

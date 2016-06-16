@@ -57,16 +57,40 @@ Creates a single block model whose material properties will have to be read in f
 
 In each example subdirectory you will find a `README` file, which explains in a step-by-step tutorial the workflow for the example. Please feel free to contribute your own example to this package by contacting the CIG Computational Seismology Mailing List .
 
-In some cases, to re-create the meshes for the examples given, just type “claro ./create\_mesh.py” or similar from the command line (“claro” is the command to run CUBIT from the command line).
+In some cases, to re-create the meshes for the examples given, just type
 
-IMPORTANT note: in order to correctly set up GEOCUBIT and run the examples, please read the file called “EXAMPLES/README”; in particular, please make sure you correctly set up the Python paths as indicated in that file.
+    claro ./create_mesh.py
+
+or similar from the command line (`claro` is the command to run CUBIT from the command line).
+
+<span>*IMPORTANT:*</span> In order to correctly set up GEOCUBIT and run the examples, please read the file called `EXAMPLES/README`; in particular, please make sure you correctly set up the Python paths as indicated in that file.
+
+Concerning the script `create_mesh.py`, you may find the option `use_explicit` which chooses how to assign the material properties for the volume (or domain):
+
+-   one way is to explicitly assign block attributes to the block of the corresponding volume, by commands like:
+
+        cubit.cmd('block '+str(id_block)+' attribute index 2 2800') # vp
+
+    This is done when using `use_explicit = 1` in the script. The final command:
+
+        cubit2specfem3d.export2SPECFEM3D('MESH/')
+
+    will then create the corresponding `MESH/nummaterial_velocity_file` for all such defined block volumes/domains.
+
+-   the other option with `use_explicit = 0` is to let GEOCUBIT deal with a dummy entry and then overwrite the `nummaterial_velocity_file` at the end with a corresponding command section:
+
+        f = open(nummaterial_velocity_file,'w')
+
+    This second way is chosen by default because GEOCUBIT can handle partitions for several processes and glues everything together automatically. Thus, it adds some more sophistication when the model gets more complicated than just this single volume example.
+
+You will find out by experimenting what is easier for your case.
 
 ### Exporting the Mesh with `run_cubit2specfem3d.py` 
 
 Once the geometric model volumes in CUBIT are meshed, you prepare the model for exportation with the definition of material blocks and boundary surfaces. Thus, prior to exporting the mesh, you need to define blocks specifying the materials and absorbing boundaries in CUBIT. This process could be done automatically using the script `run_cubit2specfem3d.py` if the mesh meets some conditions or manually, following the block convention:
 
 <span>material\_name</span>  
-Each material should have a specific block defined by a unique name. The name convention of the material is to start with either ’elastic’ or ’acoustic’. It must be then followed by a unique identifier, e.g. ’elastic 1’, ’elastic 2’, etc. The additional attributes to the block define the material description.
+Each material should have a specific block defined by a unique name. The name convention of the material is to start with either **’elastic’** or **’acoustic’**. It must be then followed by a unique identifier, e.g. **’elastic 1’**, **’elastic 2’**, etc. The additional attributes to the block define the material description.
 
 For an elastic material:
 
@@ -150,9 +174,11 @@ After the block definitions are done, you export the mesh using the script `cubi
 
 Note that it does not matter whether an element belongs to a Xmin or to a Xmax CPML, the flag is the same in both cases; the same is true for Ymin and Ymax, and also Zmin and Zmax.
 
-When you have an existing CUBIT (or similar) mesh stored in SPECFEM3D format, i.e., if you have existing nodes\_coords\_file and mesh\_file files but do not know how to assign CPML flags to them, we have created a small serial Fortran program that will do that automatically for you, i.e., which will create the absorbing\_cpml\_file for you. That program is utils/CPML/convert\_external\_layers\_of\_a\_given\_mesh\_to\_CPML\_layers.f90, and a small Makefile is provided in that directory (utils/CPML).
+When you have an existing CUBIT (or similar) mesh stored in SPECFEM3D format, i.e., if you have existing `nodes_coords_file` and `mesh_file` files but do not know how to assign CPML flags to them, we have created a small serial Fortran program that will do that automatically for you, i.e., which will create the `absorbing_cpml_file` for you. That program is:
+`utils/CPML/convert_external_layers_of_a_given_mesh_to_CPML_layers.f90`,
+and a small Makefile is provided in that directory (utils/CPML).
 
-IMPORTANT: it is your responsibility to make sure that in the input CUBIT (or similar) mesh that this code will read in SPECFEM3D format from files nodes\_coords\_file and mesh\_file you have created layers of elements that constitute a layer of constant thickness aligned with the coordinate grid axes (X, Y and/or Z), so that this code can assign CPML flags to them. This code does NOT check that (because it cannot, in any easy way). The mesh inside these CPML layers does not need to be structured nor regular, any non-structured mesh is fine as long as it has flat PML inner and outer faces, parallel to the axes, and thus of a constant thickness. The thickness can be different for the X, Y and Z sides. But for X it must not vary, for Y it must not vary, and for Z it must not vary. If you do not know the exact thickness, you can use a slightly LARGER value in this code (say 2% to 5% more) and this code will fix that and will adjust it; never use a SMALLER value otherwise this code will miss some CPML elements.
+IMPORTANT: it is your responsibility to make sure that in the input CUBIT (or similar) mesh that this code will read in SPECFEM3D format from files `nodes_coords_file` and `mesh_file` you have created layers of elements that constitute a layer of constant thickness aligned with the coordinate grid axes (X, Y and/or Z), so that this code can assign CPML flags to them. This code does NOT check that (because it cannot, in any easy way). The mesh inside these CPML layers does not need to be structured nor regular, any non-structured mesh is fine as long as it has flat PML inner and outer faces, parallel to the axes, and thus of a constant thickness. The thickness can be different for the X, Y and Z sides. But for X it must not vary, for Y it must not vary, and for Z it must not vary. If you do not know the exact thickness, you can use a slightly LARGER value in this code (say 2% to 5% more) and this code will fix that and will adjust it; never use a SMALLER value otherwise this code will miss some CPML elements.
 
 Note: in a future release we will remove the constraint of having CPML layers aligned with the coordinate axes; we will allow for meshes that are titled by any constant angle in the horizontal plane. However this is not implemented yet.
 

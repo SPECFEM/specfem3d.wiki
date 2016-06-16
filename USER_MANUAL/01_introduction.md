@@ -17,7 +17,7 @@ For a detailed introduction to the SEM as applied to regional seismic wave propa
 
 Effects due to lateral variations in compressional-wave speed, shear-wave speed, density, a 3D crustal model, topography and bathymetry are included. The package can accommodate full 21-parameter anisotropy (see Chen and Tromp (2007)) as well as lateral variations in attenuation (Savage, Komatitsch, and Tromp 2010). Adjoint capabilities and finite-frequency kernel simulations are included (Tromp, Komatitsch, and Liu 2008; Peter et al. 2011; Liu and Tromp 2006; Fichtner et al. 2009; Virieux and Operto 2009).
 
-The SEM was originally developed in computational fluid dynamics (Patera 1984; Maday and Patera 1989) and has been successfully adapted to address problems in seismic wave propagation. Early seismic wave propagation applications of the SEM, utilizing Legendre basis functions and a perfectly diagonal mass matrix, include Cohen, Joly, and Tordjman (1993), Komatitsch (1997), Faccioli et al. (1997), Casadei and Gabellini (1997), Komatitsch and Vilotte (1998) and Komatitsch and Tromp (1999), whereas applications involving Chebyshev basis functions and a non-diagonal mass matrix include Seriani and Priolo (1994), Priolo, Carcione, and Seriani (1994) and Seriani, Priolo, and Pregarz (1995).
+The SEM was originally developed in computational fluid dynamics (Patera 1984; Maday and Patera 1989) and has been successfully adapted to address problems in seismic wave propagation. Early seismic wave propagation applications of the SEM, utilizing Legendre basis functions and a perfectly diagonal mass matrix, include Cohen, Joly, and Tordjman (1993), Komatitsch (1997), Faccioli et al. (1997), Casadei and Gabellini (1997), Komatitsch and Vilotte (1998) and Komatitsch and Tromp (1999), whereas applications involving Chebyshev basis functions and a non-diagonal mass matrix include Seriani and Priolo (1994), Priolo, Carcione, and Seriani (1994) and Seriani, Priolo, and Pregarz (1995). In the Legendre version that we use in SPECFEM the mass matrix is purposely slightly inexact but diagonal (but can be made exact if needed, see Teukolsky (2015)), while in the Chebyshev version it is exact but non diagonal.
 
 All SPECFEM3D software is written in Fortran2003 with full portability in mind, and conforms strictly to the Fortran2003 standard. It uses no obsolete or obsolescent features of Fortran. The package uses parallel programming based upon the Message Passing Interface (MPI) (Gropp, Lusk, and Skjellum 1994; Pacheco 1997).
 
@@ -43,6 +43,26 @@ Forward and adjoint simulations are described in detail in Tromp, Komatitsch, an
 Computing on GPU graphics cards for acoustic or seismic wave propagation applications is described in detail in Komatitsch (2011; Michéa and Komatitsch 2010; Komatitsch, Michéa, and Erlebacher 2009; Komatitsch et al. 2010).
 
 If you use this new version, which has non blocking MPI for much better performance for medium or large runs, please cite at least one of these six articles, in which results of non blocking MPI runs are presented: Peter et al. (2011; Komatitsch et al. 2010; Komatitsch, Vinnik, and Chevrot 2010; Komatitsch 2011; Carrington et al. 2008; Martin et al. 2008).
+
+If you use the C-PML absorbing layer capabilities of the code, please cite at least one article written by the developers of the package, for instance:
+
+-   Xie et al. (2014),
+
+-   Xie et al. (2016).
+
+If you use the attenuation (anelastic/viscoelastic) capabilities of the code, please cite at least one article written by the developers of the package, for instance:
+
+-   Blanc et al. (2016).
+
+If you use the kernel capabilities of the code, please cite at least one article written by the developers of the package, for instance:
+
+-   Tromp, Komatitsch, and Liu (2008),
+
+-   Peter et al. (2011),
+
+-   Liu and Tromp (2006),
+
+-   Morency, Luo, and Tromp (2009).
 
 If you work on geophysical applications, you may be interested in citing some of these application articles as well, among others:
 
@@ -88,6 +108,8 @@ Bernacki, Marc, Stéphane Lanteri, and Serge Piperno. 2006. “Time-Domain Paral
 
 Bernardi, C., Y. Maday, and A. T. Patera. 1994. “A New Nonconforming Approach to Domain Decomposition: The Mortar Element Method.” In *Nonlinear Partial Differential Equations and Their Applications*, edited by H. Brezis and J. L. Lions, 13–51. Séminaires Du Collège de France. Paris: Pitman.
 
+Blanc, Émilie, Dimitri Komatitsch, Emmanuel Chaljub, Bruno Lombard, and Zhinan Xie. 2016. “Highly Accurate Stability-Preserving Optimization of the Zener Viscoelastic Model, with Application to Wave Propagation in the Presence of Strong Attenuation.” *Geophys. J. Int.* 205 (1): 427–39. doi:[10.1093/gji/ggw024](http://dx.doi.org/10.1093/gji/ggw024).
+
 Bourdel, Françoise, Pierre-Alain Mazet, and Philippe Helluy. 1991. “Resolution of the Non-Stationary or Harmonic Maxwell Equations by a Discontinuous Finite Element Method: Application to an E.M.I. (Electromagnetic Impulse) Case.” In *Proceedings of the 10th International Conference on Computing Methods in Applied Sciences and Engineering*, 405–22. Commack, NY, USA: Nova Science Publishers, Inc.
 
 Carrington, Laura, Dimitri Komatitsch, Michael Laurenzano, Mustafa Tikir, David Michéa, Nicolas <span>Le Goff</span>, Allan Snavely, and Jeroen Tromp. 2008. “High-Frequency Simulations of Global Seismic Wave Propagation Using SPECFEM3D\_GLOBE on 62 Thousand Processor Cores.” In *Proceedings of the SC’08 ACM/IEEE Conference on Supercomputing*, 60:1–60:11. Austin, Texas, USA: IEEE Press. doi:[10.1145/1413370.1413432](http://dx.doi.org/10.1145/1413370.1413432).
@@ -104,7 +126,7 @@ Chen, Min, and Jeroen Tromp. 2007. “Theoretical and Numerical Investigations o
 
 Chevrot, S., N. Favier, and D. Komatitsch. 2004. “Shear Wave Splitting in Three-Dimensional Anisotropic Media.” *Geophys. J. Int.* 159 (2): 711–20. doi:[10.1111/j.1365-246X.2004.02432.x](http://dx.doi.org/10.1111/j.1365-246X.2004.02432.x).
 
-Cockburn, Bernardo, George E. Karniadakis, and Chi-Wang Shu. 2000. *Discontinuous Galerkin Methods: Theory, Computation and Applications*. Heidelberg, Germany: Springer Verlag.
+Cockburn, Bernardo, George E. Karniadakis, and Chi-Wang Shu. 2000. *Discontinuous Galerkin Methods: Theory, Computation and Applications*. Heidelberg, Germany: Springer-Verlag.
 
 Cohen, G., P. Joly, and N. Tordjman. 1993. “Construction and Analysis of Higher-Order Finite Elements with Mass Lumping for the Wave Equation.” In *Proceedings of the Second International Conference on Mathematical and Numerical Aspects of Wave Propagation*, edited by R. Kleinman, 152–60. SIAM, Philadelphia, Pennsylvania, USA.
 
@@ -224,6 +246,8 @@ Michéa, David, and Dimitri Komatitsch. 2010. “Accelerating a 3D Finite-Differ
 
 Monk, Peter, and Gerard R. Richter. 2005. “A Discontinuous Galerkin Method for Linear Symmetric Hyperbolic Systems in Inhomogeneous Media.” *Journal of Scientific Computing* 22-23 (1-3): 443–77. doi:[10.1007/s10915-004-4132-5](http://dx.doi.org/10.1007/s10915-004-4132-5).
 
+Morency, C., Y. Luo, and J. Tromp. 2009. “Finite-Frequency Kernels for Wave Propagation in Porous Media Based Upon Adjoint Methods.” *Geophys. J. Int.* 179: 1148–68. doi:[10.1111/j.1365-246X.2009.04332](http://dx.doi.org/10.1111/j.1365-246X.2009.04332).
+
 Oliveira, S. P., and G. Seriani. 2011. “Effect of Element Distortion on the Numerical Dispersion of Spectral-Element Methods.” *Communications in Computational Physics* 9 (4): 937–58.
 
 Pacheco, P. S. 1997. *Parallel Programming with MPI*. San Francisco, USA: Morgan Kaufmann Press.
@@ -260,6 +284,8 @@ Tago, J., V. M. Cruz-Atienza, V. Étienne, J. Virieux, M. Benjemaa, and F. J. S�
 
 Taylor, M. A., and B. A. Wingate. 2000. “A Generalized Diagonal Mass Matrix Spectral Element Method for Non-Quadrilateral Elements.” *Appl. Num. Math.* 33: 259–65.
 
+Teukolsky, Saul A. 2015. “Short Note on the Mass Matrix for Gauss-Lobatto Grid Points.” *J. Comput. Phys.* 283: 408–13. doi:[10.1016/j.jcp.2014.12.012](http://dx.doi.org/10.1016/j.jcp.2014.12.012).
+
 Tromp, J., and D. Komatitsch. 2000. “Spectral-Element Simulations of Wave Propagation in a Laterally Homogeneous Earth Model.” In *Problems in Geophysics for the New Millennium*, edited by E. Boschi, G. Ekström, and A. Morelli, 351–72. Roma, Italy: INGV.
 
 Tromp, Jeroen, Dimitri Komatitsch, and Qinya Liu. 2008. “Spectral-Element and Adjoint Methods in Seismology.” *Communications in Computational Physics* 3 (1): 1–32.
@@ -279,6 +305,10 @@ Wijk, Kasper van, Dimitri Komatitsch, John A. Scales, and Jeroen Tromp. 2004. �
 Wilcox, Lucas C., Georg Stadler, Carsten Burstedde, and Omar Ghattas. 2010. “A High-Order Discontinuous Galerkin Method for Wave Propagation Through Coupled Elastic-Acoustic Media.” *J. Comput. Phys.* 229 (24): 9373–96. doi:[10.1016/j.jcp.2010.09.008](http://dx.doi.org/10.1016/j.jcp.2010.09.008).
 
 Wingate, B. A., and J. P. Boyd. 1996. “Spectral Element Methods on Triangles for Geophysical Fluid Dynamics Problems.” In *Proceedings of the Third International Conference on Spectral and High-Order Methods*, edited by A. V. Ilin and L. R. Scott, 305–14. Houston, Texas: Houston J. Mathematics.
+
+Xie, Zhinan, Dimitri Komatitsch, Roland Martin, and René Matzen. 2014. “Improved Forward Wave Propagation and Adjoint-Based Sensitivity Kernel Calculations Using a Numerically Stable Finite-Element PML.” *Geophys. J. Int.* 198 (3): 1714–47. doi:[10.1093/gji/ggu219](http://dx.doi.org/10.1093/gji/ggu219).
+
+Xie, Zhinan, René Matzen, Paul Cristini, Dimitri Komatitsch, and Roland Martin. 2016. “A Perfectly Matched Layer for Fluid-Solid Problems: Application to Ocean-Acoustics Simulations with Solid Ocean Bottoms.” *J. Acoust. Soc. Am.*
 
 Zhu, L., and H. Kanamori. 2000. “Moho Depth Variation in Southern California from Teleseismic Receiver Functions.” *J. Geophys. Res.* 105: 2969–80.
 

@@ -22,7 +22,7 @@ One of the fundamental reasons for computing sensitivity kernels (Section [sec:A
 
 As explained for instance in Monteiller et al. (2015), full waveform inversion means that one considers the observed seismograms (possibly filtered) as the basic observables that one wants to fit. One thus searches for the model that minimizes the mean squared difference between observed and synthetic seismograms. In other words, the goal is to find a structural model that can explain a larger portion of seismological records, and not simply the phase of a few seismic arrivals.
 
-Whatever misfit function you use for the tomographic inversion (you can find several examples in J. Tromp, Komatitsch, and Liu (2008) and J. Tromp, Tape, and Liu (2005)), you will weight the sensitivity kernels with measurements. Furthermore, you will use as many measurements (stations, components, time windows) as possible per event; hence, we call these composite kernels “event kernels”, which are volumetric fields representing the gradient of the misfit function with respect to one of the variables (\(V_{{\rm s}}\)). The basic features of an adjoint-based tomographic inversion were illustrated in J. Tromp, Komatitsch, and Liu (2008) and Tape, Liu, and Tromp (2007) using a conjugate-gradient algorithm. Other, more powerful techniques such as the Limited-Memory Broyden-Fletcher-Goldfarb-Shanno (L-BFGS) method can now be used, as illustrated for instance in Monteiller et al. (2015).
+Whatever misfit function you use for the tomographic inversion (you can find several examples in J. Tromp, Komatitsch, and Liu (2008) and J. Tromp, Tape, and Liu (2005)), you will weigh the sensitivity kernels with measurements. Furthermore, you will use as many measurements (stations, components, time windows) as possible per event; hence, we call these composite kernels “event kernels”, which are volumetric fields representing the gradient of the misfit function with respect to one of the variables (\(V_{{\rm s}}\)). The basic features of an adjoint-based tomographic inversion were illustrated in J. Tromp, Komatitsch, and Liu (2008) and Tape, Liu, and Tromp (2007) using a conjugate-gradient algorithm. Other, more powerful techniques such as the Limited-Memory Broyden-Fletcher-Goldfarb-Shanno (L-BFGS) method can now be used, as illustrated for instance in Monteiller et al. (2015).
 
 ### Principle
 
@@ -335,7 +335,7 @@ Note that additional post-processing and model update tools are provided for the
 OLD VERSION OF THE SECTION, WILL SOON BE IMPROVED AND ENRICHED
 --------------------------------------------------------------
 
-There are dozens of versions of gradient-based inversion algorithms that could alternatively be used. The tomographic inversion of Tape et al. (2009; Tape et al. 2010) used SPECFEM3D\_Cartesian as well as several additional components which are also stored on the CIG svn server, described next.
+There are many other versions of gradient-based inversion algorithms that could alternatively be used (see e.g. Virieux and Operto (2009; Monteiller et al. 2015) for a list). The tomographic inversion of Tape et al. (2009; Tape et al. 2010) used SPECFEM3D\_Cartesian as well as several additional components which are also stored on the CIG svn server, described next.
 
 The directory containing external utilities for tomographic inversion using SPECFEM3D Cartesian (or other packages that evaluate misfit functions and gradients) is in directory `utils/ADJOINT_TOMOGRAPHY_TOOLS/`:
 
@@ -358,7 +358,7 @@ Bamberger, A., G. Chavent, and P. Lailly. 1977. “Une Application de La Théori
 
 Bamberger, A., G. Chavent, Ch. Hemons, and P. Lailly. 1982. “Inversion of Normal Incidence Seismograms.” *Geophysics* 47 (5): 757–70.
 
-Brossier, Romain, Stéphane Operto, and Jean Virieux. 2010. “Which Data Residual Norm for Robust Elastic Frequency-Domain Full Waveform Inversion?” *Geophysics* 75 (3): R37–46. doi:[10.1190/1.3379323](http://dx.doi.org/10.1190/1.3379323).
+Brossier, R., S. Operto, and J. Virieux. 2010. “Which Data Residual Norm for Robust Elastic Frequency-Domain Full Waveform Inversion?” *Geophysics* 75 (3): R37–46.
 
 Bube, Kenneth P., and Robert T. Langan. 1997. “Hybrid \(L_1/L_2\) Minimization with Applications to Tomography.” *Geophysics* 62 (4): 1183–95. doi:[10.1190/1.1444219](http://dx.doi.org/10.1190/1.1444219).
 
@@ -368,7 +368,7 @@ Crase, E., A. Pica, M. Noble, J. McDonald, and A. Tarantola. 1990. “Robust Ela
 
 Cyr, E. C., J. N. Shadid, and T. Wildey. 2015. “Towards Efficient Backward-in-Time Adjoint Computations Using Data Compression Techniques.” *Comput. Methods Appl. Mech. Eng.* 288: 24–44. doi:[10.1016/j.cma.2014.12.001](http://dx.doi.org/10.1016/j.cma.2014.12.001).
 
-Fichtner, A., H.-P. Bunge, and H. Igel. 2006. “The Adjoint Method in Seismology: I. Theory.” *Phys. Earth Planet. Inter.* 157 (1-2): 86–104. doi:[http://dx.doi.org/10.1016/j.pepi.2006.03.016](http://dx.doi.org/http://dx.doi.org/10.1016/j.pepi.2006.03.016).
+Fichtner, A., H.-P. Bunge, and H. Igel. 2006. “The Adjoint Method in Seismology: I. Theory.” *Phys. Earth Planet. Inter.* 157 (1-2): 86–104. doi:[10.1016/j.pepi.2006.03.016](http://dx.doi.org/10.1016/j.pepi.2006.03.016).
 
 Fichtner, A., B. L. N. Kennett, H. Igel, and H. P. Bunge. 2009. “Full Seismic Waveform Tomography for Upper-Mantle Structure in the Australasian Region Using Adjoint Methods.” *Geophys. J. Int.* 179 (3): 1703–25.
 
@@ -401,6 +401,8 @@ Tarantola, A. 1984. “Inversion of Seismic Reflection Data in the Acoustic Appr
 Tromp, Jeroen, Dimitri Komatitsch, and Qinya Liu. 2008. “Spectral-Element and Adjoint Methods in Seismology.” *Communications in Computational Physics* 3 (1): 1–32.
 
 Tromp, Jeroen, Carl Tape, and Qinya Liu. 2005. “Seismic Tomography, Adjoint Methods, Time Reversal and Banana-Doughnut Kernels.” *Geophys. J. Int.* 160 (1): 195–216. doi:[10.1111/j.1365-246X.2004.02453.x](http://dx.doi.org/10.1111/j.1365-246X.2004.02453.x).
+
+Virieux, J., and S. Operto. 2009. “An Overview of Full-Waveform Inversion in Exploration Geophysics.” *Geophysics* 74 (6): WCC1–C26. doi:[10.1190/1.3238367](http://dx.doi.org/10.1190/1.3238367).
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
