@@ -120,6 +120,9 @@ Set to `.true.` to turn on Clayton-Enquist absorbing boundary conditions (see Ko
 <span>`STACEY_INSTEAD_OF_FREE_SURFACE`</span>  
 Set to `.true.` to turn on absorbing boundary conditions on the top surface which by default constitutes a free surface of the model.
 
+<span>`BOTTOM_FREE_SURFACE`</span>  
+When STACEY\_ABSORBING\_CONDITIONS is set to .true. : absorbing conditions are defined in xmin, xmax, ymin, ymax and zmin this option BOTTOM\_FREE\_SURFACE can be set to .true. to make zmin free surface instead of absorbing condition.
+
 <span>`CREATE_SHAKEMAP`</span>  
 Set this flag to `.true.` to create a ShakeMap, i.e., a peak ground velocity map of the maximum absolute value of the two horizontal components of the velocity vector.
 
@@ -240,7 +243,7 @@ Using an external mesh (for instance coming from CUBIT/TRELIS), poroelastic mate
 
 If you use PML, the mesh elements that belong to the PML layers can be acoustic or elastic, but not viscoelastic nor poroelastic. Then, when defining your model, you should define these absorbing elements as either acoustic or elastic. In you forget to do that, the code will fix the problem by automatically converting the viscoelastic or poroelastic PML elements to elastic. This means that strictly speaking the PML layer will not be perfectly matched any more, since the physical model will change from viscoelastic or poroelastic to elastic at the entrance of the PML, but in practice this is sufficient and produces only tiny / negligible spurious reflections.
 
-If you use PML and an external mesh (created using an external meshing tool such as CUBIT/TRELIS or similar), try to have elements inside the PML as regular as possible, i.e. ideally non-deformed cubes obtained by ‘extrusion’ of regular surface mesh elements meshing the outer edges of the computational domain without PML; by doing so, the PMLs obtained will be far more stable in time (PML being weakly unstable from a mathematical point of view, very deformed mesh elements inside the PMLs can trigger instabilities much more quickly).
+If you use PML and an external mesh (created using an external meshing tool such as CUBIT/TRELIS or similar), try to have elements inside the PML as regular as possible, i.e. ideally non-deformed cubes obtained by ‘extrusion’ of regular surface mesh elements meshing the outer edges of the computational domain without PML; by doing so, the PMLs obtained will be far more stable in time (PML being weakly unstable from a mathematical point of view, very deformed mesh elements inside the PMLs can trigger instabilities much more quickly). . To stabilize PMLs it also helps to add a transition layer of geometrically-regular non-PML elements, in which attenuation is also turned off (i.e. \(Q_\kappa = Q_\mu = 9999\) in that layer), as in the red layer of Figure [fig:mesh<sub>e</sub>xtrusion]. Our tools in directory utils/CPML implement that transition layer automatically.
 
 If you use PML and an external tomographic velocity and density model, you should be careful because mathematically a PML cannot handle heterogeneities along the normal to the PML edge inside the PML layer. This comes from the fact that the damping profile that is defined assumes a constant velocity and density model along the normal direction.
 
@@ -249,6 +252,9 @@ Thus, you need to modify your velocity and density model in order for it to be 1
 This applies to the bottom layer as well; there you should make sure that your model is 1D and thus constant along the vertical direction.
 
 To summarize, only use a 3D velocity and density model inside the physical region, and in all the PML layers extend it by continuity from its values along the inner PML edge.
+
+![Mesh extrusion for PML (green elements) and a non-PML stabilization layer (red elements).<span data-label="fig:meshextrusion"></span>](figures/how_to_use_a_transition_mesh_layer_to_stabilize_PML.png)
+<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Mesh extrusion for PML (green elements) and a non-PML stabilization layer (red elements).<span data-label="fig:meshextrusion"></span></span></div>
 
 ![How to modify your external 3D velocity and density model in order to use PML. Such a modification is not needed when using Stacey absorbing boundary conditions (but such conditions are significantly less efficient).<span data-label="fig:modifyexternalvelocitymodeltousePML"></span>](figures/how_to_use_PML_when_a_tomographic_velocity_model_is_used.png)
 <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: How to modify your external 3D velocity and density model in order to use PML. Such a modification is not needed when using Stacey absorbing boundary conditions (but such conditions are significantly less efficient).<span data-label="fig:modifyexternalvelocitymodeltousePML"></span></span></div>
