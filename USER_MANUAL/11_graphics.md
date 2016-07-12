@@ -3,7 +3,7 @@
 -   [Graphics](#graphics)
     -   [Meshes](#meshes)
     -   [Movies](#movies)
-        -   [Movie Surface](#movie-surface)
+        -   [Movie Surface and Shakemaps](#movie-surface-and-shakemaps)
         -   [Movie Volume](#movie-volume)
     -   [Finite-Frequency Kernels](#finite-frequency-kernels)
 
@@ -29,11 +29,21 @@ To make a surface or volume movie of the simulation, set parameters `MOVIE_SURFA
 
 **NOTE:** If `HDUR_MOVIE` is set to 0.0, the code will select the appropriate value of 1.1 \(\times\) smallest period. As usual, for a point source one can set `half duration` in the `CMTSOLUTION` file to be 0.0 and `HDUR_MOVIE` = 0.0 in the `Par_file` to get the highest frequencies resolved by the simulation, but for a finite source one would keep all the `half durations` as prescribed by the finite source model and set `HDUR_MOVIE` = 0.0.
 
-### Movie Surface
+### Movie Surface and Shakemaps
 
-When running `xspecfem3D` with the `MOVIE_SURFACE` flag turned on, the code outputs `moviedata??????` files in the `OUTPUT_FILES` directory. There are several flags in the main parameter file `Par_file` that control the output of these movie data files (see section [cha:Main-Parameter] for details): `NTSTEP_BETWEEN_FRAMES` to set the timesteps between frames, `SAVE_DISPLACEMENT` to save displacement instead of velocity, `USE_HIGHRES_FOR_MOVIES` to save values at all GLL point instead of element edges. In order to output additionally shakemaps, you would set the parameter `CREATE_SHAKEMAP` to `.true.`.
+When running `xspecfem3D` with the `MOVIE_SURFACE` flag turned on, the code outputs `moviedata??????` files in the `OUTPUT_FILES` directory. There are several flags in the main parameter file `Par_file` that control the output of these movie data files, please see section [cha:Main-Parameter] for more details. Especially, the following parameters affect the output:
 
-The files are in a fairly complicated binary format, but there is a program provided to convert the output into more user friendly formats:
+-   `SAVE_DISPLACEMENT`: to save displacement instead of velocity,
+
+-   `NTSTEP_BETWEEN_FRAMES`: to set the timesteps between frames,
+
+-   `USE_HIGHRES_FOR_MOVIES`: to save values at all GLL point instead of element edges.
+
+You can also output shakemaps independant of the `MOVIE_SURFACE` flag. Shakemaps show the peak-ground values of the simulation. For creating shakemaps (at the end of the simulation), you would set the parameter `CREATE_SHAKEMAP` to `.true.`. For shakemaps, both the parameters `MOVIE_TYPE` and `USE_HIGHRES_FOR_MOVIES` affect the output. The following setting has an additional affect:
+
+-   `MOVIE_TYPE`: if set to \(1\), the horizontal peak-ground values of displacement/velocity/acceleration are output. if set to \(2\), the maximum length of the particle displacement/velocity/acceleration vector is output. Please be aware that these peak-ground values can differ from each other.
+
+The movie and shakemap output files are in a custom binary format, but there is a program provided to convert the output into more user friendly formats:
 
 <span>`xcreate_movie_shakemap_AVS_DX_GMT`</span>  
 From `create_movie_shakemap_AVS_DX_GMT.f90`, it outputs data in ASCII, OpenDX, or AVS format (also readable in ParaView). Before compiling the code, make sure you have the file `surface_from_mesher.h` in the `OUTPUT_FILES/` directory. This file will be created by the solver run. Then type
