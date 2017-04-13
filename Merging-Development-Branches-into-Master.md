@@ -62,7 +62,7 @@ In the following, you will checkout the new remote branch in your existing user 
 
 ## Merging release candidate into `master`
 
-This explains how to merge a branch `devel_7.0.0.RC` into the branch `master` of the repository `specfem3d_globe`. **This is an operation that only the codes maintainers can perform.**
+This explains how to merge a branch `devel_7.0.0.RC` into the branch `master` of the repository `specfem3d_globe`. **This is an operation that only the code maintainers can perform.**
 
 1. Build a local clone of the repo
 
