@@ -32,7 +32,7 @@ You need to have a version of Git greater or equal to 1.8, thus type:
 
 and **if the version number displayed is 1.8 or greater everything is OK** and you can skip the rest of this paragraph.
 
-On relatively recent machines that should always be the case; otherwise if not you need to install a more recent version by doing this: first you will need the following packages to be installed (that is optional on some systems because they might already be installed, they are fairly common; if so, the commands below are safe to type anyway and will just tell you that the packages are already installed on your system):
+**On relatively recent machines that should always be the case**; otherwise if not you need to install a more recent version by doing this: first you will need the following packages to be installed (that is optional on some systems because they might already be installed, they are fairly common; if so, the commands below are safe to type anyway and will just tell you that the packages are already installed on your system):
 
 `sudo yum install curl-devel expat-devel gettext-devel openssl-devel zlib-devel`
 
@@ -118,7 +118,7 @@ One-time configuration for each repository
 
         $ config_repo your_github_name
 
--   create a fork (a copy of the repository on your GitHub account) (do this only once, i.e. if you are using several computers, each with a copy of the code, then run "git fork" on the first machine only, no need to do it when you create copies on the other machines later)
+-   create or update a fork, that is, a copy of the repository on your GitHub account. If you are using several computers (a desktop, your laptop etc.), each with a copy of the code, you need to type this on each machine; the first one will create a copy on GitHub, and all the others on other machines will make your local version aware of the existing copy on GitHub
 
         $ git fork
 
