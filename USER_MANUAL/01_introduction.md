@@ -12,17 +12,17 @@ Introduction
 *SECOND ANNOUNCEMENT: SPECFEM3D can now perform coupling with an external code (DSM, AxiSEM or FK) based on a database of displacement vectors and traction vectors on the outer edges of the mesh created once and for all (see Monteiller et al. (2013; Monteiller et al. 2015; Wang et al. 2016; Tong, Chen, et al. 2014; Tong, Komatitsch, et al. 2014), and if you use that feature of the code please cite at least one of these papers).*
 To use coupling with FK, just use the set of parameters that is in the DATA/Par\_file input file of the code:
 
-    #----------------------------------------------------------- 
-    # 
-    # Coupling with an injection technique (DSM, AxiSEM, or FK) 
-    # 
-    #----------------------------------------------------------- 
-    COUPLE_WITH_INJECTION_TECHNIQUE = .false. 
-    INJECTION_TECHNIQUE_TYPE        = 3       # 1 = DSM, 2 = AxiSEM, 3 = FK 
-    MESH_A_CHUNK_OF_THE_EARTH       = .false. 
-    TRACTION_PATH                   = ./DATA/AxiSEM_tractions/3/ 
-    FKMODEL_FILE                    = FKmodel 
-    RECIPROCITY_AND_KH_INTEGRAL     = .false. # does not work yet 
+    #-----------------------------------------------------------
+    #
+    # Coupling with an injection technique (DSM, AxiSEM, or FK)
+    #
+    #-----------------------------------------------------------
+    COUPLE_WITH_INJECTION_TECHNIQUE = .false.
+    INJECTION_TECHNIQUE_TYPE        = 3       # 1 = DSM, 2 = AxiSEM, 3 = FK
+    MESH_A_CHUNK_OF_THE_EARTH       = .false.
+    TRACTION_PATH                   = ./DATA/AxiSEM_tractions/3/
+    FKMODEL_FILE                    = FKmodel
+    RECIPROCITY_AND_KH_INTEGRAL     = .false. # does not work yet
 
 That part (coupling with FK) is actively maintained and works fine. See e.g. <http://komatitsch.free.fr/preprints/GRL_Ping_Tong_2014.pdf> for some examples. There is also an example that is provided with the code: specfem3d/EXAMPLES/small\_example\_coupling\_FK\_specfem.
 Regarding coupling with DSM, that part is not actively maintained any more, but it is still included in the code, you may have to test it again and make minor adjustments if needed. The necessary tools are in directory `specfem3d/EXTERNAL_PACKAGES_coupled_with_SPECFEM3D/DSM_for_SPECFEM3D`, and there is a `README` file in `specfem3d/EXTERNAL_PACKAGES_coupled_with_SPECFEM3D` that should be more or less up-to-date (there are about four steps to follow in total, the first one being creating the database of DSM tractions and displacements on the edges of the coupling box).
