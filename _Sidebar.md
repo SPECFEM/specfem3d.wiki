@@ -15,6 +15,7 @@
 - [[06_fault_sources]]
 - [[07_adjoint_simulations]]
 - [[08_doing_tomography]]
+- [[08b_performing_full_waveform_inversion_FWI_or_source_inversions]]
 - [[09_noise_simulations]]
 - [[10_gravity_calculations]]
 - [[11_graphics]]

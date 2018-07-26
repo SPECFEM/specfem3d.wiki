@@ -123,7 +123,7 @@ Read the documents in the directory `EXAMPLES/*/description`. They contain a des
 Sign Convention for Fault Quantities
 ------------------------------------
 
-During mesh generation, the fault is defined by two surfaces in contact. Let’s denote as *side 1* the SECOND surface declared by the user in the call to the python function *fault\_input*, and the FIRST surface as *side 2*. The local coordinate system on the fault is defined as the right-handed coordinate system defined by (strike, dip, normal), where *normal* is the normal vector outgoing from side 1, *dip* is parallel to the along-dip direction pointing downwards, and *strike* is the horizontal along-strike vector such that the system is right-handed.
+During mesh generation, the fault is defined by two surfaces in contact. Let’s denote as *side 1* the SECOND surface declared by the user in the call to the python function *fault\_input*, and the FIRST surface as *side 2*. The local coordinate system on the fault is defined as the right-handed coordinate system defined by (strike, dip, normal), where *normal* is the normal vector outgoing from side 1, *dip* is parallel to the along-dip direction pointing downwards, and *strike* is the horizontal along-strike vector such that the system is right-handed. In places where the fault plane is horizontal, we define the alone strike direction to be (1,0,0).
 
 Slip is defined as displacement on side 2 minus displacement on side 1. In the local coordinate system on the fault, positive along-strike slip is right-lateral and positive along-dip slip is thrust if side 1 is on the hanging wall (normal faulting if side 1 is on the foot wall).
 
@@ -226,6 +226,9 @@ input block sets the slip-weakening friction parameters of the fault:
 <span>dc</span>  
 = constant background value of critical slip-weakening distance
 
+<span>C</span>  
+= constant background value of cohesion (in Pa)
+
 <span>nmus</span>  
 = number of heterogeneous items for static friction coefficient <span>[</span>default is 0<span>]</span>
 
@@ -234,6 +237,9 @@ input block sets the slip-weakening friction parameters of the fault:
 
 <span>ndc</span>  
 = number of heterogeneous items for critical slip-weakening distance <span>[</span>default is 0<span>]</span>
+
+<span>nC</span>  
+= number of heterogeneous items for cohesion
 
 input block sets the rate and state friction parameters of the fault:
 
@@ -272,19 +278,19 @@ We refer to the well known rate and state friction formula: \[\mu = f_0 + a* log
 
 input blocks modify (overwrite) the value of a fault parameter by a heterogeneous spatial distribution:
 
-&**DIST2D** shape=’\(\mathtt{square}\)’, val, xc, yc, zc, l /
+&**DIST2D** shapeval=’\(\mathtt{square}\)’, val, xc, yc, zc, l /
 
 \(\;\)sets a constant value (val) within a cube with center (xc,yc,zc) and edge size l.
 
-&**DIST2D** shape=’\(\mathtt{rectangle}\)’, val, xc, yc, zc, lx, ly, lz /
+&**DIST2D** shapeval=’\(\mathtt{rectangle}\)’, val, xc, yc, zc, lx, ly, lz /
 
 \(\;\)sets a constant value (val) within a rectangular prism with center (xc,yc,zc) and edge sizes (lx,ly,lz).
 
-&**DIST2D** shape=’\(\mathtt{rectangle-taper}\)’, val, valh, xc, yc, zc, lx, ly, lz /
+&**DIST2D** shapeval=’\(\mathtt{rectangle-taper}\)’, val, valh, xc, yc, zc, lx, ly, lz /
 
 \(\;\)sets a vertical linear gradient within a rectangular prism with center (xc,yc,zc) and edge sizes (lx,ly,lz). Values vary linearly as a function of vertical position z between value val at z = zc-lz/2 and value valh at z = zc+lz/2 .
 
-&**DIST2D** shape=’\(\mathtt{circular}\)’, val, xc, yc, zc, r /
+&**DIST2D** shapeval=’\(\mathtt{circular}\)’, val, xc, yc, zc, r /
 
 \(\;\)sets a constant value (val) within a sphere with center (xc,yc,zc) and radius r.
 
@@ -308,17 +314,7 @@ To activate this feature, in Par\_file\_faults name list &**RUPTURE\_SWITCHES**,
 
 <span>00.00.0000</span>
 
-Heterogeneous stresses and friction input for rate and state friction. To activate this feature, in Par\_file\_faults name list &**RUPTURE\_SWITCHES**, set RSF\_HETE=.TRUE..
-
-The format of <span>**DATA/rsf\_hete\_input\_file.txt**</span> is as such, in the first line there are four integers
-
-that are sequentially documenting the number of divisions along strike, number of divisions along
-
-dip, cell size along strike , cell size along dip. Then the following N(N=NumberOfDivisionsAlongStrike
-
-\* NumberOfDivisionsAlongDip) lines will document the stress and friction properties on the grid.
-
-There are a total of 13 columns.
+Heterogeneous stresses and friction input for rate and state friction. To activate this feature, in Par\_file\_faults name list &**RUPTURE\_SWITCHES**, set RSF\_HETE=.TRUE.. The format of <span>**DATA/rsf\_hete\_input\_file.txt**</span> is as such, in the first line there are four integers that are sequentially documenting the number of divisions along strike, number of divisions along dip, cell size along strike , cell size along dip. Then the following N (N=NumberOfDivisionsAlongStrike \* NumberOfDivisionsAlongDip) lines will document the stress and friction properties on the grid. There are a total of 13 columns.
 
 1.  <span>Column1</span> = Along strike distance(m)
 
@@ -421,4 +417,5 @@ The directories `EXAMPLES/*/post` contain additional Matlab scripts to generate 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
+> (Jul 26, 2018)
 

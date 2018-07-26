@@ -50,7 +50,7 @@ For any particular earthquake, the `CMTSOLUTION` file that represents the point 
 
 The `CMTSOLUTION` file should be edited in the following way:
 
--   Set the latitude or UTM \(x\) coordinate, longitude or UTM \(y\) coordinate, depth of the source (in km).
+-   Set the latitude or UTM \(x\) coordinate, longitude or UTM \(y\) coordinate, depth of the source (in km). Remark: In principle in the international CMTSOLUTION format in geophysics the depth is given in kilometers; however for users in other fields (non-destructive testing, medical imaging, near-surface studies...) who may prefer to give the position of the source (rather than its depth from the surface), or for people who use FORCESOLUTION to describe the source rather than CMTSOLUTION, we provide an option called USE\_SOURCES\_RECEIVERS\_Z in the Par\_file, and if so that position is read from CMTSOLUTION in meters rather than kilometers (and again, it is then the true position in the mesh, not the depth). When option USE\_SOURCES\_RECEIVERS\_Z in the Par\_file is on, this remark applies to the position of the receivers as well.
 
 -   Set the `time shift` parameter equal to \(0.0\) (the solver will not run otherwise.) The time shift parameter would simply apply an overall time shift to the synthetics, something that can be done in the post-processing (see Section [sec:Process-data-and-syn]).
 
@@ -83,7 +83,7 @@ The `FORCESOLUTION` file should be edited in the following way:
 
 -   Set the `time shift` parameter equal to \(0.0\) (the solver will not run otherwise.) The time shift parameter would simply apply an overall time shift to the synthetics, something that can be done in the post-processing (see Section [sec:Process-data-and-syn]).
 
--   Set the `f0` parameter (the dominant frequency) of the Ricker source time function when <span>`USE_RICKER_TIME_FUNCTION`</span> is turned on in the main parameter file <span>`Par_file`</span>. In case that the solver uses a (pseudo) Dirac delta source time function to represent a force point source, a very short duration of five time steps is automatically set by default.
+-   Set the `f0` parameter (the dominant frequency) of the Ricker source time function (i.e., the second derivative of a Gaussian) when <span>`USE_RICKER_TIME_FUNCTION`</span> is turned on in the main parameter file <span>`Par_file`</span>. In case that the solver uses a (pseudo) Dirac delta source time function to represent a force point source, a very short duration of five time steps is automatically set by default. Note that we use the standard definition of a Ricker, for a dominant frequency \(f_0\): \(\mathrm{Ricker}(t) = (1 - 2 a t^2) e^{-a t^2}\), with \(a = \pi^2 f_0^2\), whose Fourier transform is thus: \(\frac{1}{2} \frac{\sqrt{\pi}\omega^2}{a^{3/2}}e^{-\frac{\omega^2}{4 a}}\) This gives the wavelet of Figure [fig:RickerWavelet].
 
 -   Set the latitude or UTM \(x\) coordinate, longitude or UTM \(y\) coordinate, depth of the source (in km).
 
@@ -98,7 +98,7 @@ Where necessary, set a `FORCESOLUTION` file in the same way you configure a `CMT
 
 <span>[fig:source<sub>t</sub>iming] </span>
 
-In addition to inbuild source time function, the solver can also use an external source time function defined by the user. This option can be activated by setting `EXTERNAL_SOURCE_FILE` to true in `Par_File` and by adding the name of the file containing the source time function at the end of `FORCESOLUTION` or `CMTSOLUTION` files. The source time function file must contain 2 columns with the current time and the amplitude of the soure function. The time step must be the same as used for the simulation. Note when the `EXTERNAL_SOURCE_FILE` is set to false then the line with the external source time function file must not appear in the files `FORCESOLUTION` and `CMTSOLUTION` otherwise the solver will exit with an error.
+In addition to inbuild source time function, the solver can also use an external source time function defined by the user. This option can be activated by setting `EXTERNAL_SOURCE_FILE` to true in `Par_File` and by adding the name of the file containing the source time function at the end of `FORCESOLUTION` or `CMTSOLUTION` files. The source time function file must contain the value of the time step on its first line, and then a single column with the amplitude of the source time function for all the time steps. The time step must be exactly the same as that used for the simulation. Note when the `EXTERNAL_SOURCE_FILE` is set to false then the line with the external source time function file must not appear in the files `FORCESOLUTION` and `CMTSOLUTION` otherwise the solver will exit with an error. When using an external source file, you can still set up the source location and directivity as in the default case. In the FORCESOLUTION file: you set “latorUTM”, “longorUTM” and “depth” to define the position of your point source. Then if you want to define a directivity, then change the following lines: “component dir vect source E”, “component dir vect source N” and “component dir vect source Z\_UP”. What you are doing is simply that you define the source position and directivity the same way as in the default case, but in addition you are specifying the path to read in a non-default source time function from an external file.
 
 The solver can calculate seismograms at any number of stations for basically the same numerical cost, so the user is encouraged to include as many stations as conceivably useful in the `STATIONS` file, which looks like this:
 
@@ -113,30 +113,25 @@ The solver `xspecfem3D` filters the list of stations in file `DATA/STATIONS` to 
 
 Elevation and burial are generally applicable to geographical regions. Burial is measured down from the top surface. For other problems in other fields (ultrasonic testing, medical imaging etc...), it may be confusing. We generally follow either of the following procedures for those kind of problems:
 
-Procedure 1:
-============
+Procedure 1 (mostly for geophysics, when the top surface is a free surface (topography) and the five other edges of the mesh are absorbing surfaces):
+====================================================================================================================================================
 
-- Always put the origin on the top of the model.
+- Put the origin on the top of the model.
 
 - Let’s say you want to place two receivers at (x1,y1,z1) and (x2,y2,z2). Your STATIONS file should look like:
 
 BONE GR y1 x1 0.00 -z1
 BONE GR y2 x2 0.00 -z2
 
-Depending on the geometry of the models it may not work in some cases.
+Procedure 2 (useful for other application domains, in which using the absolute \(Z\) position of the sources and receivers is more standard than using their depth from the surface):
+==================================================================================================================================================================================
 
-Procedure 2: (less recommended)
-============
+- In principle in the international CMTSOLUTION format in geophysics the depth is given in kilometers; however for users in other fields (non-destructive testing, medical imaging, near-surface studies...) who may prefer to give the position of the source (rather than its depth from the surface), or for people who use FORCESOLUTION to describe the source rather than CMTSOLUTION, we provide an option called USE\_SOURCES\_RECEIVERS\_Z in the Par\_file, and if so that position is read from CMTSOLUTION in meters rather than kilometers (and again, it is then the true position in the mesh, not the depth). When option USE\_SOURCES\_RECEIVERS\_Z in the Par\_file is on, this remark applies to the position of the receivers as well.
 
-- Open setup/constants.h.in file and change the line logical, parameter :: USE\_SOURCES\_RECEIVERS\_Z = .false.
-to
-logical, parameter :: USE\_SOURCES\_RECEIVERS\_Z = .true.
-configure the package and compile.
-
-- Let’s say you want to place two receivers at (x1,y1,z1) and (x2,y2,z2). Your STATIONS file should look like:
+- Let’s say you want to place two receivers at (x1,y1,z1) and (x2,y2,z2). Your STATIONS file should then look like:
 BONE GR y1 x1 0.00 z1
 BONE GR y2 x2 0.00 z2
-The option set to .true. in 1 will discard the elevation and set burial as the \(z\) coordinate.
+The option USE\_SOURCES\_RECEIVERS\_Z set to .true. will then discard the elevation and set burial as the \(z\) coordinate.
 Third column is Y and Fourth is X due to the latitude/longitude convention.
 You can replace the station name “BONE” with any word of length less than 32, and the network name “GR” with any word of length less than 8.
 You can always plot OUTPUT\_FILES/sr.vtk file in ParaView to check the source/receiver locations after your simulation.
@@ -174,6 +169,11 @@ The model used is a constant \(Q\), thus with no dependence on frequency (\(Q(f)
 
 However in practice for technical reasons it is approximated based on the sum of different Generalized Zener body mechanisms and thus the code outputs the band in which the approximation is very good, outside of that range it can be less accurate. The logarithmic center of that frequency band is the `ATTENUATION_f0` parameter defined (in Hz) in input file `DATA/Par_file`.
 
+Regarding attenuation (viscoelasticity), in the Par\_file you need to select the number of standard linear solids (N\_SLS) to use to mimic a constant \(Q\) quality factor. Using N\_SLS = 3 is always safe. If (and only if) you know what you are doing, you can try to reduce that in order to reduce the cost of the simulations. Figure [fig:selectNSLS] shows values that you can consider using (again, if and only if you know what you are doing). That table has been created by Zhinan Xie using a comparison between results obtained with a truly-constant \(Q\) and results obtained with its approximation based on N\_SLS standard linear solids. The comparison is performed using the time-frequency misfit and goodness-of-fit criteria proposed by Kristeková, Kristek, and Moczo (2009). The table is drawn for a dimensionless parameter representing the distance of propagation.
+
+![Table showing how you can select a value of N\_SLS smaller than 3, if and only if you know what you are doing.<span data-label="fig:selectNSLS"></span>](figures/minimum_number_of_SLS_that_can_be_used_in_viscoelastic_simulation.png)
+<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Table showing how you can select a value of N\_SLS smaller than 3, if and only if you know what you are doing.<span data-label="fig:selectNSLS"></span></span></div>
+
 References
 ----------
 
@@ -185,7 +185,10 @@ Dahlen, F. A., and J. Tromp. 1998. *Theoretical Global Seismology*. Princeton, N
 
 Komatitsch, D., and J. Tromp. 2002. “Spectral-Element Simulations of Global Seismic Wave Propagation-I. Validation.” *Geophys. J. Int.* 149 (2): 390–412. doi:[10.1046/j.1365-246X.2002.01653.x](http://dx.doi.org/10.1046/j.1365-246X.2002.01653.x).
 
+Kristeková, Miriam, Jozef Kristek, and Peter Moczo. 2009. “Time-Frequency Misfit and Goodness-of-Fit Criteria for Quantitative Comparison of Time Signals.” *Geophys. J. Int.* 178 (2): 813–25. doi:[10.1111/j.1365-246X.2009.04177.x](http://dx.doi.org/10.1111/j.1365-246X.2009.04177.x).
+
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
+> (Jul 26, 2018)
 

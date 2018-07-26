@@ -1,7 +1,12 @@
 #
 # readthedocs - user manual documentation for SPECFEM3D_Cartesian
 #
-# see: http://specfem3d.readthedocs.org/
+# see: http://specfem3d.readthedocs.io/
+#
+# for preview and testing, in a terminal go to this wiki/ directory and run:
+#   > mkdocs serve
+# on your local PC, then open a web-browser and go to address:
+#   http://127.0.0.1:8000
 #
 
 site_name: SPECFEM3D_Cartesian
@@ -23,29 +28,33 @@ strict: true
 
 
 pages:
-- [index.md, 'Home']
-- [01_introduction.md, 'User manual', '01 Introduction']
-- [02_getting_started.md, 'User manual', '02 Getting Started']
-- [03_mesh_generation.md, 'User manual', '03 Mesh Generation']
-- [04_creating_databases.md, 'User manual', '04 Creating Databases']
-- [05_running_the_solver.md, 'User manual', '05 Running The Solver']
-- [06_fault_sources.md, 'User manual', '06 Fault Sources']
-- [07_adjoint_simulations.md, 'User manual', '07 Adjoint Simulations']
-- [08_doing_tomography.md, 'User manual', '08 Doing Tomography']
-- [09_noise_simulations.md, 'User manual', '09 Noise Simulations']
-- [10_gravity_calculations.md, 'User manual', '10 Gravity Calculations']
-- [11_graphics.md, 'User manual', '11 Graphics']
-- [12_running_scheduler.md, 'User manual', '12 Running Scheduler']
-- [13_changing_the_model.md, 'User manual', '13 Changing The Model']
-- [14_post_processing.md, 'User manual', '14 Post Processing']
-- [15_informations_for_developers.md, 'User manual', '15 Informations For Developers']
-- [A_reference_frame.md, 'Appendix', 'A Reference Frame']
-- [B_channel_codes.md, 'Appendix', 'B Channel Codes']
-- [C_troubleshooting.md, 'Appendix', 'C Troubleshooting']
-- [D_license.md, 'Appendix', 'D License']
-- [authors.md, 'About', 'Authors']
-- [bug_reports.md, 'About', 'Bug Reports']
-- [copyright_and_version.md, 'About', 'Copyright And Version']
-- [notes_and_acknowledgement.md, 'About', 'Notes And Acknowledgement']
-- [sponsors.md, 'About', 'Sponsors']
+- Home: 'index.md'
+- User manual:
+  - 01 Introduction: '01_introduction.md'
+  - 02 Getting Started: '02_getting_started.md'
+  - 03 Mesh Generation: '03_mesh_generation.md'
+  - 04 Creating Databases: '04_creating_databases.md'
+  - 05 Running The Solver: '05_running_the_solver.md'
+  - 06 Fault Sources: '06_fault_sources.md'
+  - 07 Adjoint Simulations: '07_adjoint_simulations.md'
+  - 08 Doing Tomography: '08_doing_tomography.md'
+  - 08b Performing Full Waveform Inversion FWI Or Source Inversions: '08b_performing_full_waveform_inversion_FWI_or_source_inversions.md'
+  - 09 Noise Simulations: '09_noise_simulations.md'
+  - 10 Gravity Calculations: '10_gravity_calculations.md'
+  - 11 Graphics: '11_graphics.md'
+  - 12 Running Scheduler: '12_running_scheduler.md'
+  - 13 Changing The Model: '13_changing_the_model.md'
+  - 14 Post Processing: '14_post_processing.md'
+  - 15 Informations For Developers: '15_informations_for_developers.md'
+- Appendix:
+  - A Reference Frame: 'A_reference_frame.md'
+  - B Channel Codes: 'B_channel_codes.md'
+  - C Troubleshooting: 'C_troubleshooting.md'
+  - D License: 'D_license.md'
+- About:
+  - Authors: 'authors.md'
+  - Bug Reports: 'bug_reports.md'
+  - Copyright And Version: 'copyright_and_version.md'
+  - Notes And Acknowledgement: 'notes_and_acknowledgement.md'
+  - Sponsors: 'sponsors.md'
 

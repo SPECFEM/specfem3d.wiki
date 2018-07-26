@@ -14,6 +14,8 @@ To download the SPECFEM3D\_Cartesian software package, type this:
 
     git clone --recursive --branch devel https://github.com/geodynamics/specfem3d.git
 
+*Note: for people who would like to run the package on Windows rather than on Unix machines, you can install Docker or VirtualBox (installing a Linux in VirtualBox in that latter case) and run it easily from inside that.*
+
 We recommend that you add <span>`ulimit -S -s unlimited`</span> to your <span>`.bash_profile`</span> file and/or <span>`limit stacksize unlimited `</span> to your <span>`.cshrc`</span> file to suppress any potential limit to the size of the Unix stack.
 
 Then, to configure the software for your system, run the `configure` shell script. This script will attempt to guess the appropriate configuration values for your system. However, at a minimum, it is recommended that you explicitly specify the appropriate command names for your Fortran compiler (another option is to define FC, CC and MPIF90 in your .bash\_profile or your .cshrc file):
@@ -31,7 +33,7 @@ Note that MPI must be installed with MPI-IO enabled because parts of SPECFEM3D p
 Before running the `configure` script, you should probably edit file `flags.guess` to make sure that it contains the best compiler options for your system. Known issues or things to check are:
 
 <span>`Intel ifort compiler`</span>  
-See if you need to add `-assume byterecl` for your machine. **In the case of that compiler, we have noticed that versions dot zero sometimes have bugs or issues that can lead to wrong results when running the code, thus we *strongly* recommend using versions dot one or above (for instance version 13.1 instead of 13.0, version 14.1 instead of 14.0 and so on)**.
+See if you need to add `-assume byterecl` for your machine. **In the case of that compiler, we have noticed that initial release versions sometimes have bugs or issues that can lead to wrong results when running the code, thus we *strongly* recommend using a version for which at least one service pack or update has been installed.** *In particular, for version 17 of that compiler, users have reported problems (making the code crash at run time) with the `-assume buffered_io` option; if you notice problems, remove that option from file `flags.guess` or change it to `-assume nobuffered_io` and try again.*
 
 <span>`IBM compiler`</span>  
 See if you need to add `-qsave` or `-qnosave` for your machine.
@@ -42,6 +44,8 @@ You will probably need to install `XCODE`.
 When compiling on an IBM machine with the `xlf` and `xlc` compilers, we suggest running the `configure` script with the following options:
 
     ./configure FC=xlf90_r MPIFC=mpif90 CC=xlc_r CFLAGS="-O3 -q64" FCFLAGS="-O3 -q64" -with-scotch-dir=...
+
+If you have problems configuring the code on a Cray machine, i.e. for instance if you get an error message from the `configure` script, try exporting these two variables: `MPI_INC=$CRAY_MPICH2_DIR/include and FCLIBS= `, and for more details if needed you can refer to the `utils/Cray_compiler_information` directory. You can also have a look at the configure script called `utils/Cray_compiler_information/configure_SPECFEM_for_Piz_Daint.bash`.
 
 On SGI systems, `flags.guess` automatically informs `configure` to insert ‘`` `TRAP_FPE=OFF ``’’ into the generated `Makefile` in order to turn underflow trapping off.
 
@@ -58,6 +62,40 @@ The SCOTCH library (Pellegrini and Roman 1996) provides efficient static mapping
 If you use the Intel ifort compiler to compile the code, we recommend that you use the Intel icc C compiler to compile Scotch, i.e., use:
 
     ./configure CC=icc FC=ifort MPIFC=mpif90
+
+When compiling for GPU cards i.e. using CUDA, you can use:
+
+`./configure –with-cuda`
+
+for CUDA version 4, or
+
+`./configure –with-cuda=cuda5`
+
+for CUDA version 5, or
+
+`./configure –with-cuda=cuda6`
+
+for CUDA version 6, or
+
+`./configure –with-cuda=cuda8`
+
+for CUDA version 8.
+
+Before CUDA version 5, one version supported basically one new architecture and needed a different kind of compilation. Since version 5, the compilation has stayed the same, but newer versions supported newer architectures. However at the moment, we still have one version linked to one specific architecture:
+
+- CUDA 4 for Fermi, - CUDA 5 for Tesla K20 - CUDA 6 for Tesla K80 - CUDA 8 for Pascal P100.
+
+So even if you have the new CUDA toolkit version 8, but you want to run on say a K20 GPU, then you would still configure with:
+
+`./configure –with-cuda=cuda5`
+
+The compilation should work and the cuda5 setting chooses the right architecture (-gencode=arch=compute\_35,code=sm\_35 for K20 cards).
+
+So, type
+
+`./configure –with-cuda=cuda8`
+
+for Pascal P100 boards.
 
 When compiling the SCOTCH source code, if you get a message such as: “ld: cannot find -lz”, the Zlib compression development library is probably missing on your machine and you will need to install it or ask your system administrator to do so. On Linux machines the package is often called “zlib1g-dev” or similar. (thus “sudo apt-get install zlib1g-dev” would install it)
 
@@ -269,7 +307,7 @@ Karypis, George, and Vipin Kumar. 1998a. “A Fast and High-Quality Multilevel S
 
 ———. 1998c. “Multilevel \(k\)-Way Partitioning Scheme for Irregular Graphs.” *Journal of Parallel and Distributed Computing* 48 (1): 96–129.
 
-Liu, Qing, Jeremy Logan, Yuan Tian, Hasan Abbasi, Norbert Podhorszki, Jong Youl Choi, Scott Klasky, et al. 2013. “Hello ADIOS: the challenges and lessons of developing leadership class I/O frameworks.” *Concurrency and Computation: Practice and Experience*, August, n/a–/a. doi:[10.1002/cpe.3125](http://dx.doi.org/10.1002/cpe.3125).
+Liu, Qing, Jeremy Logan, Yuan Tian, Hasan Abbasi, Norbert Podhorszki, Jong Youl Choi, Scott Klasky, et al. 2013. “Hello ADIOS: the challenges and lessons of developing leadership class I/O frameworks.” *Concurrency and Computation: Practice and Experience*, n/a–/a. doi:[10.1002/cpe.3125](http://dx.doi.org/10.1002/cpe.3125).
 
 Oliveira, S. P., and G. Seriani. 2011. “Effect of Element Distortion on the Numerical Dispersion of Spectral-Element Methods.” *Communications in Computational Physics* 9 (4): 937–58.
 
@@ -278,4 +316,5 @@ Pellegrini, F., and J. Roman. 1996. “SCOTCH: A Software Package for Static Map
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
+> (Jul 26, 2018)
 

@@ -7,17 +7,44 @@
 Introduction
 ============
 
+*FIRST ANNOUNCEMENT: SPECFEM3D can now perform full waveform inversion (FWI), i.e. invert for models in an iterative fashion, and it can also perform source inversions in a constant model; please refer to the two new directories, `inverse_problem_for_model` and `inverse_problem_for_source`, and the README files they contain. For FWI inversions for the model, also refer to the new examples provided in directory `EXAMPLES`.*
+
+*SECOND ANNOUNCEMENT: SPECFEM3D can now perform coupling with an external code (DSM, AxiSEM or FK) based on a database of displacement vectors and traction vectors on the outer edges of the mesh created once and for all (see Monteiller et al. (2013; Monteiller et al. 2015; Wang et al. 2016; Tong, Chen, et al. 2014; Tong, Komatitsch, et al. 2014), and if you use that feature of the code please cite at least one of these papers).*
+To use coupling with FK, just use the set of parameters that is in the DATA/Par\_file input file of the code:
+
+    #----------------------------------------------------------- 
+    # 
+    # Coupling with an injection technique (DSM, AxiSEM, or FK) 
+    # 
+    #----------------------------------------------------------- 
+    COUPLE_WITH_INJECTION_TECHNIQUE = .false. 
+    INJECTION_TECHNIQUE_TYPE        = 3       # 1 = DSM, 2 = AxiSEM, 3 = FK 
+    MESH_A_CHUNK_OF_THE_EARTH       = .false. 
+    TRACTION_PATH                   = ./DATA/AxiSEM_tractions/3/ 
+    FKMODEL_FILE                    = FKmodel 
+    RECIPROCITY_AND_KH_INTEGRAL     = .false. # does not work yet 
+
+That part (coupling with FK) is actively maintained and works fine. See e.g. <http://komatitsch.free.fr/preprints/GRL_Ping_Tong_2014.pdf> for some examples. There is also an example that is provided with the code: specfem3d/EXAMPLES/small\_example\_coupling\_FK\_specfem.
+Regarding coupling with DSM, that part is not actively maintained any more, but it is still included in the code, you may have to test it again and make minor adjustments if needed. The necessary tools are in directory `specfem3d/EXTERNAL_PACKAGES_coupled_with_SPECFEM3D/DSM_for_SPECFEM3D`, and there is a `README` file in `specfem3d/EXTERNAL_PACKAGES_coupled_with_SPECFEM3D` that should be more or less up-to-date (there are about four steps to follow in total, the first one being creating the database of DSM tractions and displacements on the edges of the coupling box).
+See e.g. <http://komatitsch.free.fr/preprints/GJI1_Vadim_2013.pdf> and <http://komatitsch.free.fr/preprints/GJI2_Vadim_2015.pdf> for some examples.
+
+*THIRD ANNOUNCEMENT: SPECFEM3D can now perform gravity field calculations in addition (or instead of) seismic wave propagation only. See flag `GRAVITY_INTEGRALS` in file `setup/constants.h.in`. Please also refer to <http://komatitsch.free.fr/preprints/GJI_Martin_gravimetry_2017.pdf>. And yes, that is the reason why I added a falling apple on the cover of the manual :-). Note that SPECFEM3D can also model transient gravity perturbations induced by earthquake rupture, as developed and explained in Harms et al. (2015). These are two different things, and both are implemented and avaible in SPECFEM3D. To use the second feature, please refer to `doc/how_to/README_gravity_perturbation.txt`.*
+
 The software package SPECFEM3D Cartesian simulates seismic wave propagation at the local or regional scale and performs full waveform imaging (FWI) or adjoint tomography based upon the spectral-element method (SEM). The SEM is a continuous Galerkin technique (Tromp, Komatitsch, and Liu 2008; Peter et al. 2011), which can easily be made discontinuous (Bernardi, Maday, and Patera 1994; Chaljub 2000; Kopriva, Woodruff, and Hussaini 2002; Chaljub, Capdeville, and Vilotte 2003; Legay, Wang, and Belytschko 2005; Kopriva 2006; Wilcox et al. 2010; Acosta Minolia and Kopriva 2011); it is then close to a particular case of the discontinuous Galerkin technique (Reed and Hill 1973; Lesaint and Raviart 1974; Arnold 1982; Johnson and Pitkäranta 1986; Bourdel, Mazet, and Helluy 1991; Falk and Richter 1999; Hu, Hussaini, and Rasetarinera 1999; Cockburn, Karniadakis, and Shu 2000; Giraldo, Hesthaven, and Warburton 2002; Rivière and Wheeler 2003; Monk and Richter 2005; Grote, Schneebeli, and Schötzau 2006; Ainsworth, Monk, and Muniz 2006; Bernacki, Lanteri, and Piperno 2006; Dumbser and Käser 2006; De Basabe, Sen, and Wheeler 2008; Puente, Ampuero, and Käser 2009; Wilcox et al. 2010; <span>De Basabe</span> and Sen 2010; Étienne et al. 2010), with optimized efficiency because of its tensorized basis functions (Wilcox et al. 2010; Acosta Minolia and Kopriva 2011). In particular, it can accurately handle very distorted mesh elements (Oliveira and Seriani 2011).
+
+*In fluids, when gravity is turned off, SPECFEM3D uses the classical linearized Euler equation; thus if you have sharp local variations of density in the fluid (highly heterogeneous fluids in terms of density) or if density becomes extremely small in some regions of your model (e.g. for upper-atmosphere studies), before using the code please make sure the linearized Euler equation is a valid approximation in the case you want to study, and/or see if you should turn gravity on. For more details on that see e.g. Jensen et al. (2011).*
 
 It has very good accuracy and convergence properties (Maday and Patera 1989; Seriani and Priolo 1994; Deville, Fischer, and Mund 2002; Cohen 2002; <span>De Basabe</span> and Sen 2007; Seriani and Oliveira 2008; Ainsworth and Wajid 2009; Ainsworth and Wajid 2010; Melvin, Staniforth, and Thuburn 2012). The spectral element approach admits spectral rates of convergence and allows exploiting \(hp\)-convergence schemes. It is also very well suited to parallel implementation on very large supercomputers (Komatitsch et al. 2003; Tsuboi et al. 2003; Komatitsch, Labarta, and Michéa 2008; Carrington et al. 2008; Komatitsch, Vinnik, and Chevrot 2010) as well as on clusters of GPU accelerating graphics cards (Komatitsch 2011; Michéa and Komatitsch 2010; Komatitsch, Michéa, and Erlebacher 2009; Komatitsch et al. 2010). Tensor products inside each element can be optimized to reach very high efficiency (Deville, Fischer, and Mund 2002), and mesh point and element numbering can be optimized to reduce processor cache misses and improve cache reuse (Komatitsch, Labarta, and Michéa 2008). The SEM can also handle triangular (in 2D) or tetrahedral (in 3D) elements (Wingate and Boyd 1996; Taylor and Wingate 2000; Komatitsch et al. 2001; Cohen 2002; Mercerat, Vilotte, and Sánchez-Sesma 2006) as well as mixed meshes, although with increased cost and reduced accuracy in these elements, as in the discontinuous Galerkin method.
 
-Note that in many geological models in the context of seismic wave propagation studies (except for instance for fault dynamic rupture studies, in which very high frequencies or supershear rupture need to be modeled near the fault, see e.g. Benjemaa et al. (2007; Benjemaa et al. 2009; Puente, Ampuero, and Käser 2009; Tago et al. 2010)) a continuous formulation is sufficient because material property contrasts are not drastic and thus conforming mesh doubling bricks can efficiently handle mesh size variations (D. Komatitsch and Tromp 2002a; Komatitsch et al. 2004; Lee et al. 2008; Shiann Jong Lee et al. 2009; S. J. Lee et al. 2009).
+Note that in many geological models in the context of seismic wave propagation studies (except for instance for fault dynamic rupture studies, in which very high frequencies or supershear rupture need to be modeled near the fault, see e.g. Benjemaa et al. (2007; Benjemaa et al. 2009; Puente, Ampuero, and Käser 2009; Tago et al. 2010)) a continuous formulation is sufficient because material property contrasts are not drastic and thus conforming mesh doubling bricks can efficiently handle mesh size variations (D. Komatitsch and Tromp 2002a; Komatitsch et al. 2004; Lee et al. 2008; Lee, Chan, et al. 2009; Lee, Komatitsch, et al. 2009).
 
-For a detailed introduction to the SEM as applied to regional seismic wave propagation, please consult Peter et al. (2011; Tromp, Komatitsch, and Liu 2008; Komatitsch and Vilotte 1998; Komatitsch and Tromp 1999; Chaljub et al. 2007) and in particular S. J. Lee et al. (2009; Shiann Jong Lee et al. 2009; Lee et al. 2008; Godinho et al. 2009; Wijk et al. 2004; Komatitsch et al. 2004). A detailed theoretical analysis of the dispersion and stability properties of the SEM is available in Cohen (2002), <span>De Basabe</span> and Sen (2007), Seriani and Oliveira (2007), Seriani and Oliveira (2008) and Melvin, Staniforth, and Thuburn (2012).
+For a detailed introduction to the SEM as applied to regional seismic wave propagation, please consult Peter et al. (2011; Tromp, Komatitsch, and Liu 2008; Komatitsch and Vilotte 1998; Komatitsch and Tromp 1999; Chaljub et al. 2007) and in particular Lee, Komatitsch, et al. (2009; Lee, Chan, et al. 2009; Lee et al. 2008; Godinho et al. 2009; Wijk et al. 2004; Komatitsch et al. 2004). A detailed theoretical analysis of the dispersion and stability properties of the SEM is available in Cohen (2002), <span>De Basabe</span> and Sen (2007), Seriani and Oliveira (2007), Seriani and Oliveira (2008) and Melvin, Staniforth, and Thuburn (2012).
 
 Effects due to lateral variations in compressional-wave speed, shear-wave speed, density, a 3D crustal model, topography and bathymetry are included. The package can accommodate full 21-parameter anisotropy (see Chen and Tromp (2007)) as well as lateral variations in attenuation (Savage, Komatitsch, and Tromp 2010). Adjoint capabilities and finite-frequency kernel simulations are included (Tromp, Komatitsch, and Liu 2008; Peter et al. 2011; Liu and Tromp 2006; Fichtner et al. 2009; Virieux and Operto 2009).
 
 The SEM was originally developed in computational fluid dynamics (Patera 1984; Maday and Patera 1989) and has been successfully adapted to address problems in seismic wave propagation. Early seismic wave propagation applications of the SEM, utilizing Legendre basis functions and a perfectly diagonal mass matrix, include Cohen, Joly, and Tordjman (1993), Komatitsch (1997), Faccioli et al. (1997), Casadei and Gabellini (1997), Komatitsch and Vilotte (1998) and Komatitsch and Tromp (1999), whereas applications involving Chebyshev basis functions and a non-diagonal mass matrix include Seriani and Priolo (1994), Priolo, Carcione, and Seriani (1994) and Seriani, Priolo, and Pregarz (1995). In the Legendre version that we use in SPECFEM the mass matrix is purposely slightly inexact but diagonal (but can be made exact if needed, see Teukolsky (2015)), while in the Chebyshev version it is exact but non diagonal.
+
+*Beware that, in a spectral-element method, some spurious modes (that have some similarities with classical so-called “Hourglass modes” in finite-element techniques, although in the SEM they are not zero-energy modes) can appear in some (but not all) cases in the spectral element in which the source is located. Fortunately, they do not propagate away from the source element. However, this means that if you put a receiver in the same spectral element as a source, the recorded signals may in some cases be wrong, typically exhibiting some spurious oscillations, which are often even non causal. If that is the case, an easy option is to slightly change the mesh in the source region in order to get rid of these Hourglass-like spurious modes, as explained in Duczek et al. (2014), in which this phenomenon is described in details, and in which practical solutions to avoid it are suggested.*
 
 All SPECFEM3D software is written in Fortran2003 with full portability in mind, and conforms strictly to the Fortran2003 standard. It uses no obsolete or obsolescent features of Fortran. The package uses parallel programming based upon the Message Passing Interface (MPI) (Gropp, Lusk, and Skjellum 1994; Pacheco 1997).
 
@@ -33,6 +60,8 @@ SPECFEM3D Cartesian includes coupled fluid-solid domains and adjoint capabilitie
 
 Citation
 --------
+
+You can find all the references below in format in file `doc/USER_MANUAL/bibliography.bib`.
 
 If you use SPECFEM3D Cartesian for your own research, please cite at least one of the following articles:
 
@@ -50,7 +79,13 @@ If you use the C-PML absorbing layer capabilities of the code, please cite at le
 
 -   Xie et al. (2016).
 
-If you use the attenuation (anelastic/viscoelastic) capabilities of the code, please cite at least one article written by the developers of the package, for instance:
+If you use the UNDO\_ATTENUATION option of the code in order to produce full anelastic/viscoelastic sensitivity kernels, please cite at least one article written by the developers of the package, for instance (and in particular):
+
+-   Komatitsch et al. (2016).
+
+More generally, if you use the attenuation (anelastic/viscoelastic) capabilities of the code, please cite at least one article written by the developers of the package, for instance:
+
+-   Komatitsch et al. (2016),
 
 -   Blanc et al. (2016).
 
@@ -78,7 +113,7 @@ Chen and Tromp (2007; Ji et al. 2005; Chevrot, Favier, and Komatitsch 2004; Favi
 Savage, Komatitsch, and Tromp (2010; D. Komatitsch and Tromp 2002a; Komatitsch and Tromp 1999).
 
 <span>Topography</span>  
-S. J. Lee et al. (2009; Shiann Jong Lee et al. 2009; Lee et al. 2008; Godinho et al. 2009; Wijk et al. 2004).
+Lee, Komatitsch, et al. (2009; Lee, Chan, et al. 2009; Lee et al. 2008; Godinho et al. 2009; Wijk et al. 2004).
 
 The corresponding BibTeX entries may be found in file `doc/USER_MANUAL/bibliography.bib`.
 
@@ -110,7 +145,7 @@ Bernardi, C., Y. Maday, and A. T. Patera. 1994. “A New Nonconforming Approach 
 
 Blanc, Émilie, Dimitri Komatitsch, Emmanuel Chaljub, Bruno Lombard, and Zhinan Xie. 2016. “Highly Accurate Stability-Preserving Optimization of the Zener Viscoelastic Model, with Application to Wave Propagation in the Presence of Strong Attenuation.” *Geophys. J. Int.* 205 (1): 427–39. doi:[10.1093/gji/ggw024](http://dx.doi.org/10.1093/gji/ggw024).
 
-Bourdel, Françoise, Pierre-Alain Mazet, and Philippe Helluy. 1991. “Resolution of the Non-Stationary or Harmonic Maxwell Equations by a Discontinuous Finite Element Method: Application to an E.M.I. (Electromagnetic Impulse) Case.” In *Proceedings of the 10th International Conference on Computing Methods in Applied Sciences and Engineering*, 405–22. Commack, NY, USA: Nova Science Publishers, Inc.
+Bourdel, Françoise, Pierre-Alain Mazet, and Philippe Helluy. 1991. “Resolution of the Non-Stationary or Harmonic Maxwell Equations by a Discontinuous Finite Element Method: Application to an E.M.I. (Electromagnetic Impulse) Case.” In *Proceedings of the 10th International Conference on Computing Methods in Applied Sciences and Engineering*, 405–22. Commack, NY, USA: Nova Science Publishers.
 
 Carrington, Laura, Dimitri Komatitsch, Michael Laurenzano, Mustafa Tikir, David Michéa, Nicolas <span>Le Goff</span>, Allan Snavely, and Jeroen Tromp. 2008. “High-Frequency Simulations of Global Seismic Wave Propagation Using SPECFEM3D\_GLOBE on 62 Thousand Processor Cores.” In *Proceedings of the SC’08 ACM/IEEE Conference on Supercomputing*, 60:1–60:11. Austin, Texas, USA: IEEE Press. doi:[10.1145/1413370.1413432](http://dx.doi.org/10.1145/1413370.1413432).
 
@@ -142,6 +177,8 @@ Deville, M. O., P. F. Fischer, and E. H. Mund. 2002. *High-Order Methods for Inc
 
 Dreger, D. S., and D. V. Helmberger. 1990. “Broadband Modeling of Local Earthquakes.” *Bull. Seism. Soc. Am.* 80: 1162–79.
 
+Duczek, Sascha, Steffen Liefold, David Schmicker, and Ulrich Gabbert. 2014. “Wave Propagation Analysis Using High-Order Finite Element Methods: Spurious Oscillations Excited by Internal Element Eigenfrequencies.” *Technische Mechanik* 34: 51–71.
+
 Dumbser, M., and M. Käser. 2006. “An Arbitrary High-Order Discontinuous Galerkin Method for Elastic Waves on Unstructured Meshes-II. The Three-Dimensional Isotropic Case.” *Geophys. J. Int.* 167 (1): 319–36. doi:[10.1111/j.1365-246X.2006.03120.x](http://dx.doi.org/10.1111/j.1365-246X.2006.03120.x).
 
 Étienne, V., E. Chaljub, J. Virieux, and N. Glinsky. 2010. “An \(hp\)-Adaptive Discontinuous Galerkin Finite-Element Method for 3-D Elastic Wave Modelling.” *Geophys. J. Int.* 183 (2): 941–62. doi:[10.1111/j.1365-246X.2010.04764.x](http://dx.doi.org/10.1111/j.1365-246X.2010.04764.x).
@@ -162,9 +199,13 @@ Gropp, W., E. Lusk, and A. Skjellum. 1994. *Using MPI, Portable Parallel Program
 
 Grote, Marcus J., Anna Schneebeli, and Dominik Schötzau. 2006. “Discontinuous Galerkin Finite Element Method for the Wave Equation.” *SIAM Journal on Numerical Analysis* 44 (6): 2408–31. doi:[10.1137/05063194X](http://dx.doi.org/10.1137/05063194X).
 
+Harms, J., J.-P. Ampuero, M. Barsuglia, E. Chassande-Mottin, J.-P. Montagner, S. N. Somala, and B. F. Whiting. 2015. “Transient Gravity Perturbations Induced by Earthquake Rupture.” *Geophys. J. Int.* 201 (3): 1416–25. doi:[10.1093/gji/ggv090](http://dx.doi.org/10.1093/gji/ggv090).
+
 Hauksson, E. 2000. “Crustal Structure and Seismicity Distribution Adjacent to the Pacific and North America Plate Boundary in Southern California.” *J. Geophys. Res.* 105: 13875–903.
 
 Hu, Fang Q., M. Y. Hussaini, and Patrick Rasetarinera. 1999. “An Analysis of the Discontinuous Galerkin Method for Wave Propagation Problems.” *J. Comput. Phys.* 151 (2): 921–46. doi:[10.1006/jcph.1999.6227](http://dx.doi.org/10.1006/jcph.1999.6227).
+
+Jensen, F. B., W. A. Kuperman, M. Porter, and H. Schmidt. 2011. *Computational Ocean Acoustics*. 2nd ed. Berlin, Germany: Springer-Verlag.
 
 Ji, Chen, Seiji Tsuboi, Dimitri Komatitsch, and Jeroen Tromp. 2005. “Rayleigh-Wave Multipathing Along the West Coast of North America.” *Bull. Seism. Soc. Am.* 95 (6): 2115–24. doi:[10.1785/0120040180](http://dx.doi.org/10.1785/0120040180).
 
@@ -200,6 +241,8 @@ Komatitsch, Dimitri, David Michéa, and Gordon Erlebacher. 2009. “Porting a Hi
 
 Komatitsch, Dimitri, Seiji Tsuboi, Chen Ji, and Jeroen Tromp. 2003. “A 14.6 Billion Degrees of Freedom, 5 Teraflops, 2.5 Terabyte Earthquake Simulation on the Earth Simulator.” In *Proceedings of the SC’03 ACM/IEEE Conference on Supercomputing*, 4–11. Phoenix, Arizona, USA: ACM. doi:[10.1145/1048935.1050155](http://dx.doi.org/10.1145/1048935.1050155).
 
+Komatitsch, Dimitri, Zhinan Xie, Ebru Bozda<span>ğ</span>, Elliott Sales de Andrade, Daniel Peter, Qinya Liu, and Jeroen Tromp. 2016. “Anelastic Sensitivity Kernels with Parsimonious Storage for Adjoint Tomography and Full Waveform Inversion.” *Geophys. J. Int.* 206 (3): 1467–78. doi:[10.1093/gji/ggw224](http://dx.doi.org/10.1093/gji/ggw224).
+
 Kopriva, D. A. 2006. “Metric Identities and the Discontinuous Spectral Element Method on Curvilinear Meshes.” *Journal of Scientific Computing* 26 (3): 301–27. doi:[10.1007/s10915-005-9070-8](http://dx.doi.org/10.1007/s10915-005-9070-8).
 
 Kopriva, D. A., S. L. Woodruff, and M. Y. Hussaini. 2002. “Computation of Electromagnetic Scattering with a Non-Conforming Discontinuous Spectral Element Method.” *Int. J. Numer. Methods Eng.* 53 (1): 105–22. doi:[10.1002/nme.394](http://dx.doi.org/10.1002/nme.394).
@@ -208,15 +251,15 @@ Krishnan, Swaminathan, Chen Ji, Dimitri Komatitsch, and Jeroen Tromp. 2006a. “
 
 ———. 2006b. “Performance of Two 18-Story Steel Moment-Frame Buildings in Southern California During Two Large Simulated San Andreas Earthquakes.” *Earthquake Spectra* 22 (4): 1035–61. doi:[10.1193/1.2360698](http://dx.doi.org/10.1193/1.2360698).
 
-Lee, S. J., Dimitri Komatitsch, B. S. Huang, and J. Tromp. 2009. “Effects of Topography on Seismic Wave Propagation: An Example from Northern Taiwan.” *Bull. Seism. Soc. Am.* 99 (1): 314–25. doi:[10.1785/0120080020](http://dx.doi.org/10.1785/0120080020).
-
 Lee, Shiann Jong, Yu Chang Chan, Dimitri Komatitsch, Bor Shouh Huang, and Jeroen Tromp. 2009. “Effects of Realistic Surface Topography on Seismic Ground Motion in the Yangminshan Region of Taiwan Based Upon the Spectral-Element Method and LiDAR DTM.” *Bull. Seism. Soc. Am.* 99 (2A): 681–93. doi:[10.1785/0120080264](http://dx.doi.org/10.1785/0120080264).
 
 Lee, Shiann Jong, How Wei Chen, Qinya Liu, Dimitri Komatitsch, Bor Shouh Huang, and Jeroen Tromp. 2008. “Three-Dimensional Simulations of Seismic Wave Propagation in the Taipei Basin with Realistic Topography Based Upon the Spectral-Element Method.” *Bull. Seism. Soc. Am.* 98 (1): 253–64. doi:[10.1785/0120070033](http://dx.doi.org/10.1785/0120070033).
 
+Lee, Shiann Jong, Dimitri Komatitsch, Bor Shouh Huang, and Jeroen Tromp. 2009. “Effects of Topography on Seismic Wave Propagation: An Example from Northern Taiwan.” *Bull. Seism. Soc. Am.* 99 (1): 314–25. doi:[10.1785/0120080020](http://dx.doi.org/10.1785/0120080020).
+
 Legay, A., H. W. Wang, and T. Belytschko. 2005. “Strong and Weak Arbitrary Discontinuities in Spectral Finite Elements.” *Int. J. Numer. Methods Eng.* 64 (8): 991–1008. doi:[10.1002/nme.1388](http://dx.doi.org/10.1002/nme.1388).
 
-Lesaint, P., and P. A. Raviart. 1974. “On a Finite Element Method for Solving the Neutron Transport Equation (Proc. Symposium, Mathematical Research Center).” In *Mathematical Aspects of Finite Elements in Partial Differential Equations*, edited by Univ. of Wisconsin-Madison, 33:89–123. New York, USA: Academic Press.
+Lesaint, P., and P. A. Raviart. 1974. “On a Finite-Element Method for Solving the Neutron Transport Equation (Proc. Symposium, Mathematical Research Center).” In *Mathematical Aspects of Finite Elements in Partial Differential Equations*, edited by Univ. of Wisconsin-Madison, 33:89–123. New York, USA: Academic Press.
 
 Liu, Q., and J. Tromp. 2008. “Finite-Frequency Sensitivity Kernels for Global Seismic Wave Propagation Based Upon Adjoint Methods.” *Geophys. J. Int.* 174 (1): 265–86. doi:[10.1111/j.1365-246X.2008.03798.x](http://dx.doi.org/10.1111/j.1365-246X.2008.03798.x).
 
@@ -232,11 +275,11 @@ Martin, Roland, and Dimitri Komatitsch. 2009. “An Unsplit Convolutional Perfec
 
 Martin, Roland, Dimitri Komatitsch, and Abdelaâziz Ezziani. 2008. “An Unsplit Convolutional Perfectly Matched Layer Improved at Grazing Incidence for Seismic Wave Equation in Poroelastic Media.” *Geophysics* 73 (4): T51–61. doi:[10.1190/1.2939484](http://dx.doi.org/10.1190/1.2939484).
 
-Martin, Roland, Dimitri Komatitsch, and Stephen D. Gedney. 2008. “A Variational Formulation of a Stabilized Unsplit Convolutional Perfectly Matched Layer for the Isotropic or Anisotropic Seismic Wave Equation.” *Comput. Model. Eng. Sci.* 37 (3): 274–304.
+Martin, Roland, Dimitri Komatitsch, and Stephen D. Gedney. 2008. “A Variational Formulation of a Stabilized Unsplit Convolutional Perfectly Matched Layer for the Isotropic or Anisotropic Seismic Wave Equation.” *Comput. Model. Eng. Sci.* 37 (3): 274–304. doi:[10.3970/cmes.2008.037.274](http://dx.doi.org/10.3970/cmes.2008.037.274).
 
 Martin, Roland, Dimitri Komatitsch, Céline Blitz, and Nicolas <span>Le Goff</span>. 2008. “Simulation of Seismic Wave Propagation in an Asteroid Based Upon an Unstructured MPI Spectral-Element Method: Blocking and Non-Blocking Communication Strategies.” *Lecture Notes in Computer Science* 5336: 350–63.
 
-Martin, Roland, Dimitri Komatitsch, Stephen D. Gedney, and Émilien Bruthiaux. 2010. “A High-Order Time and Space Formulation of the Unsplit Perfectly Matched Layer for the Seismic Wave Equation Using Auxiliary Differential Equations (ADE-PML).” *Comput. Model. Eng. Sci.* 56 (1): 17–42.
+Martin, Roland, Dimitri Komatitsch, Stephen D. Gedney, and Émilien Bruthiaux. 2010. “A High-Order Time and Space Formulation of the Unsplit Perfectly Matched Layer for the Seismic Wave Equation Using Auxiliary Differential Equations (ADE-PML).” *Comput. Model. Eng. Sci.* 56 (1): 17–42. doi:[10.3970/cmes.2010.056.017](http://dx.doi.org/10.3970/cmes.2010.056.017).
 
 Melvin, Thomas, Andrew Staniforth, and John Thuburn. 2012. “Dispersion Analysis of the Spectral-Element Method.” *Quarterly Journal of the Royal Meteorological Society* 138 (668): 1934–47. doi:[10.1002/qj.1906](http://dx.doi.org/10.1002/qj.1906).
 
@@ -246,13 +289,17 @@ Michéa, David, and Dimitri Komatitsch. 2010. “Accelerating a 3D Finite-Differ
 
 Monk, Peter, and Gerard R. Richter. 2005. “A Discontinuous Galerkin Method for Linear Symmetric Hyperbolic Systems in Inhomogeneous Media.” *Journal of Scientific Computing* 22-23 (1-3): 443–77. doi:[10.1007/s10915-004-4132-5](http://dx.doi.org/10.1007/s10915-004-4132-5).
 
+Monteiller, Vadim, Sébastien Chevrot, Dimitri Komatitsch, and Nobuaki Fuji. 2013. “A Hybrid Method to Compute Short Period Synthetic Seismograms of Teleseismic Body Waves in a 3-D Regional Model.” *Geophys. J. Int.* 192 (1): 230–47. doi:[10.1093/gji/ggs006](http://dx.doi.org/10.1093/gji/ggs006).
+
+Monteiller, Vadim, Sébastien Chevrot, Dimitri Komatitsch, and Yi Wang. 2015. “Three-Dimensional Full Waveform Inversion of Short-Period Teleseismic Wavefields Based Upon the SEM-DSM Hybrid Method.” *Geophys. J. Int.* 202 (2): 811–27. doi:[10.1093/gji/ggv189](http://dx.doi.org/10.1093/gji/ggv189).
+
 Morency, C., Y. Luo, and J. Tromp. 2009. “Finite-Frequency Kernels for Wave Propagation in Porous Media Based Upon Adjoint Methods.” *Geophys. J. Int.* 179: 1148–68. doi:[10.1111/j.1365-246X.2009.04332](http://dx.doi.org/10.1111/j.1365-246X.2009.04332).
 
 Oliveira, S. P., and G. Seriani. 2011. “Effect of Element Distortion on the Numerical Dispersion of Spectral-Element Methods.” *Communications in Computational Physics* 9 (4): 937–58.
 
 Pacheco, P. S. 1997. *Parallel Programming with MPI*. San Francisco, USA: Morgan Kaufmann Press.
 
-Patera, A. T. 1984. “A Spectral Element Method for Fluid Dynamics: Laminar Flow in a Channel Expansion.” *J. Comput. Phys.* 54: 468–88.
+Patera, Anthony T. 1984. “A Spectral Element Method for Fluid Dynamics: Laminar Flow in a Channel Expansion.” *J. Comput. Phys.* 54 (3): 468–88. doi:[10.1016/0021-9991(84)90128-1](http://dx.doi.org/10.1016/0021-9991(84)90128-1).
 
 Peter, Daniel, Dimitri Komatitsch, Yang Luo, Roland Martin, Nicolas <span>Le Goff</span>, Emanuele Casarotti, Pieyre <span>Le Loher</span>, et al. 2011. “Forward and Adjoint Simulations of Seismic Wave Propagation on Fully Unstructured Hexahedral Meshes.” *Geophys. J. Int.* 186 (2): 721–39. doi:[10.1111/j.1365-246X.2011.05044.x](http://dx.doi.org/10.1111/j.1365-246X.2011.05044.x).
 
@@ -286,6 +333,10 @@ Taylor, M. A., and B. A. Wingate. 2000. “A Generalized Diagonal Mass Matrix Sp
 
 Teukolsky, Saul A. 2015. “Short Note on the Mass Matrix for Gauss-Lobatto Grid Points.” *J. Comput. Phys.* 283: 408–13. doi:[10.1016/j.jcp.2014.12.012](http://dx.doi.org/10.1016/j.jcp.2014.12.012).
 
+Tong, Ping, Chin-Wu Chen, Dimitri Komatitsch, Piero Basini, and Qinya Liu. 2014. “High-Resolution Seismic Array Imaging Based on a SEM-FK Hybrid Method.” *Geophys. J. Int.* 197 (1): 369–95. doi:[10.1093/gji/ggt508](http://dx.doi.org/10.1093/gji/ggt508).
+
+Tong, Ping, Dimitri Komatitsch, Tai-Lin Tseng, Shu-Huei Hung, Chin-Wu Chen, Piero Basini, and Qinya Liu. 2014. “A 3-D Spectral-Element and Frequency-Wave Number Hybrid Method for High-Resolution Seismic Array Imaging.” *Geophys. Res. Lett.* 41 (20): 7025–34. doi:[10.1002/2014GL061644](http://dx.doi.org/10.1002/2014GL061644).
+
 Tromp, J., and D. Komatitsch. 2000. “Spectral-Element Simulations of Wave Propagation in a Laterally Homogeneous Earth Model.” In *Problems in Geophysics for the New Millennium*, edited by E. Boschi, G. Ekström, and A. Morelli, 351–72. Roma, Italy: INGV.
 
 Tromp, Jeroen, Dimitri Komatitsch, and Qinya Liu. 2008. “Spectral-Element and Adjoint Methods in Seismology.” *Communications in Computational Physics* 3 (1): 1–32.
@@ -300,6 +351,8 @@ Vai, R., J. M. Castillo-Covarrubias, F. J. Sánchez-Sesma, D. Komatitsch, and J.
 
 Virieux, J., and S. Operto. 2009. “An Overview of Full-Waveform Inversion in Exploration Geophysics.” *Geophysics* 74 (6): WCC1–C26. doi:[10.1190/1.3238367](http://dx.doi.org/10.1190/1.3238367).
 
+Wang, Yi, Sébastien Chevrot, Vadim Monteiller, Dimitri Komatitsch, Frédéric Mouthereau, Gianreto Manatschal, Matthieu Sylvander, et al. 2016. “The Deep Roots of the Western Pyrenees Revealed by Full Waveform Inversion of Teleseismic \(P\) Waves.” *Geology* 44 (6): 475–78. doi:[10.1130/G37812.1](http://dx.doi.org/10.1130/G37812.1).
+
 Wijk, Kasper van, Dimitri Komatitsch, John A. Scales, and Jeroen Tromp. 2004. “Analysis of Strong Scattering at the Micro-Scale.” *J. Acoust. Soc. Am.* 115 (3): 1006–11. doi:[10.1121/1.1647480](http://dx.doi.org/10.1121/1.1647480).
 
 Wilcox, Lucas C., Georg Stadler, Carsten Burstedde, and Omar Ghattas. 2010. “A High-Order Discontinuous Galerkin Method for Wave Propagation Through Coupled Elastic-Acoustic Media.” *J. Comput. Phys.* 229 (24): 9373–96. doi:[10.1016/j.jcp.2010.09.008](http://dx.doi.org/10.1016/j.jcp.2010.09.008).
@@ -308,11 +361,12 @@ Wingate, B. A., and J. P. Boyd. 1996. “Spectral Element Methods on Triangles f
 
 Xie, Zhinan, Dimitri Komatitsch, Roland Martin, and René Matzen. 2014. “Improved Forward Wave Propagation and Adjoint-Based Sensitivity Kernel Calculations Using a Numerically Stable Finite-Element PML.” *Geophys. J. Int.* 198 (3): 1714–47. doi:[10.1093/gji/ggu219](http://dx.doi.org/10.1093/gji/ggu219).
 
-Xie, Zhinan, René Matzen, Paul Cristini, Dimitri Komatitsch, and Roland Martin. 2016. “A Perfectly Matched Layer for Fluid-Solid Problems: Application to Ocean-Acoustics Simulations with Solid Ocean Bottoms.” *J. Acoust. Soc. Am.*
+Xie, Zhinan, René Matzen, Paul Cristini, Dimitri Komatitsch, and Roland Martin. 2016. “A Perfectly Matched Layer for Fluid-Solid Problems: Application to Ocean-Acoustics Simulations with Solid Ocean Bottoms.” *J. Acoust. Soc. Am.* 140 (1): 165–75. doi:[10.1121/1.4954736](http://dx.doi.org/10.1121/1.4954736).
 
 Zhu, L., and H. Kanamori. 2000. “Moho Depth Variation in Southern California from Teleseismic Receiver Functions.” *J. Geophys. Res.* 105: 2969–80.
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
+> (Jul 26, 2018)
 
