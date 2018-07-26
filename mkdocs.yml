@@ -24,7 +24,7 @@ theme: readthedocs
 docs_dir: ./USER_MANUAL
 site_dir: ./site
 
-strict: true
+#strict: true
 
 
 pages:
