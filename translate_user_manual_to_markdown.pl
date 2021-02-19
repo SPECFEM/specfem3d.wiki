@@ -111,7 +111,10 @@ $sidebar .= "**Development wiki**\n";
 $sidebar .= "- [[Home]]\n";
 
 # additional sidebar pages
-if ($version_type == 1){
+if ($version_type == 0){
+  # SPECFEM3D_GLOBE
+  $sidebar .= "- [[Using-BOAST-for-generating-kernels]]\n";
+} elsif ($version_type == 1){
   # SPECFEM3D_Cartesian wiki
   $sidebar .= "- [[Best Practices]]\n";
   $sidebar .= "- [[Using Git for SPECFEM]]\n";

@@ -30,8 +30,10 @@ do
   #echo "  markdown files: $len"
   #echo "  $files"
   for f in ${files[@]}; do
-    echo "  $f: replacing $name.pdf with $name.jpg ..."
-    sed -i "s/$name.pdf/$name.jpg/g" $f
+    if [[ $f == *.md ]]; then
+      echo "  $f: replacing $name.pdf with $name.jpg ..."
+      sed -i "s/$name.pdf/$name.jpg/g" $f
+    fi
   done
 
   #one-liner:
