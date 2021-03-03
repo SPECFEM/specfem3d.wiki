@@ -1,5 +1,6 @@
 **Development wiki**
 - [[Home]]
+- [[Development plan]]
 - [[Best Practices]]
 - [[Using Git for SPECFEM]]
 - [[FOR ADVANCED USERS ONLY / PLEASE DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING / Advanced Git Topics]]
