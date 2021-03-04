@@ -109,6 +109,7 @@ $info .= "> ($datestring)\n\n";
 $sidebar = '';
 $sidebar .= "**Development wiki**\n";
 $sidebar .= "- [[Home]]\n";
+$sidebar .= "- [[Development plan]]\n";
 
 # additional sidebar pages
 if ($version_type == 0){
