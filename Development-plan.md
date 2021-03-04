@@ -1,6 +1,7 @@
 # Development plan
 
-update: March, 2021
+## SPECFEM3D_Cartesian
+last update: March, 2021
 
 
 | Feature | Priority | Timeline | Status | Version |
