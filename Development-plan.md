@@ -3,11 +3,11 @@
 update: March, 2021
 
 
-| Feature | Priority | Timeline | Status |
-----------|----------|----------|------|
-| GPU rate&state friction | medium | 2021-03 | [100%] :heavy_check_mark: |
-| waterlayered_halfspace/ misses GPU output for acoustic domains | medium | - | :cloud_with_rain: |
-| HIP version | medium | Q1 2021 | [50%] :wrench: |
+| Feature | Priority | Timeline | Status | Version |
+----------|----------|----------|------|-----|
+| GPU rate&state friction | medium | 2021-03 | [100%] :heavy_check_mark: | version 3.0 |
+| waterlayered_halfspace/ misses GPU output for acoustic domains | medium | - | :cloud_with_rain: | version 3.0 |
+| HIP version | medium | Q1 2021 | [50%] :wrench: | version 3.0 |
 | local time stepping     | medium | Q2 2021 | [25%] :cloud_with_rain: :thumbsup: |
 | time-reversal simulation (by Zoe) | high | Q1 2021 | :thumbsup: |
 | add inversion example | medium | - | :cloud_with_rain: |
