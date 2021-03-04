@@ -1,5 +1,7 @@
 Welcome to the development wiki of SPECFEM3D.  The goal of this page is to provide instructions and best practices to guide developers and contributing scientists. It is intended as a developer reference, not as a replacement for the user manual.
 
+- [[Development plan]]: Updated list of features and issues to work on for upcoming releases.
+
 - [[Best Practices]]:  Accepted conventions for SPECFEM development are described here.  To create a product that is maintainable over the long term, it is important that contributing scientists follow these conventions.
 
 - [Software Carpentry Git Tutorial](https://swcarpentry.github.io/git-novice/index.html): For those who are not familiar with Git, we recommend attempting this tutorial, or even better, attending an in-person tutorial session if available in your area.
