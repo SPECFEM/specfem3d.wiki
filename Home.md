@@ -2,7 +2,7 @@ Welcome to the development wiki of SPECFEM3D.  The goal of this page is to provi
 
 - [[Development plan]]: Updated list of features and issues to work on for upcoming releases.
 
-- [[manual_SPECFEM3D]]: User manual of SPECFEM3D
+- [[manual_SPECFEM3D_Cartesian]]: User manual of SPECFEM3D
 
 - [[Best Practices]]:  Accepted conventions for SPECFEM development are described here.  To create a product that is maintainable over the long term, it is important that contributing scientists follow these conventions.
 
