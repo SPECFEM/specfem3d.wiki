@@ -20,6 +20,7 @@ last update: March, 2021
 | simplify split-node meshing for surfaces | low | - | - |
 | higher-order time scheme symplectic | low | - | - |
 | OpenCL version | low | - | - |
+| PHDF5 & IO server support<p><br>from [Masaro's modified version](https://github.com/mnagaso/specfem3d/tree/phdf5_support_plus_io_server)<p> | medium | - | - |
 
 ***
 
