@@ -531,6 +531,20 @@ if ( $format =~ /markdown/ ){
   print FILE "\n**Table of Contents**\n\n";
   print FILE $contents;
   close(FILE);
+
+  # append content of index.md to manual_**.md file
+  $name = $outdir . '/' . "index.md";
+  if ($version_type == 0) {
+    # Globe
+    $name_manual = $outdir . '/' . "manual_SPECFEM3D_GLOBE.md";
+  }elsif ($version_type == 1) {
+    # Cartesian
+    $name_manual = $outdir . '/' . "manual_SPECFEM3D_Cartesian.md";
+  }elsif ($version_type == 2) {
+    # 2d-version
+    $name_manual = $outdir . '/' . "manual_SPECFEM2D.md";
+  }
+  system("cat $name_manual $name > $name_manual");
 }
 
 # mkdocs settings
@@ -626,6 +640,9 @@ if ( $format =~ /markdown/ ){
   print STDOUT @text;
   print STDOUT "\n";
 }
+
+# replace figure file endings *.pdf with *.jpg (in markdown files to properly show them on wiki pages)
+system("./replace_figures_pdf_for_markdown.sh");
 
 print STDOUT "\nCurrent directory is $current\n";
 print STDOUT "See files in directory $current/$outdir\n\n";
