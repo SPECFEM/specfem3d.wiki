@@ -58,16 +58,16 @@ compiler: GCC, Intel (v13.0), CUDA (v5.5)
 [![Build Status](https://travis-ci.org/geodynamics/specfem3d.svg?branch=devel)](https://travis-ci.org/geodynamics/specfem3d)
 <br>
 - for Pull requests: 
-  - 35 different tests, compile and run a limited number of timesteps:
+  - 35 different tests compile and run a limited number of timesteps
   - tests serial & MPI version
   - tests single & double precision
-  - tests Hex8 & Hex27 (NGNOD)
-  - tests SoCal w/ 1D_SoCal, 1D_PREM, 1D_Cascadia
   - tests NGLL 5 & NGLL 6
+  - tests Hex8 & Hex27 (NGNOD)
   - tests CMTSOLUTION & FORCESOLUTION source
   - tests Newmark & LDDRK time scheme
   - tests OpenMP version
   - tests acoustic, elastic & poroelastic media
+  - tests SoCal w/ 1D_SoCal, 1D_PREM, 1D_Cascadia
 
 [**Code coverage**](https://app.codecov.io/gh/geodynamics/specfem3d)<br>
 [![codecov](https://codecov.io/gh/geodynamics/specfem3d/branch/devel/graph/badge.svg)](https://codecov.io/gh/geodynamics/specfem3d)
