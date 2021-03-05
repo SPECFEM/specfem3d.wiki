@@ -34,6 +34,13 @@ last update: March, 2021
 
 ## Continuous testing
 
+[**Github Actions**](https://github.com/geodynamics/specfem3d/actions)<br>
+OS: Linux (Ubuntu-latest 20.04, Ubuntu 16.04), MacOS (v10.15 Catalina)<br>
+- for Pull requests: 
+  note, not working on geodynamics devel branch yet (not sure why...); only in personal repo danielpeter/specfem3d/
+  - make
+  - make tests
+
 [**Buildbot**](http://specfem3d-buildbot.princeton.edu/waterfall)<br>
 OS: Linux (Springdale Linux release 6.10)<br>
 compiler: GCC, Intel (v13.0), CUDA (v5.5)
