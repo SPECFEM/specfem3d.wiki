@@ -9,7 +9,7 @@ do
 
   name=`basename $fig .pdf`
   echo "  name: $name"
- 
+
   jpg=$dir/$name.jpg
   png=$dir/$name.png
 
@@ -24,7 +24,7 @@ do
     convert -density 150 -colorspace rgb $fig $jpg
   fi
 
-  # replace text in markdown 
+  # replace text in markdown
   files=`grep $name.pdf -rl ./*`
   len=${#files[@]}
   #echo "  markdown files: $len"
