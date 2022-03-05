@@ -7,8 +7,7 @@ last update: March, 2021
 | Feature | Priority | Timeline | Status | Version |
 ----------|----------|----------|------|-----|
 | GPU rate&state friction | medium | 2021-03 | [100%] :heavy_check_mark: | version 3.0 |
-| waterlayered_halfspace/ misses GPU output for acoustic domains | medium | - | :cloud_with_rain: | version 3.0 |
-| HIP version | medium | Q1 2021 | [50%] :wrench: | version 3.0 |
+| HIP version | medium | 2021-05 | [100%] :heavy_check_mark: | version 3.0 |
 | local time stepping     | medium | Q2 2021 | [25%] :cloud_with_rain: :thumbsup: |
 | add inversion example | medium | - | :cloud_with_rain: |
 | poroelastic attenuation | medium | - | :cloud_with_rain: |
@@ -23,12 +22,10 @@ last update: March, 2021
 
 ***
 
-| Issue | Priority | Timeline | Status |
+| Current Issue | Priority | Timeline | Status |
 ----------|----------|----------|------|
-| GPU fix tpv5/ example   | medium | 2021-03 | [100%] :heavy_check_mark: |
-| GPU check homogeneous_halfspace_HEX8_elastic_no_absorbing/    | medium | - | [10%] :wrench: |
-| GPU check homogeneous_halfspace_HEX27_elastic_no_absorbing/   | medium | - | [10%] :wrench: |
-| GPU check small_example_coupling_FK_specfem/ | medium | - | [10%] :wrench: |
+| GPU check small_example_coupling_FK_specfem/ | medium | 2022-03 | [100%] :heavy_check_mark: |
+| kernel simulation for small_example_coupling_FK_specfem/ | medium | 2022-03 | [100%] :heavy_check_mark: |
 
 ***
 
@@ -39,9 +36,9 @@ last update: March, 2021
 <br>
 OS: Linux (Ubuntu-latest 20.04, Ubuntu 16.04), MacOS (v10.15 Catalina)<br>
 - for Pull requests:
-  note, not working on geodynamics devel branch yet (not sure why...); only in personal repo danielpeter/specfem3d/
   - make
   - make tests
+  - example testing (17 examples)
 
 [**Buildbot**](http://specfem3d-buildbot.princeton.edu/waterfall)<br>
 OS: Linux (Springdale Linux release 6.10)<br>
@@ -63,8 +60,8 @@ compiler: GCC, Intel (v13.0), CUDA (v5.5)
 
 
 
-[**Travis-CI**](https://travis-ci.org/github/geodynamics/specfem3d)<br>
-[![Build Status](https://travis-ci.org/geodynamics/specfem3d.svg?branch=devel)](https://travis-ci.org/geodynamics/specfem3d)
+[**Travis-CI**](https://app.travis-ci.com/github/geodynamics/specfem3d)<br>
+[![Build Status](https://app.travis-ci.com/geodynamics/specfem3d.svg?branch=devel)](https://app.travis-ci.com/geodynamics/specfem3d)
 <br>
 - for Pull requests:
   - 35 different tests compile and run a limited number of timesteps
@@ -85,11 +82,11 @@ compiler: GCC, Intel (v13.0), CUDA (v5.5)
   - includes only CPU code tests
 
 **Jenkins**<br>
-OS: Linux (Ubuntu 16.04.7 LTS)<br>
-compiler: GCC (v5.4.0), CUDA (v10.1)<br>
+OS: Linux (Ubuntu 18.04.1)<br>
+compiler: GCC (v7.5.0), CUDA (v11.2)<br>
 hardware: CPU Intel(R) Xeon(R) CPU E5-2680 v3, GPU Tesla K40c<br>
 
-- for Pull requests:
+- for Push to devel repository (after accepting Pull Requests):
   - make tests
   - example simple model CPU & GPU
   - example noise CPU & GPU
@@ -102,6 +99,10 @@ hardware: CPU Intel(R) Xeon(R) CPU E5-2680 v3, GPU Tesla K40c<br>
   - example homogeneous_halfspace kernel CPU & GPU
   - example waterlayered_poroelastic CPU
   - example waterlayered_halfspace CPU
+  - example small elastic analytic CPU/GPU & ASDF
+  - example simple model OpenMP/ADIOS1/ADIOS2/HIP
+
+
 
 [**Azure**](https://dev.azure.com/danielpeter22/SPECFEM3D/_build)<br>
 [![Azure Status](https://dev.azure.com/danielpeter22/SPECFEM3D/_apis/build/status/geodynamics.specfem3d?branchName=devel)](https://dev.azure.com/danielpeter22/SPECFEM3D/_build/latest?definitionId=5&branchName=devel)<br>
