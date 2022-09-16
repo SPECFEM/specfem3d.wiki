@@ -4,6 +4,8 @@
 #  Script to automatically translate .tex files into markdown
 #  (see original translate script in SPECFEM3D/wiki/)
 #
+# new pandoc version 2.xx has different options/formats
+#
 # reads all .tex files in the doc/USER_MANUAL/ directory
 #################################################################################
 ## USER PARAMETERS
@@ -22,7 +24,10 @@ $ending = '.md' ;
 
 ## additional pandoc options
 ## table of content (toc),..
-$addons = '--toc --smart'; # --reference-links leads to problems with figures
+# pandoc old version
+#$addons = '--toc --smart'; # --reference-links leads to problems with figures
+# pandoc new version
+$addons = '--toc --markdown-headings=setext';
 
 ## input directory (LaTeX user manual)
 $indir = '../doc/USER_MANUAL';
@@ -227,7 +232,17 @@ foreach $name (@objects) {
   close(FILE);
 
   # converts latex to markup
-  system("$pandoc -s $tmp -f latex -t $format -o $mkname --biblio $bib --filter pandoc-citeproc $addons");
+  # pandoc versions < 2.x
+  #system("$pandoc -s $tmp -f latex -t $format -o $mkname --biblio $bib --filter pandoc-citeproc $addons");
+  #
+  # pandoc versions >= 2.x
+  # see: https://pandoc.org/MANUAL.htm
+  # format 'markdown_github' is deprecated, using 'gfm' instead with extensions '-yaml_metadata_block-raw_html+hard_line_breaks'
+  # check list of extensions: pandoc --list-extensions=gfm
+  #
+  system("cp -v $tmp tmp.txt");
+  system("$pandoc --from latex --to gfm-yaml_metadata_block-raw_html+hard_line_breaks --output=$mkname $addons --bibliography=$bib --citeproc --standalone $tmp");
+
 
   # modifies table of contents
   if ( $format =~ /markdown/ ){
@@ -255,7 +270,12 @@ foreach $name (@objects) {
       #print STDOUT "    chapter starts at line: $chapterindex \n";
 
       my @newtext;
-      $done = 0;
+
+      # pandoc old version: replaces toc format with github readable format
+      #$done = 0;
+      # pandoc new version: uses formatting from pandoc
+      $done = 1;
+
       $nline = 0;
       foreach $line (@text){
         # checks until first chapter line
@@ -457,7 +477,7 @@ foreach $name (@objects) {
         if ($line =~ /figures\/mpi\_slices\.pdf/){
           ($divstring) = $line =~ /<div(.*)<\/div>/;
           #print STDOUT "  div string: $divstring\n";
-          $newline = '![](figures/mpi_slices.pdf) ![](figures/fullmesh_18.pdf) ';
+          $newline = '![](figures/mpi_slices.jpg) ![](figures/fullmesh_18.jpg) ';
           # next line already contains figure div-section
           #$newline .= '<div' . $divstring . '</div>';
           $text[$i] = $newline;
