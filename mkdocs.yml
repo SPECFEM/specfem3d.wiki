@@ -55,6 +55,7 @@ pages:
   - Authors: 'authors.md'
   - Bug Reports: 'bug_reports.md'
   - Copyright And Version: 'copyright_and_version.md'
+  - Features: 'features.md'
   - Notes And Acknowledgement: 'notes_and_acknowledgement.md'
   - Sponsors: 'sponsors.md'
 

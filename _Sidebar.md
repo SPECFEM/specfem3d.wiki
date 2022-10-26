@@ -31,6 +31,7 @@
 - [[authors]]
 - [[bug_reports]]
 - [[copyright_and_version]]
+- [[features]]
 - [[manual_SPECFEM3D_Cartesian]]
 - [[notes_and_acknowledgement]]
 - [[sponsors]]
