@@ -66,13 +66,13 @@ This explains how to merge a branch `devel_7.0.0.RC` into the branch `master` of
 
 1. Build a local clone of the repo
 
-		$ git clone --recursive git@github.com:geodynamics/specfem3d_globe.git
+		$ git clone --recursive git@github.com:SPECFEM/specfem3d_globe.git
 
     Note that this will create a different clone than the one you use for your developments. The `origin` remote will be the main repository as opposed to your own fork on GitHub. To check that do,
 
 	        $ git remote -v
-	    	origin	git@github.com:geodynamics/specfem3d_globe.git (fetch)
-	    	origin	git@github.com:geodynamics/specfem3d_globe.git (push)
+	    	origin	git@github.com:SPECFEM/specfem3d_globe.git (fetch)
+	    	origin	git@github.com:SPECFEM/specfem3d_globe.git (push)
 
 2. Now pull the branch you want to merge into master, `devel_7.0.0.RC` in this example
 

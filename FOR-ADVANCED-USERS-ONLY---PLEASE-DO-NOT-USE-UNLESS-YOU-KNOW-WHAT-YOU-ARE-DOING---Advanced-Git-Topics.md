@@ -20,7 +20,7 @@ PLEASE DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING
     - [Make the changes](#make-the-changes)
     - [Commit your changes locally](#commit-your-changes-locally)
     - [Check that your local repository is in sync with upstream](#check-that-your-local-repository-is-in-sync-with-upstream)
-  - [Submit new contributions upstream (geodynamics)](#submit-new-contributions-upstream-geodynamics)
+  - [Submit new contributions upstream (SPECFEM)](#submit-new-contributions-upstream)
     - [Make a pull request from your forked GitHub repository page](#make-a-pull-request-from-your-forked-github-repository-page)
     - [Await decision from the code maintainers](#await-decision-from-the-code-maintainers)
   - [Keeping your repository in sync](#keeping-your-repository-in-sync)
@@ -122,10 +122,10 @@ This is done in a web browser, see (<https://help.github.com/articles/fork-a-rep
 ### Configure remotes connecting to the original repository
 
     $ cd SPECFEM3D
-    $ git remote add upstream https://github.com/geodynamics/specfem3d.git
+    $ git remote add upstream https://github.com/SPECFEM/specfem3d.git
 
     $ git fetch upstream
-    From https://github.com/geodynamics/specfem3d
+    From https://github.com/SPECFEM/specfem3d
      * [new branch]      coupling_vadim -> upstream/coupling_vadim
      * [new branch]      devel      -> upstream/devel
      * [new branch]      master     -> upstream/master
@@ -209,7 +209,7 @@ Note: You can use " git commit -a –amend " to fix commits that included accide
         To git@github.com:johndoe/specfem3d.git
            4ba0960..f618395  devel -> devel
 
-Submit new contributions upstream (geodynamics)
+Submit new contributions upstream (SPECFEM)
 -----------------------------------------------
 
 ### Make a pull request from your forked GitHub repository page
@@ -220,7 +220,7 @@ Submit new contributions upstream (geodynamics)
 
 -   Click "New Pull Request"
 
--   Create a pull-request to push the changes from johndoe:devel into geodynamics:devel Note that you are not pushing the johndoe:devel branch into the geodynamics/devel branch but into **geodynamics:devel**.
+-   Create a pull-request to push the changes from johndoe:devel into SPECFEM:devel Note that you are not pushing the johndoe:devel branch into the SPECFEM/devel branch but into **SPECFEM:devel**.
 
 -   Check that the message says "Able to merge - These branches can be automatically merged"
 
@@ -237,14 +237,14 @@ Unless you are using feature branches (which are not described here), you should
 
 Updating your local repository is a three stage process:
 
--   Fetch new commits from upstream (the geodynamics repository):
+-   Fetch new commits from upstream (the SPECFEM repository):
 
         $ git fetch upstream
         remote: Counting objects: 91, done.
         remote: Compressing objects: 100% (75/75), done.
         remote: Total 91 (delta 48), reused 34 (delta 16)
         Unpacking objects: 100% (91/91), done.
-        From https://github.com/geodynamics/specfem3d
+        From https://github.com/SPECFEM/specfem3d
            f36f97e..b87b2a2  devel      -> upstream/devel
         Fetching submodule EXAMPLES
         remote: Counting objects: 152, done.
@@ -301,7 +301,7 @@ Some developers find it very useful to define aliases once and for all in their 
 
 -   To get a copy of the "devel" branch of the code once and for all (replace "komatits" with your login at GitHub):
 
-        alias getinitialcopyofthecode 'git clone --recursive https://github.com/komatits/specfem3d.git SPECFEM3D ; cd SPECFEM3D/ ; git remote add upstream https://github.com/geodynamics/specfem3d.git ; git fetch upstream ; git remote set-url origin https://komatits@github.com/komatits/specfem3d.git ; git checkout --track origin/devel ; cd examples ; git checkout master ; git remote set-url --push origin ssh://git@vcs.geodynamics.org/specfem3d_examples ; cd .. ; git branch '
+        alias getinitialcopyofthecode 'git clone --recursive https://github.com/komatits/specfem3d.git SPECFEM3D ; cd SPECFEM3D/ ; git remote add upstream https://github.com/SPECFEM/specfem3d.git ; git fetch upstream ; git remote set-url origin https://komatits@github.com/komatits/specfem3d.git ; git checkout --track origin/devel ; cd examples ; git checkout master ; git remote set-url --push origin ssh://git@vcs.geodynamics.org/specfem3d_examples ; cd .. ; git branch '
 
 -   To commit all your modified files:
 

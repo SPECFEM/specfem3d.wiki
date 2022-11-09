@@ -107,7 +107,7 @@ One-time configuration for each repository
 
 -   Clone the repository on your machine (**_`VERY IMPORTANT`_**: in what follows the example is given for `specfem3d`, but you can replace that with `specfem2d` or `specfem3d_globe` if you want to use any of the other two packages)
 
-        $ git clone geodynamics/specfem3d
+        $ git clone SPECFEM/specfem3d
 
 -   Checkout the `devel` branch
 

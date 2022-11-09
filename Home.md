@@ -14,7 +14,7 @@ Welcome to the development wiki of SPECFEM3D.  The goal of this page is to provi
 
 - [[Versioning Conventions]]:  The conventions behind SPECFEM's version numbering system are explained here.
 
-<!-- raw image: https://raw.githubusercontent.com/wiki/geodynamics/specfem3d/figures/specfem3d.jpg -->
+<!-- raw image: https://raw.githubusercontent.com/wiki/SPECFEM/specfem3d/figures/specfem3d.jpg -->
 ![SPECFEM3D](wiki/figures/specfem3d.jpg "SPECFEM3D Los Angeles screenshot")
 
 

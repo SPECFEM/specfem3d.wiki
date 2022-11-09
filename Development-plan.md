@@ -31,8 +31,8 @@ last update: March, 2021
 
 ## Continuous testing
 
-[**Github Actions**](https://github.com/geodynamics/specfem3d/actions)<br>
-![Workflow](https://github.com/geodynamics/specfem3d/actions/workflows/CI.yml/badge.svg)
+[**Github Actions**](https://github.com/SPECFEM/specfem3d/actions)<br>
+![Workflow](https://github.com/SPECFEM/specfem3d/actions/workflows/CI.yml/badge.svg)
 <br>
 OS: Linux (Ubuntu-latest 20.04, Ubuntu 16.04), MacOS (v10.15 Catalina)<br>
 - for Pull requests:
@@ -60,8 +60,8 @@ compiler: GCC, Intel (v13.0), CUDA (v5.5)
 
 
 
-[**Travis-CI**](https://app.travis-ci.com/github/geodynamics/specfem3d)<br>
-[![Build Status](https://app.travis-ci.com/geodynamics/specfem3d.svg?branch=devel)](https://app.travis-ci.com/geodynamics/specfem3d)
+[**Travis-CI**](https://app.travis-ci.com/github/SPECFEM/specfem3d)<br>
+[![Build Status](https://app.travis-ci.com/SPECFEM/specfem3d.svg?branch=devel)](https://app.travis-ci.com/SPECFEM/specfem3d)
 <br>
 - for Pull requests:
   - 35 different tests compile and run a limited number of timesteps
@@ -75,8 +75,8 @@ compiler: GCC, Intel (v13.0), CUDA (v5.5)
   - tests acoustic, elastic & poroelastic media
   - tests SoCal w/ 1D_SoCal, 1D_PREM, 1D_Cascadia
 
-[**Code coverage**](https://app.codecov.io/gh/geodynamics/specfem3d)<br>
-[![codecov](https://codecov.io/gh/geodynamics/specfem3d/branch/devel/graph/badge.svg)](https://codecov.io/gh/geodynamics/specfem3d)
+[**Code coverage**](https://app.codecov.io/gh/SPECFEM/specfem3d)<br>
+[![codecov](https://codecov.io/gh/SPECFEM/specfem3d/branch/devel/graph/badge.svg)](https://codecov.io/gh/SPECFEM/specfem3d)
 <br>
   - integrated through travis tests
   - includes only CPU code tests

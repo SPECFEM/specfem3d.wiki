@@ -10,11 +10,11 @@
 #
 
 site_name: SPECFEM3D_Cartesian
-site_url: https://geodynamics.org/cig/software/specfem3d/
+site_url: https://geodynamics.org/resources/specfem3dcartesian
 site_description: Documentation for SPECFEM3D_Cartesian
 
-repo_url: https://github.com/geodynamics/specfem3d
-copyright: Copyright &copy; <a href="https://github.com/geodynamics/specfem3d">SPECFEM3D_Cartesian</a>
+repo_url: https://github.com/SPECFEM/specfem3d
+copyright: Copyright &copy; <a href="https://github.com/SPECFEM/specfem3d">SPECFEM3D_Cartesian</a>
 
 # RTD hardcodes the theme to readthedocs, see: https://github.com/rtfd/readthedocs.org/issues/978
 # but bootstrap would be nicer...

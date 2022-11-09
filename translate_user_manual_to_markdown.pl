@@ -526,13 +526,13 @@ if ( $format =~ /markdown/ ){
   $pdfinfo .= "> For the current PDF version see: ";
   if ($version_type == 0) {
     # Globe
-    $pdfinfo .= "[manual_SPECFEM3D_GLOBE.pdf](https://github.com/geodynamics/specfem3d_globe/raw/devel/doc/USER_MANUAL/manual_SPECFEM3D_GLOBE.pdf)\n";
+    $pdfinfo .= "[manual_SPECFEM3D_GLOBE.pdf](https://github.com/SPECFEM/specfem3d_globe/raw/devel/doc/USER_MANUAL/manual_SPECFEM3D_GLOBE.pdf)\n";
   } elsif ($version_type == 1)  {
     # Cartesian
-    $pdfinfo .= "[manual_SPECFEM3D_Cartesian.pdf](https://github.com/geodynamics/specfem3d/raw/devel/doc/USER_MANUAL/manual_SPECFEM3D_Cartesian.pdf)\n";
+    $pdfinfo .= "[manual_SPECFEM3D_Cartesian.pdf](https://github.com/SPECFEM/specfem3d/raw/devel/doc/USER_MANUAL/manual_SPECFEM3D_Cartesian.pdf)\n";
   } elsif ($version_type == 2) {
     # 2d-version
-    $pdfinfo .= "[manual_SPECFEM2D.pdf](https://github.com/geodynamics/specfem2d/raw/devel/doc/USER_MANUAL/manual_SPECFEM2D.pdf)\n";
+    $pdfinfo .= "[manual_SPECFEM2D.pdf](https://github.com/SPECFEM/specfem2d/raw/devel/doc/USER_MANUAL/manual_SPECFEM2D.pdf)\n";
   }
   $pdfinfo .= ">\n\n";
   print FILE $pdfinfo;
@@ -590,11 +590,11 @@ if ( $format =~ /markdown/ ){
     print FILE $info;
     print FILE "\n";
     print FILE "site_name: SPECFEM3D_GLOBE\n";
-    print FILE "site_url: https://geodynamics.org/cig/software/specfem3d_globe/\n";
+    print FILE "site_url: https://geodynamics.org/resources/specfem3d\n";
     print FILE "site_description: Documentation for SPECFEM3D_GLOBE\n";
     print FILE "\n";
-    print FILE "repo_url: https://github.com/geodynamics/specfem3d_globe\n";
-    print FILE "copyright: Copyright &copy; <a href=\"https://github.com/geodynamics/specfem3d_globe\">SPECFEM3D_GLOBE</a>\n";
+    print FILE "repo_url: https://github.com/SPECFEM/specfem3d_globe\n";
+    print FILE "copyright: Copyright &copy; <a href=\"https://github.com/SPECFEM/specfem3d_globe\">SPECFEM3D_GLOBE</a>\n";
   } elsif ($version_type == 1){
     # Cartesian version
     print FILE "#\n";
@@ -604,11 +604,11 @@ if ( $format =~ /markdown/ ){
     print FILE $info;
     print FILE "\n";
     print FILE "site_name: SPECFEM3D_Cartesian\n";
-    print FILE "site_url: https://geodynamics.org/cig/software/specfem3d/\n";
+    print FILE "site_url: https://geodynamics.org/resources/specfem3dcartesian\n";
     print FILE "site_description: Documentation for SPECFEM3D_Cartesian\n";
     print FILE "\n";
-    print FILE "repo_url: https://github.com/geodynamics/specfem3d\n";
-    print FILE "copyright: Copyright &copy; <a href=\"https://github.com/geodynamics/specfem3d\">SPECFEM3D_Cartesian</a>\n";
+    print FILE "repo_url: https://github.com/SPECFEM/specfem3d\n";
+    print FILE "copyright: Copyright &copy; <a href=\"https://github.com/SPECFEM/specfem3d\">SPECFEM3D_Cartesian</a>\n";
   } elsif ($version_type == 2){
     # 2D-version
     print FILE "#\n";
@@ -618,11 +618,11 @@ if ( $format =~ /markdown/ ){
     print FILE $info;
     print FILE "\n";
     print FILE "site_name: SPECFEM2D\n";
-    print FILE "site_url: https://geodynamics.org/cig/software/specfem2d/\n";
+    print FILE "site_url: https://geodynamics.org/resources/specfem2d\n";
     print FILE "site_description: Documentation for SPECFEM2D\n";
     print FILE "\n";
-    print FILE "repo_url: https://github.com/geodynamics/specfem2d\n";
-    print FILE "copyright: Copyright &copy; <a href=\"https://github.com/geodynamics/specfem2d\">SPECFEM2D</a>\n";
+    print FILE "repo_url: https://github.com/SPECFEM/specfem2d\n";
+    print FILE "copyright: Copyright &copy; <a href=\"https://github.com/SPECFEM/specfem2d\">SPECFEM2D</a>\n";
   }
 
   # theme
