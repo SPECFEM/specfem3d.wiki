@@ -122,10 +122,10 @@ if ($version_type == 0){
   $sidebar .= "- [[Using-BOAST-for-generating-kernels]]\n";
 } elsif ($version_type == 1){
   # SPECFEM3D_Cartesian wiki
-  $sidebar .= "- [[Versioning Conventions]]\n";
   $sidebar .= "- [[Best Practices]]\n";
   $sidebar .= "- [[Using Git for SPECFEM]]\n";
   $sidebar .= "- [[Advanced Git Topics]]\n";
+  $sidebar .= "- [[Versioning Conventions]]\n";
   $sidebar .= "- [[Merging Development Branches into Master]]\n";
 }
 
