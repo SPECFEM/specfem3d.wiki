@@ -122,10 +122,10 @@ if ($version_type == 0){
   $sidebar .= "- [[Using-BOAST-for-generating-kernels]]\n";
 } elsif ($version_type == 1){
   # SPECFEM3D_Cartesian wiki
+  $sidebar .= "- [[Versioning Conventions]]\n";
   $sidebar .= "- [[Best Practices]]\n";
   $sidebar .= "- [[Using Git for SPECFEM]]\n";
-  $sidebar .= "- [[FOR ADVANCED USERS ONLY / PLEASE DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING / Advanced Git Topics]]\n";
-  $sidebar .= "- [[Versioning Conventions]]\n";
+  $sidebar .= "- [[Advanced Git Topics]]\n";
   $sidebar .= "- [[Merging Development Branches into Master]]\n";
 }
 
@@ -340,10 +340,16 @@ foreach $name (@objects) {
       $name = $filename;
       # replaces underscore(_) with space(" ")
       $name =~ s/_/ /g;
+
+      # removes file ending .md for wiki name linking
+      $wikiname = $newfilename;
+      $wikiname =~ s/.md//g;
+      #print STDOUT "  adding to contents: wikiname $wikiname\n";
+
       # uppercase for first letter of each word
       $uppername = $name;
       $uppername =~ s/(\w+)/\u$1/g;
-      $contents .= "- [$uppername]($newfilename)\n";
+      $contents .= "- [$uppername]($wikiname)\n";
       #print STDOUT "  contents name $name renamed to $uppername\n";
 
       # pages format for mkdocs.yml
