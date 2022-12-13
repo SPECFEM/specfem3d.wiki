@@ -37,7 +37,7 @@ The following is a checklist to go through when updating the release version:
 
 * update version numbers in files:
   - [ ] VERSION file
-  - [ ] configure.ac, update configure script by: > autoreconf -i
+  - [ ] configure.ac, update configure script by: `autoreconf -i`
   - [ ] doc/USER_MANUAL/manual_SPECFEM3D_Cartesian.tex
   - [ ] (globe code) setup/adios_xml_files/par_header.xml
   - [ ] (globe code) src/specfem3D/write_output_SAC.f90

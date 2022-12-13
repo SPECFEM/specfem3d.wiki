@@ -1,10 +1,10 @@
 **Development wiki**
 - [[Home]]
 - [[Development plan]]
-- [[Versioning Conventions]]
 - [[Best Practices]]
 - [[Using Git for SPECFEM]]
 - [[Advanced Git Topics]]
+- [[Versioning Conventions]]
 - [[Merging Development Branches into Master]]
 
 **User manual**
