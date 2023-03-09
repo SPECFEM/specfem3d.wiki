@@ -1,0 +1,28 @@
+/* ----------------------------------------------------------------------------- 
+
+  extra CSS
+
+  customized style for readthedocs page: https://specfem2d.readthedocs.io/
+
+----------------------------------------------------------------------------- */
+
+h3 {
+  margin-top: 32px;
+}
+
+.wy-side-nav-search {
+  background-color: #b6b67b;
+}
+
+.wy-nav-side {
+  background: #553;
+}
+
+.wy-nav-content {
+  max-width: none;
+}
+
+.wy-table-responsive table td, .wy-table-responsive table th {
+  white-space: normal;
+}
+

@@ -580,6 +580,7 @@ if ( $format =~ /markdown/ ){
   open(FILE,">$name") or die "Couldn't open file: $name";
 
   $info  = "#\n";
+  $info .= "# !!! this file is automatically created by script ./translate_user_manual_to_markdown.pl !!!\n";
   $info .= "# for preview and testing, in a terminal go to this wiki/ directory and run:\n";
   $info .= "#   > mkdocs serve\n";
   $info .= "# on your local PC, then open a web-browser and go to address:\n";
@@ -595,6 +596,7 @@ if ( $format =~ /markdown/ ){
     print FILE "# see: http://specfem3d-globe.readthedocs.io/\n";
     print FILE $info;
     print FILE "\n";
+    print FILE "# site info\n";
     print FILE "site_name: SPECFEM3D_GLOBE\n";
     print FILE "site_url: https://geodynamics.org/resources/specfem3d\n";
     print FILE "site_description: Documentation for SPECFEM3D_GLOBE\n";
@@ -609,6 +611,7 @@ if ( $format =~ /markdown/ ){
     print FILE "# see: http://specfem3d.readthedocs.io/\n";
     print FILE $info;
     print FILE "\n";
+    print FILE "# site info\n";
     print FILE "site_name: SPECFEM3D_Cartesian\n";
     print FILE "site_url: https://geodynamics.org/resources/specfem3dcartesian\n";
     print FILE "site_description: Documentation for SPECFEM3D_Cartesian\n";
@@ -623,6 +626,7 @@ if ( $format =~ /markdown/ ){
     print FILE "# see: http://specfem2d.readthedocs.io/\n";
     print FILE $info;
     print FILE "\n";
+    print FILE "# site info\n";
     print FILE "site_name: SPECFEM2D\n";
     print FILE "site_url: https://geodynamics.org/resources/specfem2d\n";
     print FILE "site_description: Documentation for SPECFEM2D\n";
@@ -638,19 +642,39 @@ if ( $format =~ /markdown/ ){
   # theme changes in versions > 0.17.0:
   # https://www.mkdocs.org/about/release-notes/#version-0170-2017-10-19
   # https://www.mkdocs.org/about/release-notes/#theme-customization-1164
-  print FILE "theme: readthedocs\n";
-  print FILE "#theme: bootstrap\n";
+  print FILE "theme:\n";
+  print FILE "  name: readthedocs\n";
+  if ($version_type == 0) {
+    print FILE "  logo: 'figures/specfem_3d_globe-cover.jpg'\n";
+  } elsif ($version_type == 1){
+    print FILE "  logo: 'figures/specfem_3d_Cartesian-cover.jpg'\n";
+  } elsif ($version_type == 2){
+    print FILE "  logo: 'figures/specfem_2d-cover.jpg'\n";
+  }
   print FILE "\n";
+  print FILE "# custom docs path\n";
   print FILE "docs_dir: ./USER_MANUAL\n";
+  print FILE "\n";
+  print FILE "# additional CSS customization\n";
+  print FILE "extra_css: [extra.css]\n";
+  print FILE "\n";
+  print FILE "# output directory for generated html site\n";
   print FILE "site_dir: ./site\n";
   print FILE "\n";
   # checks links: https://www.mkdocs.org/user-guide/configuration/#strict
   # unsetting strict, readthedocs fails at the moment due to theme option changes in mkdocs
-  print FILE "#strict: true\n";
+  #print FILE "#strict: true\n";
+  #print FILE "\n";
+  print FILE "# 'Edit on Github' link\n";
+  print FILE "edit_uri_template: 'wiki/{path_noext}'\n";
   print FILE "\n\n";
 
   # pages layout
-  print FILE "pages:\n";
+  print FILE "# site layout\n";
+  # older mkdocs version < 1.0
+  #print FILE "pages:\n";
+  # newer mkdocs version > 1.4
+  print FILE "nav:\n";
   # old format
   #print FILE "- [index.md, 'Home']\n";
   # new format
