@@ -1,15 +1,15 @@
 # Development plan
 
 ## SPECFEM3D_Cartesian
-last update: March, 2021
+last update: March, 2023
 
 
 | Feature | Priority | Timeline | Status | Version |
 ----------|----------|----------|------|-----|
-| GPU rate&state friction | medium | 2021-03 | [100%] :heavy_check_mark: | version 3.0 |
-| HIP version | medium | 2021-05 | [100%] :heavy_check_mark: | version 3.0 |
-| local time stepping     | medium | Q2 2021 | [25%] :cloud_with_rain: :thumbsup: |
-| add inversion example | medium | - | :cloud_with_rain: |
+| GPU rate&state friction | medium | 2021-03 | [100%] :heavy_check_mark: | version 4.0 |
+| HIP version | medium | 2021-05 | [100%] :heavy_check_mark: | version 4.0 |
+| add inversion example | medium | Q4 2022 | [100%] | version 4.0 |
+| local time stepping     | medium | Q2 2023 | [25%] :cloud_with_rain: :thumbsup: |
 | poroelastic attenuation | medium | - | :cloud_with_rain: |
 | incorporate utils/CPML meshing | low | - | :zzz: |
 | power law attenuation | low | - | - |
@@ -28,6 +28,17 @@ last update: March, 2021
 | kernel simulation for small_example_coupling_FK_specfem/ | medium | 2022-03 | [100%] :heavy_check_mark: |
 
 ***
+
+### Version history
+- version 4.0 (December 2022):<br>
+Rafael Almada, Jean-Paul Ampuero, Etienne Bachmann, Kangchen Bai, Stephen Beller, Jordan Bishop, Alexis Bottero, Emanuele Casarotti, Clement Durochat, Rene Gassmoeller, Hom Nath Gharti, Leopold Grinberg, Aakash Gupta, Foivos Karakostas, Dimitri Komatitsch, Qinya Liu, Geordie McBain, Ryan Modrak, Vadim Monteiller, Masaru Nagaso, Elif Oral, Daniel Peter, Elliott Sales de Andrade,  James Smith, Carl Tape, Eduardo Valero Cano, Huihui Weng, Zhinan Xie
+  * various code improvements (fault solver, FK/DSM/AxiSEM coupling, gravity perturbations, energy integrals)
+  * inverse problem module
+  * parallel heuristic mesh decomposer
+  * ADIOS2 file I/O support
+  * ASDF seismogram output
+  * HIP GPU support
+
 
 ## Continuous testing
 
