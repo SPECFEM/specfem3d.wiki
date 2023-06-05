@@ -47,7 +47,7 @@ The following is a checklist to go through when updating the release version:
   - [ ] src/meshfem3D/meshfem3D.f90
   - [ ] src/specfem3D/specfem3D.F90
   - [ ] doc/USER_MANUAL/copyright_and_version.tex
-
+  - [ ] doc/USER_MANUAL/manual_SPECFEM3D.tex
 
 * update development plan:
   - [ ] wiki/Development-plan.md
@@ -57,3 +57,5 @@ The following is a checklist to go through when updating the release version:
   - [ ] what is new?
   - [ ] what has changed?
   - [ ] what bug fixes are done?
+
+

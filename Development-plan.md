@@ -30,7 +30,7 @@ last update: March, 2023
 ***
 
 ### Version history
-- version 4.0, March 2023:<br>
+- version 4.0, March 2023:<br>`
 Rafael Almada, Jean-Paul Ampuero, Etienne Bachmann, Kangchen Bai, Stephen Beller, Jordan Bishop, Alexis Bottero, Emanuele Casarotti, Clement Durochat, Rene Gassmoeller, Hom Nath Gharti, Leopold Grinberg, Aakash Gupta, Foivos Karakostas, Dimitri Komatitsch, Qinya Liu, Geordie McBain, Ryan Modrak, Vadim Monteiller, Masaru Nagaso, Elif Oral, Daniel Peter, Elliott Sales de Andrade,  James Smith, Carl Tape, Eduardo Valero Cano, Huihui Weng, Zhinan Xie
   * various code improvements (fault solver, FK/DSM/AxiSEM coupling, gravity perturbations, energy integrals)
   * inverse problem module
