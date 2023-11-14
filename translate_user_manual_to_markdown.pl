@@ -186,7 +186,7 @@ foreach $name (@objects) {
   system("cat $name > $tmp");
 
   # appends a reference section for citations
-  $cit = `fgrep '\\cite' $tmp`;
+  $cit = `grep -F '\\cite' $tmp`;
   chomp($cit);
   #print STDOUT "citations: $cit\n";
   if (length($cit) > 0){
@@ -200,7 +200,7 @@ foreach $name (@objects) {
 
   # pandoc doesn't like longtable in LaTeX input
   # replaces it with tabular
-  $cit = `fgrep 'begin{longtable}' $tmp`;
+  $cit = `grep -F 'begin{longtable}' $tmp`;
   chomp($cit);
   if (length($cit) > 0){
     print STDOUT "  replacing longtable with tabular environment\n";
@@ -247,7 +247,7 @@ foreach $name (@objects) {
   # modifies table of contents
   if ( $format =~ /markdown/ ){
     # checks if chapter line exists
-    $title = `fgrep '===' -B 1 $mkname | awk '{if(NR==1) print \$0}' `;
+    $title = `grep -F '===' -B 1 $mkname | awk '{if(NR==1) print \$0}' `;
     chomp($title);
 
     #adds to content
@@ -331,7 +331,7 @@ foreach $name (@objects) {
   # gets contents chapter titles
   if ( $format =~ /markdown/ ){
     # checks if chapter line exists
-    $title = `fgrep '===' -B 1 $mkname | awk '{if(NR==1) print \$0}' `;
+    $title = `grep -F '===' -B 1 $mkname | awk '{if(NR==1) print \$0}' `;
     chomp($title);
 
     #adds to content
@@ -369,7 +369,7 @@ foreach $name (@objects) {
     $divend = '</span></div>';
 
     # checks if figure line exists
-    $fig = `fgrep '![' $mkname`;
+    $fig = `grep -F '![' $mkname`;
     chomp($fig);
     if (length($fig) > 0){
       print STDOUT "  adding explicit figure captions\n";
