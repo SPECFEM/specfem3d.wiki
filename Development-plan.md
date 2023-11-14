@@ -9,7 +9,7 @@ last update: March, 2023
 | GPU rate&state friction | medium | 2021-03 | [100%] :heavy_check_mark: | version 4.0 |
 | HIP version | medium | 2021-05 | [100%] :heavy_check_mark: | version 4.0 |
 | add inversion example | medium | Q4 2022 | [100%] | version 4.0 |
-| local time stepping     | medium | Q2 2023 | [25%] :cloud_with_rain: :thumbsup: |
+| local time stepping     | medium | Q4 2023 | [100%] :heavy_check_mark: | version 4.1 |
 | poroelastic attenuation | medium | - | :cloud_with_rain: |
 | incorporate utils/CPML meshing | low | - | :zzz: |
 | power law attenuation | low | - | - |
@@ -18,7 +18,7 @@ last update: March, 2023
 | simplify split-node meshing for surfaces | low | - | - |
 | higher-order time scheme symplectic | low | - | - |
 | OpenCL version | low | - | - |
-| PHDF5 & IO server support<p><br>from [Masaro's modified version](https://github.com/mnagaso/specfem3d/tree/phdf5_support_plus_io_server)<p> | medium | - | - |
+| PHDF5 & IO server support<p><br>from [Masaro's modified version](https://github.com/mnagaso/specfem3d/tree/phdf5_support_plus_io_server)<p> | medium | [100%] :heavy_check_mark: | version 4.1 |
 
 ***
 
@@ -30,6 +30,16 @@ last update: March, 2023
 ***
 
 ### Version history
+
+- version 4.1, November 2023:<br>
+Rahul Garg, Hom Nath Gharti, Masaru Nagaso, Elif Oral, Daniel Peter.
+  * HDF5 file IO support 
+  * local time stepping
+  * strain seismograms; movie output for stresses 
+  * reuse feature for external STF
+  * various updates and improvements
+
+
 - version 4.0, March 2023:<br>`
 Rafael Almada, Jean-Paul Ampuero, Etienne Bachmann, Kangchen Bai, Stephen Beller, Jordan Bishop, Alexis Bottero, Emanuele Casarotti, Clement Durochat, Rene Gassmoeller, Hom Nath Gharti, Leopold Grinberg, Aakash Gupta, Foivos Karakostas, Dimitri Komatitsch, Qinya Liu, Geordie McBain, Ryan Modrak, Vadim Monteiller, Masaru Nagaso, Elif Oral, Daniel Peter, Elliott Sales de Andrade,  James Smith, Carl Tape, Eduardo Valero Cano, Huihui Weng, Zhinan Xie
   * various code improvements (fault solver, FK/DSM/AxiSEM coupling, gravity perturbations, energy integrals)
