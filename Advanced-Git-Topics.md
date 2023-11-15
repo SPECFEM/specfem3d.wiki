@@ -150,7 +150,7 @@ Develop new contributions
 
 -   Modify the code.
 
-        $ cd SPECFEM3D/utils/Cluster/pbs/
+        $ cd SPECFEM3D/utils/scripts/Cluster/pbs/
 
 -   Edit some file.
 
