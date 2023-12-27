@@ -113,7 +113,7 @@ or
 where for example `MI8,MI25,MI50,MI100,MI250,..` specifies the target GPU architecture of your card. Additional compilation flags can be added by specifying `HIP_FLAGS`, as for example:
 
       ./configure --with-hip=MI250 \
-          HIP_FLAGS="-fPIC -ftemplate-depth-2048 -fno-gpu-rdc -std=c++17 \
+          HIP_FLAGS="-fPIC -ftemplate-depth-2048 -fno-gpu-rdc  \
                      -O2 -fdenormal-fp-math=ieee -fcuda-flush-denormals-to-zero -munsafe-fp-atomics" \
           ..
 
