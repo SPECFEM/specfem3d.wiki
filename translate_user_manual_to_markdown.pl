@@ -112,6 +112,9 @@ $info .= "> ($datestring)\n\n";
 
 # sidebar for wiki
 $sidebar = '';
+$sidebar_appendix = '';
+$sidebar_about = '';
+
 $sidebar .= "**Development wiki**\n";
 $sidebar .= "- [[Home]]\n";
 $sidebar .= "- [[Development plan]]\n";
@@ -135,11 +138,20 @@ $sidebar .= "**User manual**\n";
 
 # contents
 $contents = '';
+$contents_appendix = '';
+$contents_about = '';
 
 # pages
 $pages = '';
+$pages_appendix = '';
+$pages_about = '';
 
 $category_bk = '';
+
+# new format (multilevel doc: https://www.mkdocs.org/user-guide/writing-your-docs/#configure-pages-and-navigation)
+$pages .= "- User manual:\n";
+$pages_appendix .= "- Appendix:\n";
+$pages_about .= "- About:\n";
 
 # loops over .tex files
 foreach $name (@objects) {
@@ -154,9 +166,6 @@ foreach $name (@objects) {
 
   # file name
   ($filename,undef) = split('.tex',$basename);
-
-  # adds to sidebar
-  $sidebar .= "- [[$filename]]\n";
 
   # sets new output filename
   $newfilename = $filename . $ending ;
@@ -175,10 +184,21 @@ foreach $name (@objects) {
   }else{
     $category = 'About';
   }
+
   # new format (multilevel doc: https://www.mkdocs.org/user-guide/writing-your-docs/#configure-pages-and-navigation)
-  if ( $category ne $category_bk ){
-    $pages .= "- $category:\n";
-    $category_bk = $category;
+  #if ( $category ne $category_bk ){
+  #  $pages_appendix .= "- $category:\n";
+  #  $category_bk = $category;
+  #}
+
+  # adds to sidebar
+  $line = "- [[$filename]]\n";
+  if ($category =~ /Appendix/){
+    $sidebar_appendix .= $line;
+  } elsif ($category =~ /About/) {
+    $sidebar_about .= $line;
+  } else {
+    $sidebar .= $line;
   }
 
   # temporary file
@@ -349,16 +369,33 @@ foreach $name (@objects) {
       # uppercase for first letter of each word
       $uppername = $name;
       $uppername =~ s/(\w+)/\u$1/g;
-      $contents .= "- [$uppername]($wikiname)\n";
+
+      ## contents
+      $line = "- [$uppername]($wikiname)\n";
+      if ($category =~ /Appendix/){
+        $contents_appendix .= $line;
+      } elsif ($category =~ /About/) {
+        $contents_about .= $line;
+      } else {
+        $contents .= $line;
+      }
       #print STDOUT "  contents name $name renamed to $uppername\n";
 
+      ## pages
       # pages format for mkdocs.yml
       # old format
-      #$pages .= "- [$newfilename, \'$category\', \'$uppername\']\n";
+      #$line = "- [$newfilename, \'$category\', \'$uppername\']\n";
       # new format (mkdocs 0.17.5)
-      #$pages .= "- $category:\n";
-      $pages .= "  - $uppername: \'$newfilename\'\n";
+      #$line = "- $category:\n";
+      $line = "  - $uppername: \'$newfilename\'\n";
       #print STDOUT "  file $mkname has category $category\n";
+      if ($category =~ /Appendix/){
+        $pages_appendix .= $line;
+      } elsif ($category =~ /About/) {
+        $pages_about .= $line;
+      } else {
+        $pages .= $line;
+      }
     }
   }
 
@@ -508,6 +545,8 @@ if ( $format =~ /markdown/ ){
   $name = "_Sidebar.md";
   open(FILE,">$name") or die "Couldn't open file: $name";
   print FILE $sidebar;
+  print FILE $sidebar_appendix;
+  print FILE $sidebar_about;
   close(FILE);
 
   # header in USER_MANUAL/
@@ -545,10 +584,10 @@ if ( $format =~ /markdown/ ){
   # figure
   if ($version_type == 0) {
     # Globe
-    print FILE "![SPECFEM3D_GLOBE](figures/specfem3d_globe.png \"SPECFEM3D_GLOBE screenshot\")\n";
+    print FILE "![SPECFEM3D Globe](figures/specfem3d_globe.png \"SPECFEM3D Globe screenshot\")\n";
   } elsif ($version_type == 1) {
     # Cartesian
-    print FILE "![SPECFEM3D_Cartesian](figures/specfem3d.jpg \"SPECFEM3D screenshot\")\n";
+    print FILE "![SPECFEM3D Cartesian](figures/specfem3d.jpg \"SPECFEM3D Cartesian screenshot\")\n";
   }elsif ($version_type == 2) {
     # 2d-version
     print FILE "![SPECFEM2D](figures/specfem2d.jpg \"SPECFEM2D screenshot\")\n";
@@ -556,6 +595,8 @@ if ( $format =~ /markdown/ ){
   # table of contents
   print FILE "\n**Table of Contents**\n\n";
   print FILE $contents;
+  print FILE $contents_appendix;
+  print FILE $contents_about;
   close(FILE);
 
   # append content of index.md to manual_**.md file
@@ -591,33 +632,33 @@ if ( $format =~ /markdown/ ){
   if ($version_type == 0){
     # Globe
     print FILE "#\n";
-    print FILE "# readthedocs - user manual documentation for SPECFEM3D_GLOBE\n";
+    print FILE "# readthedocs - user manual documentation for SPECFEM3D Globe\n";
     print FILE "#\n";
     print FILE "# see: http://specfem3d-globe.readthedocs.io/\n";
     print FILE $info;
     print FILE "\n";
     print FILE "# site info\n";
-    print FILE "site_name: SPECFEM3D_GLOBE\n";
+    print FILE "site_name: SPECFEM3D Globe\n";
     print FILE "site_url: https://geodynamics.org/resources/specfem3d\n";
-    print FILE "site_description: Documentation for SPECFEM3D_GLOBE\n";
+    print FILE "site_description: Documentation for SPECFEM3D Globe\n";
     print FILE "\n";
     print FILE "repo_url: https://github.com/SPECFEM/specfem3d_globe\n";
-    print FILE "copyright: Copyright &copy; <a href=\"https://github.com/SPECFEM/specfem3d_globe\">SPECFEM3D_GLOBE</a>\n";
+    print FILE "copyright: Copyright &copy; <a href=\"https://github.com/SPECFEM/specfem3d_globe\">SPECFEM3D Globe</a>\n";
   } elsif ($version_type == 1){
     # Cartesian version
     print FILE "#\n";
-    print FILE "# readthedocs - user manual documentation for SPECFEM3D_Cartesian\n";
+    print FILE "# readthedocs - user manual documentation for SPECFEM3D Cartesian\n";
     print FILE "#\n";
     print FILE "# see: http://specfem3d.readthedocs.io/\n";
     print FILE $info;
     print FILE "\n";
     print FILE "# site info\n";
-    print FILE "site_name: SPECFEM3D_Cartesian\n";
+    print FILE "site_name: SPECFEM3D Cartesian\n";
     print FILE "site_url: https://geodynamics.org/resources/specfem3dcartesian\n";
-    print FILE "site_description: Documentation for SPECFEM3D_Cartesian\n";
+    print FILE "site_description: Documentation for SPECFEM3D Cartesian\n";
     print FILE "\n";
     print FILE "repo_url: https://github.com/SPECFEM/specfem3d\n";
-    print FILE "copyright: Copyright &copy; <a href=\"https://github.com/SPECFEM/specfem3d\">SPECFEM3D_Cartesian</a>\n";
+    print FILE "copyright: Copyright &copy; <a href=\"https://github.com/SPECFEM/specfem3d\">SPECFEM3D Cartesian</a>\n";
   } elsif ($version_type == 2){
     # 2D-version
     print FILE "#\n";
@@ -679,7 +720,9 @@ if ( $format =~ /markdown/ ){
   #print FILE "- [index.md, 'Home']\n";
   # new format
   print FILE "- Home: 'index.md'\n";
-  print FILE $pages . "\n";
+  print FILE $pages; # . "\n";
+  print FILE $pages_appendix; # . "\n";
+  print FILE $pages_about . "\n";
   close(FILE);
 
   # info output for mkdocs
