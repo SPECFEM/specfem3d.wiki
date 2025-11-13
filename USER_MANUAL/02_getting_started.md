@@ -14,7 +14,7 @@
 Getting Started
 ===============
 
-To download the SPECFEM3D_Cartesian software package, type this:
+To download the SPECFEM3D Cartesian software package, type this:
 
     git clone --recursive --branch devel https://github.com/SPECFEM/specfem3d.git
 
@@ -26,7 +26,7 @@ If you want to run in parallel, i.e., using more than one processor core, then y
 
         ./configure FC=gfortran CC=gcc MPIFC=mpif90 --with-mpi
 
-You can replace the GNU compilers above (gfortran and gcc) with other compilers if you want to; for instance for Intel ifort and icc use FC=ifort CC=icc instead. Note that MPI must be installed with MPI-IO enabled because parts of SPECFEM3D perform I/Os through MPI-IO.
+You can replace the GNU compilers above (gfortran and gcc) with other compilers if you want to; for instance for Intel ifort and icc use FC=ifort CC=icc instead. Note that MPI must be installed with MPI-IO enabled because parts of SPECFEM3D Cartesian perform I/Os through MPI-IO.
 
 Before running the `configure` script, you should probably edit file `flags.guess` to make sure that it contains the best compiler options for your system. Known issues or things to check are:
 
@@ -76,7 +76,7 @@ When using dynamic fault in parallel with the developer version, we suggest you 
 Using the GPU version of the code
 ---------------------------------
 
-SPECFEM3D now supports CUDA and HIP GPU acceleration. When compiling for GPU cards, you can enable the CUDA version with:
+SPECFEM3D Cartesian now supports CUDA and HIP GPU acceleration. When compiling for GPU cards, you can enable the CUDA version with:
 
       ./configure --with-cuda ..
 
@@ -113,14 +113,14 @@ or
 where for example `MI8,MI25,MI50,MI100,MI250,..` specifies the target GPU architecture of your card. Additional compilation flags can be added by specifying `HIP_FLAGS`, as for example:
 
       ./configure --with-hip=MI250 \
-          HIP_FLAGS="-fPIC -ftemplate-depth-2048 -fno-gpu-rdc  \
+          HIP_FLAGS="-fPIC -ftemplate-depth-2048 -fno-gpu-rdc -std=c++17 \
                      -O2 -fdenormal-fp-math=ieee -fcuda-flush-denormals-to-zero -munsafe-fp-atomics" \
           ..
 
 Using the ADIOS library for I/O
 -------------------------------
 
-Regular POSIX I/O can be problematic when dealing with large simulations on large clusters (typically more than $10,000$ MPI processes). SPECFEM3D can use the ADIOS library (Liu et al. 2013) to take advantage of advanced parallel file system features. To enable ADIOS, the following steps should be done:
+Regular POSIX I/O can be problematic when dealing with large simulations on large clusters (typically more than $10,000$ MPI processes). SPECFEM3D Cartesian can use the ADIOS library (Liu et al. 2013) to take advantage of advanced parallel file system features. To enable ADIOS, the following steps should be done:
 
 1.  Install ADIOS (available from <https://www.olcf.ornl.gov/center-projects/adios/>). Make sure that your environment variables reference it.
 
@@ -133,7 +133,7 @@ ADIOS is currently only usable for meshfem3D generated mesh (i.e. not for meshes
 Using HDF5 for file I/O
 -----------------------
 
-As file I/O can be a bottleneck in large-scale simulations, SPECFEM3D supports file I/O using the HDF5 format for movie snapshots and database files. To support this feature, you will need to compile the code with corresponding HDF5 flags. The configuration of the package could look for example like:
+As file I/O can be a bottleneck in large-scale simulations, SPECFEM3D Cartesian supports file I/O using the HDF5 format for movie snapshots and database files. To support this feature, you will need to compile the code with corresponding HDF5 flags. The configuration of the package could look for example like:
 
       ./configure --with-hdf5 HDF5_INC="/opt/homebrew/include" HDF5_LIBS="-L/opt/homebrew/lib" \
           ..
@@ -272,7 +272,7 @@ To do your own call graphs, you can follow these simple steps below.
     From the directory `specfem3d/doc/Call_trees`, it is `"../../src/"`
 
     `FILE_PATTERNS`  
-    In SPECFEM case, it is `*.f90* *.F90* *.c* *.cu* *.h*`
+    In SPECFEM3D Cartesian case, it is `*.f90* *.F90* *.c* *.cu* *.h*`
 
     `HAVE_DOT`  
     Set to YES
@@ -304,7 +304,7 @@ To do your own call graphs, you can follow these simple steps below.
 
 3.  Run : `doxygen Doxyfile`, HTML and LaTeX files created by default in `html` and `latex` subdirectories.
 
-4.  To see the call trees, you have to open the file `html/index.html` in your *browser*. You will have many informations about each subroutines of SPECFEM (not only call graphs), you can click on every boxes / subroutines. It show you the call, and, the caller graph of each subroutine : the subroutines called by the concerned subroutine, and the previous subroutines who call this subroutine (the previous path), respectively. In the case of a truncated calling tree, the boxes with a red border indicates a node that has *more* arrows than are shown (in other words: the graph is truncated with respect to this node).
+4.  To see the call trees, you have to open the file `html/index.html` in your *browser*. You will have many informations about each subroutines of SPECFEM3D Cartesian (not only call graphs), you can click on every boxes / subroutines. It show you the call, and, the caller graph of each subroutine : the subroutines called by the concerned subroutine, and the previous subroutines who call this subroutine (the previous path), respectively. In the case of a truncated calling tree, the boxes with a red border indicates a node that has *more* arrows than are shown (in other words: the graph is truncated with respect to this node).
 
 Finally, some useful links:
 
@@ -349,5 +349,5 @@ Pellegrini, F., and J. Roman. 1996. “SCOTCH: A Software Package for Static Map
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Sep 26, 2024)
+> (Nov 13, 2025)
 

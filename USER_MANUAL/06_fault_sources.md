@@ -13,7 +13,7 @@
 Kinematic and dynamic fault sources
 ===================================
 
-SPECFEM3D can handle finite fault sources of two kinds:
+SPECFEM3D Cartesian can handle finite fault sources of two kinds:
 
 1.  *Kinematic*: the spatio-temporal distribution of slip rate is prescribed along the fault surface
 
@@ -24,7 +24,7 @@ Mesh Generation with Split Nodes
 
 Faults need to be handled in a special way during mesh generation. A fault surface must lie at the interface between elements (the mesh must honor the fault surfaces). Moreover, a fault is made of two surfaces in contact. Each of these two surfaces needs a separate set of nodes. This approach is known as split nodes. Currently faults can only be run with `xdecompose_mesh` and `CUBIT`. `xmeshfem3D` is not yet ready to handle faults.
 
-To facilitate the mesh generation with split nodes in CUBIT, we need to separate the two fault surfaces by a small distance, effectively creating a tiny opening of the fault (Figure [\[fig:examples.splitnodes\]](#fig:examples.splitnodes), [1.1](#fig:examples.splitnodes-surfacetrace)). Note that the opening distance should not be too small especially in single precision simulations (For example, if your fault is at $y=y_0$ plane, then the opening distance should be at least $10^{-6}y_0$ since single precision can ensure precision within only 7 digits; furthermore, to properly recognize split nodes, the dimension of the mesh also affect numerical roundoffs, and therefore the split nodes should also be at least `10.d-10 * (Xmax-Xmin)` apart). Note that only the interior of the fault must be opened, its edges must remain closed (except the edge on the free surface). The fault is automatically closed later by SPECFEM3D.
+To facilitate the mesh generation with split nodes in CUBIT, we need to separate the two fault surfaces by a small distance, effectively creating a tiny opening of the fault (Figure [\[fig:examples.splitnodes\]](#fig:examples.splitnodes), [1.1](#fig:examples.splitnodes-surfacetrace)). Note that the opening distance should not be too small especially in single precision simulations (For example, if your fault is at $y=y_0$ plane, then the opening distance should be at least $10^{-6}y_0$ since single precision can ensure precision within only 7 digits; furthermore, to properly recognize split nodes, the dimension of the mesh also affect numerical roundoffs, and therefore the split nodes should also be at least `10.d-10 * (Xmax-Xmin)` apart). Note that only the interior of the fault must be opened, its edges must remain closed (except the edge on the free surface). The fault is automatically closed later by SPECFEM3D Cartesian.
 
 Here is an example CUBIT script to generate a mesh with split nodes for a buried vertical strike-slip fault:
 
@@ -49,7 +49,7 @@ Here is an example CUBIT script to generate a mesh with split nodes for a buried
 ![Screenshots of a CUBIT example showing split nodes for a fault reaching the surface. Surface trace of the fault is shown in orange. Note that the edges of the fault are not split while the interior nodes are offset by a small distance on either side of the fault](figures/splitnodes_surfacetrace.jpg)
 <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Screenshots of a CUBIT example showing split nodes for a fault reaching the surface. Surface trace of the fault is shown in orange. Note that the edges of the fault are not split while the interior nodes are offset by a small distance on either side of the fault</span></div>
 
-The CUBIT scripts (\*.jou and \*.py) in the directory `EXAMPLES` generate more complicated meshes. The \*.py files are Python scripts that execute CUBIT commands and use the CUBIT-python interface for SPECFEM3D (see next section). The Python language allows to define and manipulate variables to parameterize the mesh. Alternatively, the Python script can call a CUBIT journal file (\*.jou), which looks like the example above. Variables can be defined and manipulated there using the $\mathtt{APREPRO}$ language built in CUBIT.
+The CUBIT scripts (\*.jou and \*.py) in the directory `EXAMPLES` generate more complicated meshes. The \*.py files are Python scripts that execute CUBIT commands and use the CUBIT-python interface for SPECFEM3D Cartesian (see next section). The Python language allows to define and manipulate variables to parameterize the mesh. Alternatively, the Python script can call a CUBIT journal file (\*.jou), which looks like the example above. Variables can be defined and manipulated there using the $\mathtt{APREPRO}$ language built in CUBIT.
 
 Note that you should avoid gaps in the list of indices of mesh objects with the following CUBIT command:
 
@@ -60,13 +60,13 @@ Note that you should avoid gaps in the list of indices of mesh objects with the 
 CUBIT-Python Scripts for Faults
 -------------------------------
 
-The mesh generated in CUBIT needs to be processed and exported in a format compatible with SPECFEM3D. This is achieved in the Python scripts by calling the Python-CUBIT interface functions defined in the CUBIT directory:
+The mesh generated in CUBIT needs to be processed and exported in a format compatible with SPECFEM3D Cartesian. This is achieved in the Python scripts by calling the Python-CUBIT interface functions defined in the CUBIT directory:
 
 1.  Function $\mathtt{define\_bc}$ (or $\mathtt{boundary\_definition.py}$) must be called to set up the absorbing boundaries database
 
 2.  Function $\mathtt{fault\_input}$ must be called once for each fault to set up the fault database
 
-3.  Function $\mathtt{cubit2specfem3d.export2SPECFEM3D}$ must be called at the very end of the script to export the mesh in a SPECFEM3D format.
+3.  Function $\mathtt{cubit2specfem3d.export2SPECFEM3D}$ must be called at the very end of the script to export the mesh in a SPECFEM3D Cartesian format.
 
 The functions in \#1 and \#3 are for the bulk and are documented in Section [\[subsec:Exporting-the-Mesh\]](#subsec:Exporting-the-Mesh). We focus here on \#2:
 
@@ -446,5 +446,5 @@ The directories `EXAMPLES/*/post` contain additional Matlab scripts to generate 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Sep 26, 2024)
+> (Nov 13, 2025)
 

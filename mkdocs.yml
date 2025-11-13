@@ -1,5 +1,5 @@
 #
-# readthedocs - user manual documentation for SPECFEM3D_Cartesian
+# readthedocs - user manual documentation for SPECFEM3D Cartesian
 #
 # see: http://specfem3d.readthedocs.io/
 #
@@ -11,12 +11,12 @@
 #
 
 # site info
-site_name: SPECFEM3D_Cartesian
+site_name: SPECFEM3D Cartesian
 site_url: https://geodynamics.org/resources/specfem3dcartesian
-site_description: Documentation for SPECFEM3D_Cartesian
+site_description: Documentation for SPECFEM3D Cartesian
 
 repo_url: https://github.com/SPECFEM/specfem3d
-copyright: Copyright &copy; <a href="https://github.com/SPECFEM/specfem3d">SPECFEM3D_Cartesian</a>
+copyright: Copyright &copy; <a href="https://github.com/SPECFEM/specfem3d">SPECFEM3D Cartesian</a>
 
 # RTD hardcodes the theme to readthedocs, see: https://github.com/rtfd/readthedocs.org/issues/978
 # but bootstrap would be nicer...

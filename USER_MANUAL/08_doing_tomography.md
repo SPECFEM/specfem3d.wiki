@@ -86,7 +86,7 @@ However let us note again that this situation will change in the future. In the 
 Tomographic tools
 -----------------
 
-Besides the ability to compute adjoint sensitivity kernels, the SPECFEM3D package provides a number of tools useful for post-processing kernels, gradients and conducting tomographic model updates. The tomographic and post-processing tools can be compiled by typing in the main directory:
+Besides the ability to compute adjoint sensitivity kernels, the SPECFEM3D Cartesian package provides a number of tools useful for post-processing kernels, gradients and conducting tomographic model updates. The tomographic and post-processing tools can be compiled by typing in the main directory:
 
     make tomography
     make postprocess
@@ -101,7 +101,7 @@ The iterative inversion workflow may comprise three main steps for which tools a
 
 3.  Updating the model $\boldm_{i+1} = \boldm_i + \delta\boldm$.
 
-Please note that the tomographic routines are very similar for both SPECFEM3D_Cartesian and SPECFEM3D_GLOBE versions. Some differences occur, e.g., when reading in mesh files and when the maximum of the gradient is taken for the update step length. Also note that currently only the binary database format is supported, no ADIOS file format support is implemented yet. In future, we plan to extend and merge these into the same set of tools within a common SPECFEM function library.
+Please note that the tomographic routines are very similar for both SPECFEM3D Cartesian and SPECFEM3D Globe versions. Some differences occur, e.g., when reading in mesh files and when the maximum of the gradient is taken for the update step length. Also note that currently only the binary database format is supported, no ADIOS file format support is implemented yet. In future, we plan to extend and merge these into the same set of tools within a common SPECFEM function library.
 
 ### Summing kernels
 
@@ -158,7 +158,7 @@ adds sensitivity kernels $K$ together from different events and "preconditions" 
 
   These Hessian kernels approximate the diagonal elements of the Hessian matrix and can be used as preconditioner in a gradient optimization scheme. To create these kernels, you have to set `APPROXIMATE_HESS_KL` to `.true.` in the parameter file `DATA/Par_file`.
 
-For SPECFEM3D_GLOBE, by default only kernels in the crust/mantle region ("reg1") will be considered for summation. You can change the default by setting parameter `REG` in file `constants_tomography.h` to the region of interest.
+For SPECFEM3D Globe, by default only kernels in the crust/mantle region ("reg1") will be considered for summation. You can change the default by setting parameter `REG` in file `constants_tomography.h` to the region of interest.
 
 Note that although we provide the preconditioned summation here, we recommend to smooth first both, the summed kernels and summed approximate Hessians, before inverting the summed Hessian and applying it as preconditioner to the gradient. From experience, we prefer doing $$\boldg =  \frac{1}{\mathcal{F}_{smooth} \left( \Sum^{N}_i \tilde{H}^{i} \right) }  \; \mathcal{F}_{smooth} \left( \Sum_i K^{i}  \right) \nonumber$$ rather than $$\boldg = \mathcal{F}_{smooth} \left( \frac{1}{\Sum^{N}_i \tilde{H}^{i}}  \;  \Sum_i K^{i}  \right) \: . \nonumber$$ Due to the large sensitivity kernel values close to source and receiver locations, the inverse of the thresholded summed Hessian becomes better balanced in the former.
 
@@ -278,12 +278,12 @@ The new model files are stored in directory `OUTPUT_MODEL/` as
     proc***_vs_new.bin
     proc***_rho_new.bin
 
-Note that additional post-processing and model update tools are provided for the SPECFEM3D_GLOBE version and will be provided for the Cartesian version as well in future.
+Note that additional post-processing and model update tools are provided for the SPECFEM3D Globe version and will be provided for the Cartesian version as well in future.
 
 OLD VERSION OF THE SECTION, WILL SOON BE IMPROVED AND ENRICHED
 --------------------------------------------------------------
 
-There are many other versions of gradient-based inversion algorithms that could alternatively be used (see e.g. (Virieux and Operto 2009; Monteiller et al. 2015) for a list). The tomographic inversion of Tape et al. (2009, 2010) used SPECFEM3D_Cartesian as well as several additional components which are also stored on the CIG svn server, described next.
+There are many other versions of gradient-based inversion algorithms that could alternatively be used (see e.g. (Virieux and Operto 2009; Monteiller et al. 2015) for a list). The tomographic inversion of Tape et al. (2009, 2010) used SPECFEM3D Cartesian as well as several additional components which are also stored on the CIG svn server, described next.
 
 The directory containing external utilities for tomographic inversion using SPECFEM3D Cartesian (or other packages that evaluate misfit functions and gradients) is in directory `utils/ADJOINT_TOMOGRAPHY_TOOLS/`:
 
@@ -355,5 +355,5 @@ Virieux, J., and S. Operto. 2009. “An Overview of Full-Waveform Inversion in E
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Sep 26, 2024)
+> (Nov 13, 2025)
 
