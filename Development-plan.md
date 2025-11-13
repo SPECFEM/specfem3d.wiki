@@ -1,6 +1,6 @@
 # Development plan
 
-## SPECFEM3D_Cartesian
+## SPECFEM3D Cartesian
 last update: March, 2023
 
 

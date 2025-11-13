@@ -1,12 +1,12 @@
 # Development wiki
 
-Welcome to the development wiki of SPECFEM3D.  The goal of this page is to provide instructions and best practices to guide developers and contributing scientists. It is intended as a developer reference, not as a replacement for the user manual.
+Welcome to the development wiki of SPECFEM3D Cartesian.  The goal of this page is to provide instructions and best practices to guide developers and contributing scientists. It is intended as a developer reference, not as a replacement for the user manual.
 
-## SPECFEM3D code 
+## SPECFEM3D Cartesian code
 
 - [[Development plan]]: Updated list of features and issues to work on for upcoming releases.
 
-- [User manual](manual_SPECFEM3D_Cartesian): User manual of SPECFEM3D
+- [User manual](manual_SPECFEM3D_Cartesian): User manual of SPECFEM3D Cartesian
 
 
 ## Contributing topics
@@ -28,6 +28,6 @@ More Git informations from external pages:
 
 
 <!-- raw image: https://raw.githubusercontent.com/wiki/SPECFEM/specfem3d/figures/specfem3d.jpg -->
-![SPECFEM3D](wiki/figures/specfem3d.jpg "SPECFEM3D Los Angeles screenshot")
+![SPECFEM3D Cartesian](wiki/figures/specfem3d.jpg "SPECFEM3D Cartesian Los Angeles screenshot")
 
 

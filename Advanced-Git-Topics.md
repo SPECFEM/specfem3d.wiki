@@ -20,7 +20,7 @@ PLEASE DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING
     - [Make the changes](#make-the-changes)
     - [Commit your changes locally](#commit-your-changes-locally)
     - [Check that your local repository is in sync with upstream](#check-that-your-local-repository-is-in-sync-with-upstream)
-  - [Submit new contributions upstream (SPECFEM)](#submit-new-contributions-upstream)
+  - [Submit new contributions upstream (SPECFEM3D)](#submit-new-contributions-upstream)
     - [Make a pull request from your forked GitHub repository page](#make-a-pull-request-from-your-forked-github-repository-page)
     - [Await decision from the code maintainers](#await-decision-from-the-code-maintainers)
   - [Keeping your repository in sync](#keeping-your-repository-in-sync)
@@ -209,7 +209,7 @@ Note: You can use " git commit -a –amend " to fix commits that included accide
         To git@github.com:johndoe/specfem3d.git
            4ba0960..f618395  devel -> devel
 
-Submit new contributions upstream (SPECFEM)
+Submit new contributions upstream (SPECFEM3D)
 -----------------------------------------------
 
 ### Make a pull request from your forked GitHub repository page
@@ -220,7 +220,7 @@ Submit new contributions upstream (SPECFEM)
 
 -   Click "New Pull Request"
 
--   Create a pull-request to push the changes from johndoe:devel into SPECFEM:devel Note that you are not pushing the johndoe:devel branch into the SPECFEM/devel branch but into **SPECFEM:devel**.
+-   Create a pull-request to push the changes from johndoe:devel into SPECFEM3D:devel Note that you are not pushing the johndoe:devel branch into the SPECFEM3D/devel branch but into **SPECFEM3D:devel**.
 
 -   Check that the message says "Able to merge - These branches can be automatically merged"
 
@@ -237,7 +237,7 @@ Unless you are using feature branches (which are not described here), you should
 
 Updating your local repository is a three stage process:
 
--   Fetch new commits from upstream (the SPECFEM repository):
+-   Fetch new commits from upstream (the SPECFEM3D repository):
 
         $ git fetch upstream
         remote: Counting objects: 91, done.
@@ -307,7 +307,7 @@ Some developers find it very useful to define aliases once and for all in their 
 
         alias gitcommit "git commit -a"
 
--   To push all your local (committed) changes to your GitHub fork and then merge them to the official Git version of SPECFEM using a pull request (this does NOT apply to the "examples" directory because it is not stored at GitHub, see below):
+-   To push all your local (committed) changes to your GitHub fork and then merge them to the official Git version of SPECFEM3D using a pull request (this does NOT apply to the "examples" directory because it is not stored at GitHub, see below):
 
         alias gitpush "git push origin devel ; echo 'now go to the GitHub web site to do a pull request'"
 

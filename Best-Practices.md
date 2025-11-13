@@ -220,7 +220,7 @@ subroutine get_color(icolor)
 MPI wrappers
 ------------
 
-When programming new features or routines for SPECFEM3D or SPECFEM3D_GLOBE, if you need to use MPI, please do not call MPI directly but rather use the wrapper routines that you will find in file `src/shared/parallel.f90`.
+When programming new features or routines for SPECFEM3D Cartesian or SPECFEM3D Globe, if you need to use MPI, please do not call MPI directly but rather use the wrapper routines that you will find in file `src/shared/parallel.f90`.
 
 
 Please do NOT use MPI BARRIERS unless you know exactly what you are doing
