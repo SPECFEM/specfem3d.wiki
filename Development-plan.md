@@ -33,9 +33,9 @@ last update: March, 2023
 
 - version 4.1, November 2023:<br>
 Rahul Garg, Hom Nath Gharti, Masaru Nagaso, Elif Oral, Daniel Peter.
-  * HDF5 file IO support 
+  * HDF5 file IO support
   * local time stepping
-  * strain seismograms; movie output for stresses 
+  * strain seismograms; movie output for stresses
   * reuse feature for external STF
   * various updates and improvements
 
@@ -66,12 +66,12 @@ OS: Linux (Springdale Linux release 6.10)<br>
 compiler: GCC, Intel (v13.0), CUDA (v5.5)
 
 - for Pull requests:
-  - make  
-  - make --with-mpi  
+  - make
+  - make --with-mpi
   - make --without-mpi
-  - make --with-openmp  
+  - make --with-openmp
   - make --enable-double-precision
-  - make --with-cuda=cuda5  
+  - make --with-cuda=cuda5
   - make (w/ Intel)
   - make tests
 

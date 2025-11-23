@@ -7,7 +7,7 @@
   - [Sign Convention for Fault Quantities](#sec:Sign-Convention-for)
   - [Input Files](#input-files)
   - [Setting the Kelvin-Voigt Damping Parameter](#sec:Setting-the-Kelvin-Voigt)
-  - [Output Files ](#output-files)
+  - [Output Files](#output-files)
   - [Post-processing and Visualization](#post-processing-and-visualization)
 
 Kinematic and dynamic fault sources
@@ -70,16 +70,16 @@ The mesh generated in CUBIT needs to be processed and exported in a format compa
 
 The functions in \#1 and \#3 are for the bulk and are documented in Section [\[subsec:Exporting-the-Mesh\]](#subsec:Exporting-the-Mesh). We focus here on \#2:
 
-Function:  
+Function:
 $\mathtt{fault\_input}$
 
-Purpose:  
+Purpose:
 export a fault mesh database from CUBIT to a SPECFEM3D-compliant file
 
-Syntax:  
+Syntax:
 fault_input(id_fault, ids_surf_1, ids_surf_2)
 
-Inputs:  
+Inputs:
 
 - id_fault integer index assigned to the fault. (The user must number all the faults, starting at 1, with unit increments)
 
@@ -87,10 +87,10 @@ Inputs:
 
 - ids_surf_2 list of CUBIT ids of all surfaces that form side 2 of the fault. (The user must decide which side of the fault is side 1. This choice affects the sign conventions of fault quantities as explained in Section [1.4](#sec:Sign-Convention-for)).
 
-Outputs:  
+Outputs:
 file $\mathtt{fault\_file\_X.dat}$, where X is the fault id (id_fault).
 
-Example:  
+Example:
 For the example in Section [1.1](#sec:Mesh-Generation-with):
 
       A1 = [168]
@@ -136,25 +136,25 @@ Three additional input files are required in the `DATA/` directory for dynamic a
 
 contains parameters of the fault. The first part of this file has a strict format:
 
-Line  
+Line
 1: Number of faults (NF)
 
-Lines  
+Lines
 2 to NF+1: Kelvin Voigt damping (in seconds) for each fault. (See below how to set this parameter)
 
-Line  
+Line
 NF+2: Type of simulation (1=dynamic , 2 = kinematic)
 
-Line  
+Line
 NF+3: Number of time steps between updates of the time series outputs at selected fault points (see DATA/FAULT_STATIONS), usually a large number (100s or 1000s). Note that the sampling rate of the time series is usually much higher.
 
-Line  
+Line
 NF+4: Number of time steps between fault snapshot outputs (quantities at every fault point exported at regular times), usually a large number (100s or 1000s).
 
-Line  
+Line
 NF+5: Slip velocity threshold below which frictional healing is set (friction coefficient is reset to its static value). If this value is negative healing is disabled.
 
-Line  
+Line
 NF+6: Slip velocity threshold to define the rupture front. Only used for outputs.
 
 The rest of this file is made of namelist input blocks (see namelist in a Fortran 9x manual). The input for each fault has the following sequence (arguments in \[brackets\] are optional):
@@ -171,137 +171,137 @@ followed by (nV0+nf0+na+nb+nL+nV_init+ntheta_init+nC) &**DIST2D** blocks
 
 input block sets some switches in the simulation process.
 
-RATE_AND_STATE  
+RATE_AND_STATE
 = .TRUE. use rate and state friction,=.FALSE. use slip weakening friction
 
-TPV16  
+TPV16
 =.TRUE turn on heterogeneity fault property input for slip weakening friction from DATAinput_file.txt, =.FALSE. turn off such feature
 
-HETE_RSF  
+HETE_RSF
 =.TRUE. turn on heterogeneity fault property input for rate and state friction using input from DATArsf_hete_input_filr.txt, =.FALSE. turn off such feature
 
-TPV10X  
+TPV10X
 =.TRUE. turn on some ad hoc features for TPV101-104 simulations, a rate strengthening layer surrounding the rate weakening region. =.FALSE. turn off such feature
 
-TWF  
+TWF
 =.TRUE. turn on time-weakening nucleation. This function is activated only when RATE_AND_STATE=.FALSE. and TWF=.TRUE.
 
 input block sets the initial fault stresses by projecting a uniform regional stress field onto the fault plane.So that the tractions $\tau = \sigma : n$ while $n$ is the local norm of the fault plane. Sigma = $\sigma_{xx}$,$\sigma_{yy}$,$\sigma_{zz}$,$\sigma_{xy}$,$\sigma_{xz}$,$\sigma_{yz}$ (in Pa)
 
 input block sets the initial fault stresses relative to the foot-wall side of the fault. Initial stresses are composed of a constant background value possibly overwritten in prescribed regions by heterogeneous distributions (see &**DIST2D** blocks below):
 
-S1  
+S1
 = constant background value of along-strike shear stress (positive in the usual strike direction)
 
-S2  
+S2
 = constant background value of along-dip shear (positive is down-dip, normal faulting)
 
-S3  
+S3
 = constant background value of normal stress (negative in compression)
 
-n1  
+n1
 = number of heterogeneous items for along-strike shear stress \[default is 0\]
 
-n2  
+n2
 = number of heterogeneous items for along-dip shear stress \[default is 0\]
 
-n3  
+n3
 = number of heterogeneous items for normal stress \[default is 0\]
 
 input block sets the slip-weakening friction parameters of the fault:
 
-mus  
+mus
 = constant background value of static friction coefficient
 
-mud  
+mud
 = constant background value of dynamic friction coefficient
 
-dc  
+dc
 = constant background value of critical slip-weakening distance
 
-C  
+C
 = constant background value of cohesion (in Pa)
 
-nmus  
+nmus
 = number of heterogeneous items for static friction coefficient \[default is 0\]
 
-nmud  
+nmud
 = number of heterogeneous items for dynamic friction coefficient \[default is 0\]
 
-ndc  
+ndc
 = number of heterogeneous items for critical slip-weakening distance \[default is 0\]
 
-nC  
+nC
 = number of heterogeneous items for cohesion
 
-p  
+p
 = power-law coefficient (Chambon et al., 2006) \[default is 1\]
 
-weakening_kind  
+weakening_kind
 = 1 for linear slip-weakening law (default); 2 for exponential slip-weakening law: $$\mu = \mu_d + (\mu_s-\mu_d) exp(-\frac{u}{d_c})$$; 3 for power-law slip-weakening law: $$\mu = \mu_d + (\mu_s-\mu_d) (1+\frac{u}{p d_c})^{-p}$$
 
 input block sets the time-weakening friction parameters of the fault:
 
-nuc_x  
+nuc_x
 = x coordinate of the hypocenter (in m)
 
-nuc_y  
+nuc_y
 = y coordinate of the hypocenter (in m)
 
-nuc_z  
+nuc_z
 = z coordinate of the hypocenter (in m)
 
-nuc_r  
+nuc_r
 = the radius of time-weakening nucleation (in m)
 
-nuc_t0  
+nuc_t0
 = the cohesive time. The friction linearly decreases from static friction to dynamic friction during this time (in s)
 
-nuc_v  
+nuc_v
 = the time-weakening nucleation speed (in m/s)
 
-mus  
+mus
 = constant static friction coefficient for TWF
 
-mud  
+mud
 = constant dynamic friction coefficient for TWF
 
-kind  
+kind
 = 1 for regular TWF (default); 2 for TWF in TPV22\* benchmarks
 
 input block sets the rate and state friction parameters of the fault:
 
-  
+
 We refer to the well known rate and state friction formula: $$\mu = f_0 + a* log(\frac{v}{v_0}) + b* log(\frac{v_0}{\theta L}))$$
 
-V0  
+V0
 = constant background value of $V_0$
 
-f0  
+f0
 = constant background value of $f_0$
 
-a  
+a
 = constant background value of $a$
 
-b  
+b
 = constant background value of $b$
 
-L  
+L
 = constant background value of $L$
 
-V_init  
+V_init
 = constant background value of along strike right lateral slip rate at time 0
 
-theta_init  
+theta_init
 = constant background value of state variable $\theta$ at time 0
 
-C  
+C
 = constant background value of cohesion (in Pa)
 
-StateLaw  
+StateLaw
 = 1 or 2. 1 for aging law , 2 for slip law with strong dynamic weakening.
 
-n\*\*  
+n\*\*
 = number of heterogeneous items for quantity \*\*
 
 input blocks modify (overwrite) the value of a fault parameter by a heterogeneous spatial distribution:
@@ -397,8 +397,8 @@ Viscosity reduces numerical stability: the critical timestep in a simulation wit
 
 Note that in general $\mathtt{dtc\_bulk}$ is smaller than $\mathtt{dtc\_fault}$, because elements off the fault might be smaller or more distorted than element faces on the fault.
 
-Output Files 
--------------
+Output Files
+------------
 
 Several output files are saved in `OUTPUT_FILES/`:
 
@@ -446,5 +446,5 @@ The directories `EXAMPLES/*/post` contain additional Matlab scripts to generate 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Nov 13, 2025)
+> (Nov 23, 2025)
 

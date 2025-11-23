@@ -4,10 +4,10 @@
 
 0. To create a remote branch for a new release candidate (RC)
 
-  -  you can do it on the website: 
+  -  you can do it on the website:
 
    -> change branch to `devel`, write text into “Find or create a branch…”: `devel_7.0.0.RC`
-  
+
 
   This will create a new branch `devel_7.0.0.RC` based on the `devel` branch
 
@@ -36,7 +36,7 @@ In the following, you will checkout the new remote branch in your existing user 
    creates local branch, tracking changes in upstream branch
 
 4. as maintainer, you can push changes to release branch:
- 
+
           $ git push -u upstream devel_7.0.0.RC
 
    and subsequently just
@@ -90,7 +90,7 @@ This explains how to merge a branch `devel_7.0.0.RC` into the branch `master` of
 
     Check that the phrase `Fast-forward` appears in that merge, as in
 
-    	    $ git merge devel_7.0.0.RC 
+    	    $ git merge devel_7.0.0.RC
     	    Updating fd75881..b29a9a7
     	    Fast-forward
 

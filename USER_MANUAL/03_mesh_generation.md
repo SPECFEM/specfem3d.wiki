@@ -24,13 +24,13 @@ CUBIT is a meshing tool suite for the creation of finite-element meshes for arbi
 
 The basic steps in creating a load-balanced, partitioned mesh with CUBIT are:
 
-1.  
+1.
 setting up a hexahedral mesh with CUBIT,
 
-2.  
+2.
 exporting the CUBIT mesh into a SPECFEM3D Cartesian file format and
 
-3.  
+3.
 partitioning the SPECFEM3D Cartesian mesh files for a chosen number of cores.
 
 Examples are provided in the SPECFEM3D Cartesian package in the subdirectory `EXAMPLES/`. We strongly encourage you to contribute your own example to this package through the github repository!
@@ -39,16 +39,16 @@ Examples are provided in the SPECFEM3D Cartesian package in the subdirectory `EX
 
 For the installation and handling of the CUBIT meshing tool suite, please refer to the CUBIT user manual and documentation. In order to give you a basic understanding of how to use CUBIT for our purposes, examples are provided in the SPECFEM3D Cartesian package in the subdirectory `EXAMPLES/`:
 
-`homogeneous_halfspace`  
+`homogeneous_halfspace`
 Creates a single block model and assigns elastic material parameters.
 
-`layered_halfspace`  
+`layered_halfspace`
 Combines two different, elastic material volumes and creates a refinement layer between the two. This example can be compared for validation against the solutions provided in subdirectory `VALIDATION_3D_SEM_SIMPLER_LAYER_SOURCE_DEPTH/`.
 
-`waterlayered_halfspace`  
+`waterlayered_halfspace`
 Combines an acoustic and elastic material volume as in a schematic marine survey example.
 
-`tomographic_model`  
+`tomographic_model`
 Creates a single block model whose material properties will have to be read in from a tomographic model file during the databases creation by `xgenerate_databases`.
 
 ![image](figures/example-homogeneous.jpg) <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: image</span></div> ![image](figures/example-2layers.jpg) <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: image</span></div> ![image](figures/example-water.jpg) <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: image</span></div> ![image](figures/example-tomo.jpg)
@@ -84,67 +84,67 @@ Concerning the script `create_mesh.py`, you may find the option `use_explicit` w
 
 You will find out by experimenting what is easier for your case.
 
-### Exporting the Mesh with `run_cubit2specfem3d.py` 
+### Exporting the Mesh with `run_cubit2specfem3d.py`
 
 Once the geometric model volumes in CUBIT are meshed, you prepare the model for exportation with the definition of material blocks and boundary surfaces. Thus, prior to exporting the mesh, you need to define blocks specifying the materials and absorbing boundaries in CUBIT. This process could be done automatically using the script `run_cubit2specfem3d.py` if the mesh meets some conditions or manually, following the block convention:
 
-material_name  
+material_name
 Each material should have a specific block defined by a unique name. The name convention of the material is to start with either **’elastic’** or **’acoustic’**. It must be then followed by a unique identifier, e.g. **’elastic 1’**, **’elastic 2’**, etc. The additional attributes to the block define the material description.
 
 For an elastic material:
 
-material_id  
+material_id
 An integer value which is unique for this material.
 
-Vp  
+Vp
 P-wave speed of the material (given in m/s).
 
-Vs  
+Vs
 S-wave speed of the material (given in m/s).
 
-rho  
+rho
 density of the material (given in kg/m$^{3}$).
 
-Q  
+Q
 quality factor to use in case of a simulation with attenuation turned on. It should be between 1 and 9000. In case no attenuation information is available, it can be set to zero. You can either specify a single Q value, in which case it will be assumed to be pure shear attenuation $Q_{\mu}$, or two separate values for bulk and shear attenuation, $Q_{\kappa}$ and $Q_{\mu}$ respectively. Note that Qmu is always equal to Qs, but Qkappa is in general not equal to Qp. To convert one to the other see `doc/note_on_Qkappa_versus_Qp.pdf` and `utils/small_utilities/attenuation/conversion_from_Qkappa_Qmu_to_Qp_Qs_from_Dahlen_Tromp_959_960.f90`.
 
 Please note that your Vp- and Vs-speeds are given for a reference frequency. To change this reference frequency, you change the value of `ATTENUATION_f0_REFERENCE` defined (in Hz) in input file `DATA/Par_file`. The code uses a constant $Q$ quality factor, write(IMAIN,\*) "but approximated based on a series of Zener standard linear solids (SLS). The approximation is thus performed in a given frequency band determined based on that `ATTENUATION_f0_REFERENCE` reference frequency.
 
-anisotropic_flag  
+anisotropic_flag
 Flag describing the anisotropic model to use in case an anisotropic simulation should be conducted. See the file `model_aniso.f90` in subdirectory `src/generate_databases/` for an implementation of the anisotropic models. In case no anisotropy is available, it can be set to zero.
 
 Note that this material block has to be defined using all the volumes which belong to this elastic material. For volumes belonging to another, different material, you will need to define a new material block.
 
 For an acoustic material:
 
-material_id  
+material_id
 An integer value which is unique for this material.
 
-Vp  
+Vp
 P-wave speed of the material (given in m/s).
 
-0  
+0
 S-wave speed of the material is ignored.
 
-rho  
+rho
 density of the material (given in kg/m$^{3}$).
 
-face_topo  
+face_topo
 Block definition for the surface which defines the free surface (which can have topography). The name of this block must be ’face_topo’, the block has to be defined using all the surfaces which constitute the complete free surface of the model.
 
-face_abs_xmin  
+face_abs_xmin
 Block definition for the faces on the absorbing boundaries, one block for each surface with x=Xmin.
 
-face_abs_xmax  
+face_abs_xmax
 Block definition for the faces on the absorbing boundaries, one block for each surface with x=Xmax.
 
-face_abs_ymin  
+face_abs_ymin
 Block definition for the faces on the absorbing boundaries, one block for each surface with y=Ymin.
 
-face_abs_ymax  
+face_abs_ymax
 Block definition for the faces on the absorbing boundaries, one block for each surface with y=Ymax.
 
-face_abs_bottom  
+face_abs_bottom
 Block definition for the faces on the absorbing boundaries, one block for each surface with z=bottom.
 
 ![image](figures/mount-surface.jpg) <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: image</span></div> ![image](figures/mount-abs.jpg)
@@ -154,7 +154,7 @@ Optionally, instead of specifying for each surface at the boundaries a single bl
 
 After the block definitions are done, you export the mesh using the script `cubit2specfem3d.py` provided in each of the example directories (linked to the common script `CUBIT_GEOCUBIT/cubit2specfem3d.py`). If the export was successful, you should find the following files in a subdirectory `MESH/`:
 
-absorbing_cpml_file  
+absorbing_cpml_file
 **(only needed in case of C-PML absorbing conditions)** Contains on the first line the total number of C-PML spectral elements in the mesh, and then on the following line the list of all these C-PML elements with two numbers per line: first the spectral element number, and then a C-PML flag indicating to which C-PML layer(s) that element belongs, according to the following convention:
 
 - Flag = 1 : element belongs to a X CPML layer only (either in Xmin or in Xmax),
@@ -181,14 +181,14 @@ Note: in a future release we will remove the constraint of having CPML layers al
 
 Note: in the case of fluid-solid layers in contact, the fluid-solid interface currently needs to be flat and horizontal inside the CPML layer (i.e., bathymetry should become flat and horizontal when entering the CPML); this (small) constraint will probably remain in the code for a while because it makes fluid-solid matching inside the CPML much easier.
 
-materials_file  
+materials_file
 Contains the material associations for each element. The format is:
 
     element_ID material_ID
 
 where `element_ID` is the element identifier and `material_ID` is a unique identifier, positive (for materials taken from this list of materials, i.e. for which each spectral element has constant material properties taken from this list) or negative (for tomographic models, i.e. for spectral element whose real velocities and density will be assigned later by calling an external function to define model variations, for instance in the case of tomographic models; in such a case, material properties can vary inside each spectral element, i.e. be different at each of its Gauss-Lobatto-Legendre grid points).
 
-nummaterial_velocity_file  
+nummaterial_velocity_file
 Defines the material properties.
 
 - For classical materials (i.e., spectral elements for which the velocity and density model will not be assigned by calling an external function to define for instance a tomographic model), the format is:
@@ -201,28 +201,28 @@ Defines the material properties.
 
 - For tomographic velocity models, please read Chapter [\[cha:-Changing-the\]](#cha:-Changing-the) and Section [\[sec:Using-tomographic\]](#sec:Using-tomographic) ‘Using external tomographic Earth models’ for further details.
 
-nodes_coords_file  
+nodes_coords_file
 Contains the point locations in Cartesian coordinates of the mesh element corners.
 
-mesh_file  
+mesh_file
 Contains the mesh element connectivity. The hexahedral elements can have 8 or 27 nodes. See picture `doc/mesh_numbering_convention/numbering_convention_27_nodes.jpg` to see in which (standard) order the points must be cited. In the case of 8 nodes, just include the first 8 points.
 
-free_or_absorbing_surface_file_zmax  
+free_or_absorbing_surface_file_zmax
 Contains the free surface connectivity or the surface connectivity of the absorbing boundary surface at the top (Zmax), depending on whether the top surface is defined as free or absorbing (`STACEY_INSTEAD_OF_FREE_SURFACE` in `DATA/Par_file`). You should put both the surface of acoustic regions and of elastic regions in that file; that is, list all the element faces that constitute the surface of the model in that file.
 
-absorbing_surface_file_xmax  
+absorbing_surface_file_xmax
 Contains the surface connectivity of the absorbing boundary surface at Xmax (also needed in the case of C-PML absorbing conditions, in order for the code to be able to impose Dirichlet conditions on their outer edge).
 
-absorbing_surface_file_xmin  
+absorbing_surface_file_xmin
 Contains the surface connectivity of the absorbing boundary surface at Xmin (also needed in the case of C-PML absorbing conditions, in order for the code to be able to impose Dirichlet conditions on their outer edge).
 
-absorbing_surface_file_ymax  
+absorbing_surface_file_ymax
 Contains the surface connectivity of the absorbing boundary surface at Ymax (also needed in the case of C-PML absorbing conditions, in order for the code to be able to impose Dirichlet conditions on their outer edge).
 
-absorbing_surface_file_ymin  
+absorbing_surface_file_ymin
 Contains the surface connectivity of the absorbing boundary surface at Ymin (also needed in the case of C-PML absorbing conditions, in order for the code to be able to impose Dirichlet conditions on their outer edge).
 
-absorbing_surface_file_bottom  
+absorbing_surface_file_bottom
 Contains the surface connectivity of the absorbing boundary surface at the bottom (Zmin) (also needed in the case of C-PML absorbing conditions, in order for the code to be able to impose Dirichlet conditions on their outer edge).
 
 These mesh files are needed as input files for the partitioner `xdecompose_mesh` to load-balance the mesh. Please see the next section for further details.
@@ -304,72 +304,72 @@ The mesher and the solver use UTM coordinates internally, therefore you need to 
 
 To run the internal mesher for a regional simulation, the following parameters need to be set in the `Mesh_Par_file`:
 
-`LATITUDE_MIN`  
+`LATITUDE_MIN`
 Minimum latitude in the block (negative for South).
 
-`LATITUDE_MAX`  
+`LATITUDE_MAX`
 Maximum latitude in the block.
 
-`LONGITUDE_MIN`  
+`LONGITUDE_MIN`
 Minimum longitude in the block (negative for West).
 
-`LONGITUDE_MAX`  
+`LONGITUDE_MAX`
 Maximum longitude in the block.
 
-`DEPTH_BLOCK_KM`  
+`DEPTH_BLOCK_KM`
 Depth of bottom of mesh in kilometers.
 
-`UTM_PROJECTION_ZONE`  
+`UTM_PROJECTION_ZONE`
 UTM projection zone in which your model resides, only valid when `SUPPRESS_UTM_PROJECTION` is `.false.`. Use a negative zone number for the Southern hemisphere: the Northern hemisphere corresponds to zones +1 to +60, the Southern hemisphere to zones -1 to -60.
 
 We use the WGS84 (World Geodetic System 1984) reference ellipsoid for the UTM projection. If you prefer to use the Clarke 1866 ellipsoid, edit file `src/shared/utm_geo.f90`, uncomment that ellipsoid and recompile the code.
 
 From <http://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system>: The Universal Transverse Mercator coordinate system was developed by the United States Army Corps of Engineers in the 1940s. The system was based on an ellipsoidal model of Earth. For areas within the contiguous United States the Clarke Ellipsoid of 1866 was used. For the remaining areas of Earth, including Hawaii, the International Ellipsoid was used. The WGS84 ellipsoid is now generally used to model the Earth in the UTM coordinate system, which means that current UTM northing at a given point can be 200+ meters different from the old one. For different geographic regions, other datum systems (e.g.: ED50, NAD83) can be used.
 
-`SUPPRESS_UTM_PROJECTION`  
+`SUPPRESS_UTM_PROJECTION`
 set to be `.false.` when your model range is specified in geographical coordinates, and needs to be `.true.` when your model is specified in Cartesian coordinates.
 
-`INTERFACES_FILE `  
+`INTERFACES_FILE `
 File which contains the description of the topography and of the interfaces between the different layers of the model, if any. The number of spectral elements in the vertical direction within each layer is also defined in this file.
 
-`NEX_XI`  
+`NEX_XI`
 The number of spectral elements along one side of the block. This number *must* be 8 $\times$ a multiple of $\nprocxi$ defined below. Based upon benchmarks against semi-analytical discrete wavenumber synthetic seismograms, (Dimitri Komatitsch et al. 2004) determined that a $\nexxi=288$ run for a 516 km x 507 km mesh is accurate to a shortest period of roughly 2 s. Therefore, since accuracy is determined by the number of grid points per shortest wavelength, for any particular value of $\nexxi$ the simulation with a mesh extent $\Delta$ (in km) will be accurate approximately to a shortest period determined by $$\mbox{shortest period (s)}=2. \times \frac{288}{\nexxi} \times \frac{\Delta}{500km}\label{eq:shortest_period}$$ This estimate also depends on the velocity model. Therefore, the binary `xgenerate_databases` calculates a minimum period resolved by the chosen mesh discretization and velocity model, output into the file `OUTPUT_FILES/output_generate_databases.txt`.
 
 The number of grid points in each orthogonal direction of the reference element, i.e., the number of Gauss-Lobatto-Legendre points, is determined by `NGLLX` in the `setup/constants.h` file. We generally use $\mbox{\texttt{NGLLX\/}}=5$, for a total of $5^{3}=125$ points per elements. We suggest this value as it represents a fair trade-off between element deformations to adapt to topographic variations and numerical accuracy.
 
-`NEX_ETA`  
+`NEX_ETA`
 The number of spectral elements along the other side of the block. This number *must* be 8 $\times$ a multiple of $\nproceta$ defined below.
 
-`NPROC_XI`  
+`NPROC_XI`
 The number of processors or slices along one side of the block (see Figure [1.2](#fig:For-parallel-computing)); we must have $\nexxi=8\times c\times\nprocxi$, where $c\ge1$ is a positive integer.
 
-`NPROC_ETA`  
+`NPROC_ETA`
 The number of processors or slices along the other side of the block; we must have $\nexeta=8\times c\times\nproceta$, where $c\ge1$ is a positive integer.
 
-`USE_REGULAR_MESH`  
+`USE_REGULAR_MESH`
 set to be `.true.` if you want a perfectly regular mesh or `.false.` if you want to add doubling horizontal layers to coarsen the mesh. In this case, you also need to provide additional information by setting up the next three parameters.
 
-`NDOUBLINGS`  
+`NDOUBLINGS`
 The number of horizontal doubling layers. Must be set at least to `1` if `USE_REGULAR_MESH` is set to `.false.`. Multiple mesh doublings can be chosen, for which each an `NZ_DOUBLING_**` entry must be given. By default, we only provide two possible entries in the `Mesh_Par_file`. For higher numbers of doubling layers, additional entries must be added.
 
-`NZ_DOUBLING_1`  
+`NZ_DOUBLING_1`
 The position of the first doubling layer (only interpreted if `USE_REGULAR_MESH` is set to `.false.`).
 
-`NZ_DOUBLING_2`  
+`NZ_DOUBLING_2`
 The position of the second doubling layer (only interpreted if `USE_REGULAR_MESH` is set to `.false.` and if `NDOUBLINGS` is set to `2`). Doubling layers must be at least `2` layers apart. The layer count starts from the bottom layer. More entries must be listed by the user if `NDOUBLINGS` is larger than `2`.
 
-`CREATE_ABAQUS_FILES`  
+`CREATE_ABAQUS_FILES`
 Set this flag to `.true.` to save [Abaqus FEA](www.simulia.com) mesh files for subsequent viewing. Turning the flag on generates files in the `LOCAL_PATH` directory. See Section [\[sec:Mesh-graphics\]](#sec:Mesh-graphics) for a discussion of mesh viewing features.
 
-`CREATE_DX_FILES`  
+`CREATE_DX_FILES`
 Set this flag to `.true.` to save [OpenDX](www.opendx.org) mesh files for subsequent viewing.
 
-`LOCAL_PATH`  
+`LOCAL_PATH`
 Directory in which the partitions generated by the mesher will be written. Generally one uses a directory on the local disk of the compute nodes, although on some machines these partitions are written on a parallel (global) file system (see also the earlier discussion of the `LOCAL_PATH_IS_ALSO_GLOBAL` flag in Chapter [\[cha:Getting-Started\]](#cha:Getting-Started)).
 
 The mesher generates the necessary partitions in parallel, one set for each of the $\nprocxi\times\nproceta$ slices that constitutes the mesh (see Figure [1.2](#fig:For-parallel-computing)). After the mesher finishes, you can log in to one of the compute nodes and view the contents of the `LOCAL_PATH` directory to see the files generated by the mesher. These files will be needed for creating the distributed databases, and have to reside in the directory `LOCAL_PATH` specified in the main `DATA/Par_file`, e.g. in directory `OUTPUT_FILES/DATABASES_MPI`. Please see Chapter [\[cha:Creating-Distributed-Databases\]](#cha:Creating-Distributed-Databases) for further details.
 
-`NMATERIALS`  
+`NMATERIALS`
 The number of different materials in your model. In the following lines, each material needs to be defined as:
 
 - acoustic/elastic material
@@ -404,7 +404,7 @@ For tomographic models, you would need to specify a negative `material_id` (-1,-
 
 where the specifications `tomography`, `tomography_model.xyz`, `0` are always used by default and the keyword `elastic` or `acoustic` will be defined internally according to your specified `domain_id`.
 
-`NREGIONS`  
+`NREGIONS`
 The number of regions in the mesh. In the following lines, because the mesh is regular or ’almost regular’, each region is defined as:
 
     NEX_XI_BEGIN NEX_XI_END NEX_ETA_BEGIN NEX_ETA_END NZ_BEGIN NZ_END material_ID
@@ -471,5 +471,5 @@ Pellegrini, F., and J. Roman. 1996. “SCOTCH: A Software Package for Static Map
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Nov 13, 2025)
+> (Nov 23, 2025)
 

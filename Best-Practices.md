@@ -103,19 +103,19 @@ bad
 ~~~fortran
   module my_par
   integer :: count
-  end module  
+  end module
 ~~~
 
 **comment, comment, comment your code:**
 
 good
-~~~fortran  
+~~~fortran
   ! gets associated normal on GLL point
   ! (note convention: pointing outwards of acoustic element)
   nx = coupling_ac_el_normal(1,igll,iface)
 
   ! continuity of displacement and pressure on global point
-  accel(1,iglob) = accel(1,iglob) + jacobianw*nx*pressure  
+  accel(1,iglob) = accel(1,iglob) + jacobianw*nx*pressure
 ~~~
 
 bad

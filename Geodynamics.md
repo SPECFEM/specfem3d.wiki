@@ -23,4 +23,3 @@ export AxiSEM_FILE_1D_MODEL
 
 
 
- 

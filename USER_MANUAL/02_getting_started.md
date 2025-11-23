@@ -30,13 +30,13 @@ You can replace the GNU compilers above (gfortran and gcc) with other compilers 
 
 Before running the `configure` script, you should probably edit file `flags.guess` to make sure that it contains the best compiler options for your system. Known issues or things to check are:
 
-`Intel ifort compiler`  
+`Intel ifort compiler`
 See if you need to add `-assume byterecl` for your machine. In the case of that compiler, we have noticed that initial release versions sometimes have bugs or issues that can lead to wrong results when running the code, thus we *strongly* recommend using a version for which at least one service pack or update has been installed. In particular, for version 17 of that compiler, users have reported problems (making the code crash at run time) with the `-assume buffered_io` option; if you notice problems, remove that option from file `flags.guess` or change it to `-assume nobuffered_io` and try again.
 
-`IBM compiler`  
+`IBM compiler`
 See if you need to add `-qsave` or `-qnosave` for your machine.
 
-`Mac OS`  
+`Mac OS`
 You will probably need to install `XCODE`.
 
 When compiling on an IBM machine with the `xlf` and `xlc` compilers, we suggest running the `configure` script with the following options:
@@ -158,33 +158,33 @@ Configuration summary
 
 A summary of the most important configuration variables follows.
 
-`F90`  
+`F90`
 Path to the Fortran compiler.
 
-`MPIF90`  
+`MPIF90`
 Path to MPI Fortran.
 
-`MPI_FLAGS`  
+`MPI_FLAGS`
 Some systems require this flag to link to MPI libraries.
 
-`FLAGS_CHECK`  
+`FLAGS_CHECK`
 Compiler flags.
 
 The configuration script automatically creates for each executable a corresponding `Makefile` in the `src/` subdirectory. The `Makefile` contains a number of suggested entries for various compilers, e.g., Portland, Intel, Absoft, NAG, and Lahey. The software has run on a wide variety of compute platforms, e.g., various PC clusters and machines from Sun, SGI, IBM, Compaq, and NEC. Select the compiler you wish to use on your system and choose the related optimization flags. Note that the default flags in the `Makefile` are undoubtedly not optimal for your system, so we encourage you to experiment with these flags and to solicit advice from your systems administrator. Selecting the right compiler and optimization flags can make a tremendous difference in terms of performance. We welcome feedback on your experience with various compilers and flags.
 
 Now that you have set the compiler information, you need to select a number of flags in the `setup/constants.h` file depending on your system:
 
-`LOCAL_PATH_IS_ALSO_GLOBAL`  
+`LOCAL_PATH_IS_ALSO_GLOBAL`
 Set to `.false.` on most cluster applications. For reasons of speed, the (parallel) distributed database generator typically writes a (parallel) database for the solver on the local disks of the compute nodes. Some systems have no local disks, e.g., BlueGene or the Earth Simulator, and other systems have a fast parallel file system, in which case this flag should be set to `.true.`. Note that this flag is not used by the database generator or the solver; it is only used for some of the post-processing.
 
 The package can run either in single or in double precision mode. The default is single precision because for almost all calculations performed using the spectral-element method using single precision is sufficient and gives the same results (i.e. the same seismograms); and the single precision code is faster and requires exactly half as much memory. Select your preference by selecting the appropriate setting in the `setup/constants.h` file:
 
-`CUSTOM_REAL`  
+`CUSTOM_REAL`
 Set to `SIZE_REAL` for single precision and `SIZE_DOUBLE` for double precision.
 
 In the `precision.h` file:
 
-`CUSTOM_MPI_TYPE`  
+`CUSTOM_MPI_TYPE`
 Set to `MPI_REAL` for single precision and `MPI_DOUBLE_PRECISION` for double precision.
 
 On many current processors (e.g., Intel, AMD, IBM Power), single precision calculations are significantly faster; the difference can typically be 10% to 25%. It is therefore better to use single precision. What you can do once for the physical problem you want to study is run the same calculation in single precision and in double precision on your system and compare the seismograms. If they are identical (and in most cases they will), you can select single precision for your future runs.
@@ -254,52 +254,52 @@ To do your own call graphs, you can follow these simple steps below.
 
     The important entries in the Doxyfile are:
 
-    `PROJECT_NAME`  
+    `PROJECT_NAME`
 
-    `OPTIMIZE_FOR_FORTRAN`  
+    `OPTIMIZE_FOR_FORTRAN`
     Set to YES
 
-    `EXTRACT_ALL`  
+    `EXTRACT_ALL`
     Set to YES
 
-    `EXTRACT_PRIVATE`  
+    `EXTRACT_PRIVATE`
     Set to YES
 
-    `EXTRACT_STATIC`  
+    `EXTRACT_STATIC`
     Set to YES
 
-    `INPUT`  
+    `INPUT`
     From the directory `specfem3d/doc/Call_trees`, it is `"../../src/"`
 
-    `FILE_PATTERNS`  
+    `FILE_PATTERNS`
     In SPECFEM3D Cartesian case, it is `*.f90* *.F90* *.c* *.cu* *.h*`
 
-    `HAVE_DOT`  
+    `HAVE_DOT`
     Set to YES
 
-    `CALL_GRAPH`  
+    `CALL_GRAPH`
     Set to YES
 
-    `CALLER_GRAPH`  
+    `CALLER_GRAPH`
     Set to YES
 
-    `DOT_PATH`  
+    `DOT_PATH`
     The path where is located the dot program graphviz (if it is not in your \$PATH)
 
-    `RECURSIVE`  
+    `RECURSIVE`
     This tag can be used to turn specify whether or not subdirectories should be searched for input files as well. In the case of SPECFEM, set to YES.
 
-    `EXCLUDE`  
+    `EXCLUDE`
     Here, you can exclude:
 
         ../../src/specfem3D/older_not_maintained_partial_OpenMP_port
         ../../src/decompose_mesh/scotch
         ../../src/decompose_mesh/scotch_5.1.12b
 
-    `DOT_GRAPH_MAX_NODES`  
+    `DOT_GRAPH_MAX_NODES`
     to set the maximum number of nodes that will be shown in the graph. If the number of nodes in a graph becomes larger than this value, doxygen will truncate the graph, which is visualized by representing a node as a red box. Minimum value: 0, maximum value: 10000, default value: 50.
 
-    `MAX_DOT_GRAPH_DEPTH`  
+    `MAX_DOT_GRAPH_DEPTH`
     to set the maximum depth of the graphs generated by dot. A depth value of 3 means that only nodes reachable from the root by following a path via at most 3 edges will be shown. Using a depth of 0 means no depth restriction. Minimum value: 0, maximum value: 1000, default value: 0.
 
 3.  Run : `doxygen Doxyfile`, HTML and LaTeX files created by default in `html` and `latex` subdirectories.
@@ -349,5 +349,5 @@ Pellegrini, F., and J. Roman. 1996. “SCOTCH: A Software Package for Static Map
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Nov 13, 2025)
+> (Nov 23, 2025)
 
