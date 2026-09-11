@@ -13,6 +13,8 @@ Welcome to the development wiki of SPECFEM3D Cartesian.  The goal of this page i
 
 - [[Best Practices]]:  Accepted conventions for SPECFEM development are described here.  To create a product that is maintainable over the long term, it is important that contributing scientists follow these conventions.
 
+- [[AI usage policy]]:  Given we entered the realm of AI-assisted coding, this policy might be a good reminder for all developers when contributing to SPECFEM.
+
 - [[Using Git for SPECFEM]]:  The standard way of contributing to SPECFEM development is described here. This approach is recommended for most users, especially those not familiar with Git. These instructions are adequate for contributing to SPECFEM, but we recommend that all new users to Git attempt the Software Carpentry tutorial mentioned below for more complete understanding of the workflow.
 
 - [[Advanced Git Topics]]:  Alternative procedures for contributing to SPECFEM are described here, along with advanced aspects of Git and GitHub.  **MOST USERS CAN SAFELY IGNORE THIS SECTION.**
