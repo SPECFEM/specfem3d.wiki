@@ -2,6 +2,7 @@
 - [[Home]]
 - [[Development plan]]
 - [[Best Practices]]
+- [[AI usage policy]]
 - [[Using Git for SPECFEM]]
 - [[Advanced Git Topics]]
 - [[Versioning Conventions]]
